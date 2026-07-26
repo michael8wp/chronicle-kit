@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "id": "job_land_steward_generalist",
+    "era": "NEO",
+    "name": "Land Steward Generalist",
+    "skill_ids": [
+      "skill_early_plant_cultivation",
+      "skill_animal_domestication",
+      "skill_root_digger"
+    ],
+    "historical": "Multi-skilled caretaker of wild crops and beasts in early villages, combining sowing, herding, and digging to create food surpluses for communal sharing.",
+    "tags": ["generalist", "food", "laborer"],
+    "category_code": "11",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_crop_experimenter",
+    "era": "NEO",
+    "name": "Crop Experimenter",
+    "skill_ids": ["skill_early_plant_cultivation"],
+    "historical": "Tester of wild seeds in small plots near villages, observing growth to select for better yields at the dawn of agriculture.",
+    "tags": ["food", "generalist"],
+    "category_code": "11",
+    "subcategory_code": "06"
+  },
+  {
+    "id": "job_herd_follower",
+    "era": "NEO",
+    "name": "Herd Follower",
+    "skill_ids": ["skill_animal_domestication"],
+    "historical": "Keeper who moves with and tends early domestic herds for milk, fiber, and familiarity with animals in grassland settlements.",
+    "tags": ["food", "laborer", "hunter"],
+    "category_code": "11",
+    "subcategory_code": "17"
+  },
+  {
+    "id": "job_tuber_and_root_specialist",
+    "era": "NEO",
+    "name": "Tuber and Root Specialist",
+    "skill_ids": ["skill_root_digger"],
+    "historical": "Focused digger of tubers and roots along waterways and meadows, expanding plant foods beyond surface greens.",
+    "tags": ["food", "laborer"],
+    "category_code": "11",
+    "subcategory_code": "15"
+  },
+  {
+    "id": "job_plant_selector",
+    "era": "NEO",
+    "name": "Plant Selector",
+    "skill_ids": ["skill_early_plant_cultivation"],
+    "historical": "Observer who chooses seed stock and planting spots to improve reliability of early cultivated plants.",
+    "tags": ["food", "scholar"],
+    "category_code": "11",
+    "subcategory_code": "18"
+  }
+]

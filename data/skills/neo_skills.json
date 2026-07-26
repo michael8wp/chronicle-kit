@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "id": "skill_gathering_edible_plants",
+    "name": "Gathering Edible Plants",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Identifying and collecting wild edible leaves, seeds, and fruits using observation of season and habitat. Foundation skill for later cultivation; common in Neolithic communities transitioning from pure foraging.",
+    "prerequisites": [],
+    "interlinks": ["skill_early_plant_cultivation", "skill_root_digger"],
+    "progression": {
+      "basic": "Recognize a handful of safe local edibles and collect for personal use.",
+      "intermediate": "Time harvests seasonally and share surplus within a small band.",
+      "advanced": "Guide others and stock stores for lean months."
+    },
+    "biome_tags": ["river_valley", "woodland", "general"],
+    "simulation": { "food_yield_bonus": 0.1, "assign_weight_hint": 0.35 },
+    "provenance": { "source": "era-skills-engine seed port (authored/condensed)" }
+  },
+  {
+    "id": "skill_hunting_small_game",
+    "name": "Hunting Small Game",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Tracking and taking small animals with simple weapons or traps for protein. Supports later animal domestication by familiarity with animal behavior.",
+    "prerequisites": [],
+    "interlinks": ["skill_animal_domestication"],
+    "progression": {
+      "basic": "Take occasional small game near camp.",
+      "intermediate": "Reliable contribution of meat to a household.",
+      "advanced": "Teach tracking and share hunting grounds fairly."
+    },
+    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "simulation": { "food_yield_bonus": 0.12, "assign_weight_hint": 0.25 },
+    "provenance": { "source": "era-skills-engine seed port (authored for closed-world prereq)" }
+  },
+  {
+    "id": "skill_early_plant_cultivation",
+    "name": "Early Plant Cultivation",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Selective planting of wild seeds to encourage growth, using observation of soil and seasons to yield basic crops. Evolved from Paleolithic gathering, enabling surplus in early villages.",
+    "prerequisites": ["skill_gathering_edible_plants"],
+    "interlinks": ["skill_animal_domestication", "skill_root_digger"],
+    "progression": {
+      "basic": "Scatter seeds in cleared patches for personal harvest.",
+      "intermediate": "Row planting and weeding for family supply.",
+      "advanced": "Crop rotation and surplus for trade or storage."
+    },
+    "biome_tags": ["river_valley", "arid_plain", "general"],
+    "simulation": { "food_yield_bonus": 0.2, "assign_weight_hint": 0.35 },
+    "provenance": {
+      "source": "era-skills-engine skill-tree NEO",
+      "historical_sites": ["early farming villages"]
+    }
+  },
+  {
+    "id": "skill_animal_domestication",
+    "name": "Animal Domestication",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Taming and breeding wild animals such as sheep or goats for milk, wool, and labor using selective feeding and enclosure. Transforms hunting knowledge into husbandry.",
+    "prerequisites": ["skill_hunting_small_game"],
+    "interlinks": ["skill_early_plant_cultivation"],
+    "progression": {
+      "basic": "Keep a few tolerant animals near camp.",
+      "intermediate": "Manage a small flock for milk or fiber.",
+      "advanced": "Breed for tractability and yield for the settlement."
+    },
+    "biome_tags": ["grassy_plain", "river_valley", "general"],
+    "simulation": { "food_yield_bonus": 0.15, "assign_weight_hint": 0.25 },
+    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+  },
+  {
+    "id": "skill_root_digger",
+    "name": "Root Digger",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Locating and extracting edible roots and tubers with digging sticks, expanding plant foods beyond surface greens and seeds.",
+    "prerequisites": ["skill_gathering_edible_plants"],
+    "interlinks": ["skill_early_plant_cultivation"],
+    "progression": {
+      "basic": "Dig known root patches near water.",
+      "intermediate": "Map seasonal tuber grounds for household use.",
+      "advanced": "Select and replant favorable root stocks."
+    },
+    "biome_tags": ["river_valley", "woodland", "general"],
+    "simulation": { "food_yield_bonus": 0.1, "assign_weight_hint": 0.2 },
+    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+  },
+  {
+    "id": "skill_knapping_stone_tools",
+    "name": "Knapping Stone Tools",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Shaping flint or similar stone by controlled fracture to produce cutting edges, scrapers, and blanks for further grinding.",
+    "prerequisites": [],
+    "interlinks": ["skill_ground_stone_tools"],
+    "progression": {
+      "basic": "Produce simple flakes for cutting.",
+      "intermediate": "Make reliable scrapers and points.",
+      "advanced": "Teach knapping and prepare blanks for specialists."
+    },
+    "biome_tags": ["mountain", "general"],
+    "simulation": { "assign_weight_hint": 0.15 },
+    "provenance": { "source": "era-skills-engine seed port (authored for prereq closure)" }
+  },
+  {
+    "id": "skill_ground_stone_tools",
+    "name": "Ground Stone Tools",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Abrading and polishing knapped blanks into axes, adzes, and grinding tools for woodworking and food processing.",
+    "prerequisites": ["skill_knapping_stone_tools"],
+    "interlinks": [],
+    "progression": {
+      "basic": "Smooth a simple grinding surface.",
+      "intermediate": "Produce usable ground axes for clearing.",
+      "advanced": "Specialize polished tools for trade."
+    },
+    "biome_tags": ["general"],
+    "simulation": { "assign_weight_hint": 0.12 },
+    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+  },
+  {
+    "id": "skill_bone_antler_carving",
+    "name": "Bone/Antler Carving",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Working bone and antler into needles, hooks, and other tools with cutting and scraping techniques.",
+    "prerequisites": [],
+    "interlinks": ["skill_bone_tool_polishing"],
+    "progression": {
+      "basic": "Carve simple points and awls.",
+      "intermediate": "Make needles and fishing hooks.",
+      "advanced": "Fine tools and ornaments for exchange."
+    },
+    "biome_tags": ["general"],
+    "simulation": { "assign_weight_hint": 0.1 },
+    "provenance": { "source": "era-skills-engine seed port (authored for prereq closure)" }
+  },
+  {
+    "id": "skill_bone_tool_polishing",
+    "name": "Bone Tool Polishing",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Finishing carved bone and antler tools by abrasion for strength, smoothness, and reliable use.",
+    "prerequisites": ["skill_bone_antler_carving"],
+    "interlinks": [],
+    "progression": {
+      "basic": "Smooth rough edges on basic tools.",
+      "intermediate": "Polish working surfaces for durability.",
+      "advanced": "Produce finished kits for hunters and weavers."
+    },
+    "biome_tags": ["general"],
+    "simulation": { "assign_weight_hint": 0.1 },
+    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+  }
+]
