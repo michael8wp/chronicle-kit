@@ -28,8 +28,9 @@ pub fn workspace_data_dir() -> std::path::PathBuf {
 #[cfg(test)]
 mod integration {
     use super::*;
-    use era_skills::{mint, ContentPack, MintConstraints};
-    use vital_graph::Action;
+    use era_skills::{mint, ContentPack, MintConstraints, Profile};
+    use serde::Deserialize;
+    use vital_graph::{Action, Channels};
 
     #[test]
     fn mint_spawn_eat_damage_tick() {
@@ -70,5 +71,70 @@ mod integration {
         assert!(spawned.body.alive);
         assert_eq!(spawned.body.tick, 10);
         assert!(f64_eq(spawned.body.channels.health, 90.0));
+    }
+
+    /// Definition-of-done golden: default mint seed 42 → spawn → eat → damage → tick(10).
+    #[test]
+    fn golden_mint_tick() {
+        #[derive(Deserialize)]
+        struct Golden {
+            expected: Expected,
+            compare: Compare,
+        }
+        #[derive(Deserialize)]
+        struct Expected {
+            profile: Profile,
+            body_after: BodyAfter,
+        }
+        #[derive(Deserialize)]
+        struct BodyAfter {
+            channels: Channels,
+            alive: bool,
+            tick: u64,
+        }
+        #[derive(Deserialize)]
+        struct Compare {
+            f64_abs_epsilon: f64,
+        }
+
+        let data = workspace_data_dir();
+        let fixture = data.join("fixtures/mint_tick_golden.json");
+        let golden: Golden =
+            serde_json::from_str(&std::fs::read_to_string(&fixture).expect("golden file"))
+                .expect("golden json");
+
+        let pack = ContentPack::load_dir(&data).unwrap();
+        let templates = BodyTemplatePack::load_dir(data.join("body_templates")).unwrap();
+        let foods = FoodPack::load_dir(data.join("foods")).unwrap();
+
+        let profile = mint(&pack, "NEO", 42, &MintConstraints::default()).unwrap();
+        let mut spawned = spawn(
+            &templates,
+            &profile,
+            &SpawnConfig {
+                template_id: "humanoid_default".into(),
+                vital_seed: None,
+            },
+        )
+        .unwrap();
+        let eat = resolve_food(&foods, "food_grain").unwrap();
+        spawned.body.apply(&eat).unwrap();
+        spawned
+            .body
+            .apply(&Action::TakeDamage { amount: 10.0 })
+            .unwrap();
+        spawned.body.tick(10).unwrap();
+
+        assert_eq!(spawned.profile, golden.expected.profile);
+        assert_eq!(spawned.body.alive, golden.expected.body_after.alive);
+        assert_eq!(spawned.body.tick, golden.expected.body_after.tick);
+        let eps = golden.compare.f64_abs_epsilon;
+        let c = &spawned.body.channels;
+        let e = &golden.expected.body_after.channels;
+        assert!((c.health - e.health).abs() <= eps);
+        assert!((c.stamina - e.stamina).abs() <= eps);
+        assert!((c.hunger - e.hunger).abs() <= eps);
+        assert!((c.thirst - e.thirst).abs() <= eps);
+        assert!((c.fatigue - e.fatigue).abs() <= eps);
     }
 }

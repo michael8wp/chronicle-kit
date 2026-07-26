@@ -41,6 +41,17 @@ cargo fmt --check
 cargo run -p validate_content -- data
 ```
 
+### Vertical slice (definition of done)
+
+```bash
+cargo run -p mint_and_tick              # compare to golden
+cargo run -p mint_and_tick -- --write-golden   # regenerate fixture after intentional changes
+```
+
+```text
+mint(NEO, 42) → spawn(humanoid_default) → food_grain → TakeDamage(10) → tick(10)
+```
+
 ## Content (`data/`)
 
 | Path | Role |

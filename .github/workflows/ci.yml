@@ -27,6 +27,9 @@ jobs:
       - name: validate content
         run: cargo run -p validate_content --locked -- data
 
+      - name: mint_and_tick golden
+        run: cargo run -p mint_and_tick --locked
+
       # Marketing surface only — CLAIMS.md and docs/** may name renounced physics terms.
       - name: banned-term grep (README + crate rustdoc)
         shell: bash

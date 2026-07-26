@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "era_id": "NEO",
+    "seed": 42,
+    "constraints": {},
+    "template_id": "humanoid_default",
+    "food_id": "food_grain",
+    "take_damage_amount": 10.0,
+    "tick_count": 10,
+    "content_version": "0.1.0"
+  },
+  "expected": {
+    "profile": {
+      "era_id": "NEO",
+      "occupation_id": "job_plant_selector",
+      "skill_ids": [
+        "skill_early_plant_cultivation",
+        "skill_gathering_edible_plants"
+      ],
+      "skill_ranks": {
+        "skill_early_plant_cultivation": "basic",
+        "skill_gathering_edible_plants": "basic"
+      },
+      "tags": [
+        "food",
+        "scholar"
+      ],
+      "seed": 42,
+      "content_version": "0.1.0",
+      "provenance": {
+        "kind": "mint",
+        "minted_at": null,
+        "content_version": "0.1.0"
+      }
+    },
+    "body_after": {
+      "channels": {
+        "health": 90.0,
+        "stamina": 100.0,
+        "hunger": 18.050328057130386,
+        "thirst": 27.547210423946808,
+        "fatigue": 5.135938791411824
+      },
+      "alive": true,
+      "tick": 10
+    }
+  },
+  "compare": {
+    "f64_abs_epsilon": 1e-9,
+    "f64_rel_epsilon": 0.0
+  }
+}
