@@ -1,6 +1,6 @@
 //! Historical capability graph and character identity mint.
 //!
-//! v0: load content pack, validate, browse; mint lands in a later PR.
+//! Load content pack, validate, browse, and [`mint`] deterministic profiles.
 //! No game-engine bindings. See workspace `CLAIMS.md` and design doc.
 
 #![deny(missing_docs)]
@@ -8,13 +8,15 @@
 mod content;
 mod error;
 mod graph;
+mod mint;
 mod types;
 
 pub use content::{workspace_data_dir, ContentPack};
-pub use error::ContentError;
+pub use error::{ContentError, MintError};
+pub use mint::mint;
 pub use types::{
-    ContentProvenance, EraRecord, OccupationRecord, PackMeta, Progression, SimulationHints,
-    SkillRecord,
+    ContentProvenance, EraRecord, MintConstraints, OccupationRecord, PackMeta, Profile,
+    ProfileProvenance, Progression, Rank, SimulationHints, SkillRecord,
 };
 
 /// Crate version (workspace).
