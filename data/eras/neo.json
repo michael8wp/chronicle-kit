@@ -1,0 +1,6 @@
+{
+  "id": "NEO",
+  "name": "Neolithic",
+  "description": "Shift toward settled farming and early animal husbandry. v0 closed-world seed era for chronicle-kit.",
+  "default_body_template": "humanoid_default"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "humanoid_default",
+  "limits": {
+    "max_health": 100.0,
+    "max_stamina": 100.0,
+    "max_hunger": 100.0,
+    "max_thirst": 100.0,
+    "max_fatigue": 100.0
+  },
+  "rates": {
+    "hunger_per_tick": 1.0,
+    "thirst_per_tick": 0.5,
+    "fatigue_per_tick": 0.25,
+    "stamina_regen_per_tick": 1.0,
+    "starvation_health_damage": 0.5,
+    "hunger_damage_threshold": 90.0
+  },
+  "starting": {
+    "health": { "min": 100.0, "max": 100.0 },
+    "stamina": { "min": 80.0, "max": 100.0 },
+    "hunger": { "min": 20.0, "max": 40.0 },
+    "thirst": { "min": 10.0, "max": 30.0 },
+    "fatigue": { "min": 0.0, "max": 10.0 }
+  },
+  "tag_multipliers": {
+    "laborer": {
+      "fatigue_per_tick": 1.1,
+      "stamina_regen_per_tick": 1.05,
+      "max_health": 1.0
+    },
+    "food": {
+      "hunger_per_tick": 0.95
+    },
+    "generalist": {},
+    "scholar": {
+      "fatigue_per_tick": 0.9,
+      "stamina_regen_per_tick": 0.95
+    },
+    "craft": {},
+    "hunter": {
+      "max_stamina": 1.05
+    }
+  }
+}

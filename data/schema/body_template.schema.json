@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/body_template.schema.json",
+  "title": "Body template",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "limits", "rates", "starting", "tag_multipliers"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_health",
+        "max_stamina",
+        "max_hunger",
+        "max_thirst",
+        "max_fatigue"
+      ],
+      "properties": {
+        "max_health": { "type": "number", "minimum": 0 },
+        "max_stamina": { "type": "number", "minimum": 0 },
+        "max_hunger": { "type": "number", "minimum": 0 },
+        "max_thirst": { "type": "number", "minimum": 0 },
+        "max_fatigue": { "type": "number", "minimum": 0 }
+      }
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hunger_per_tick",
+        "thirst_per_tick",
+        "fatigue_per_tick",
+        "stamina_regen_per_tick",
+        "starvation_health_damage",
+        "hunger_damage_threshold"
+      ],
+      "properties": {
+        "hunger_per_tick": { "type": "number" },
+        "thirst_per_tick": { "type": "number" },
+        "fatigue_per_tick": { "type": "number" },
+        "stamina_regen_per_tick": { "type": "number" },
+        "starvation_health_damage": { "type": "number" },
+        "hunger_damage_threshold": { "type": "number" }
+      }
+    },
+    "starting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["health", "stamina", "hunger", "thirst", "fatigue"],
+      "properties": {
+        "health": { "$ref": "#/$defs/min_max" },
+        "stamina": { "$ref": "#/$defs/min_max" },
+        "hunger": { "$ref": "#/$defs/min_max" },
+        "thirst": { "$ref": "#/$defs/min_max" },
+        "fatigue": { "$ref": "#/$defs/min_max" }
+      }
+    },
+    "tag_multipliers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fatigue_per_tick": { "type": "number" },
+          "stamina_regen_per_tick": { "type": "number" },
+          "hunger_per_tick": { "type": "number" },
+          "thirst_per_tick": { "type": "number" },
+          "max_health": { "type": "number" },
+          "max_stamina": { "type": "number" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "min_max": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    }
+  }
+}

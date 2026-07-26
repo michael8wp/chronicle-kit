@@ -4,6 +4,7 @@ members = [
     "crates/era_skills",
     "crates/vital_graph",
     "crates/chronicle_join",
+    "tools/validate_content",
 ]
 
 [workspace.package]

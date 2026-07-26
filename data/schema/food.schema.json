@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/food.schema.json",
+  "title": "Food definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "effects", "required_action_kind"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^food_[a-z0-9_]+$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hunger_relief", "thirst_relief", "stamina_gain"],
+      "properties": {
+        "hunger_relief": { "type": "number" },
+        "thirst_relief": { "type": "number" },
+        "stamina_gain": { "type": "number" }
+      }
+    },
+    "required_action_kind": {
+      "type": "string",
+      "const": "eat"
+    }
+  }
+}

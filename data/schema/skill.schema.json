@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/skill.schema.json",
+  "title": "Skill record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "era",
+    "category",
+    "description",
+    "prerequisites",
+    "interlinks",
+    "progression"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^skill_[a-z0-9_]+$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "era": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "resource_procurement",
+        "tool_processing",
+        "shelter_protection",
+        "social_knowledge",
+        "other"
+      ]
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "prerequisites": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^skill_[a-z0-9_]+$" }
+    },
+    "interlinks": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^skill_[a-z0-9_]+$" }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basic", "intermediate", "advanced"],
+      "properties": {
+        "basic": { "type": "string" },
+        "intermediate": { "type": "string" },
+        "advanced": { "type": "string" }
+      }
+    },
+    "biome_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "river_valley",
+          "arid_plain",
+          "grassy_plain",
+          "coastal",
+          "woodland",
+          "mountain",
+          "general"
+        ]
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "food_yield_bonus": { "type": "number" },
+        "assign_weight_hint": { "type": "number" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "historical_sites": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

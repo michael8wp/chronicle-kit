@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/golden.schema.json",
+  "title": "Mint-tick golden fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "inputs", "expected", "compare"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "era_id",
+        "seed",
+        "constraints",
+        "template_id",
+        "food_id",
+        "take_damage_amount",
+        "tick_count",
+        "content_version"
+      ],
+      "properties": {
+        "era_id": { "type": "string" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "constraints": { "type": "object" },
+        "template_id": { "type": "string" },
+        "food_id": { "type": "string" },
+        "take_damage_amount": { "type": "number" },
+        "tick_count": { "type": "integer", "minimum": 0 },
+        "content_version": { "type": "string" }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "body_after"],
+      "properties": {
+        "profile": { "type": "object" },
+        "body_after": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["channels", "alive", "tick"],
+          "properties": {
+            "channels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["health", "stamina", "hunger", "thirst", "fatigue"],
+              "properties": {
+                "health": { "type": "number" },
+                "stamina": { "type": "number" },
+                "hunger": { "type": "number" },
+                "thirst": { "type": "number" },
+                "fatigue": { "type": "number" }
+              }
+            },
+            "alive": { "type": "boolean" },
+            "tick": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f64_abs_epsilon", "f64_rel_epsilon"],
+      "properties": {
+        "f64_abs_epsilon": { "type": "number", "minimum": 0 },
+        "f64_rel_epsilon": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

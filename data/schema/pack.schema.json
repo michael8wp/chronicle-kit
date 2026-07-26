@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/pack.schema.json",
+  "title": "Content pack meta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["content_version"],
+  "properties": {
+    "content_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  }
+}

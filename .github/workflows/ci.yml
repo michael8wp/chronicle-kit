@@ -24,6 +24,9 @@ jobs:
       - name: cargo test
         run: cargo test --workspace --locked
 
+      - name: validate content
+        run: cargo run -p validate_content --locked -- data
+
       # Marketing surface only — CLAIMS.md and docs/** may name renounced physics terms.
       - name: banned-term grep (README + crate rustdoc)
         shell: bash

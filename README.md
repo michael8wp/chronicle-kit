@@ -38,7 +38,20 @@ cd C:\Projects\chronicle-kit
 cargo test --locked
 cargo clippy --workspace -- -D warnings
 cargo fmt --check
+cargo run -p validate_content -- data
 ```
+
+## Content (`data/`)
+
+| Path | Role |
+|------|------|
+| `pack.json` | Pack-level `content_version` |
+| `schema/` | JSON Schema for all content types |
+| `eras/` | Era records (NEO shell) |
+| `skills/` | Skill arrays (empty until PR3) |
+| `occupations/` | Occupation arrays (empty until PR3) |
+| `body_templates/` | e.g. `humanoid_default.json` |
+| `foods/` | e.g. `food_grain.json` |
 
 ## Non-goals (v0)
 

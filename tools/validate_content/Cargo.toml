@@ -1,0 +1,17 @@
+[package]
+name = "validate_content"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Validate chronicle-kit data/ against JSON schemas and graph rules"
+publish = false
+
+[[bin]]
+name = "validate_content"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+jsonschema = "0.28"

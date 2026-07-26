@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/era.schema.json",
+  "title": "Era record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "description", "default_body_template"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "default_body_template": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

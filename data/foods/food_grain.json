@@ -1,0 +1,10 @@
+{
+  "id": "food_grain",
+  "name": "Grain ration",
+  "effects": {
+    "hunger_relief": 20.0,
+    "thirst_relief": 0.0,
+    "stamina_gain": 5.0
+  },
+  "required_action_kind": "eat"
+}
