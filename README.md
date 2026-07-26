@@ -21,7 +21,7 @@ tick(n)         → passive hunger/fatigue/… rates
 | Crate | Role |
 |-------|------|
 | `era_skills` | Content pack load/browse + deterministic `mint` |
-| `vital_graph` | Health / stamina / hunger / thirst / fatigue |
+| `vital_graph` | Health / stamina / hunger / thirst / fatigue (`apply` + `tick`) |
 | `chronicle_join` | Thin spawn + food resolve |
 
 ## v0 definition of done (not yet implemented)
