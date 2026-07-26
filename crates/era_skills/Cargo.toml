@@ -12,5 +12,8 @@ thiserror = { workspace = true }
 rand = { workspace = true }
 rand_chacha = { workspace = true }
 
+[dev-dependencies]
+# (none — tests use workspace data via CARGO_MANIFEST_DIR)
+
 [lib]
 path = "src/lib.rs"

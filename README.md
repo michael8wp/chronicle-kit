@@ -20,7 +20,7 @@ tick(n)         → passive hunger/fatigue/… rates
 
 | Crate | Role |
 |-------|------|
-| `era_skills` | Content pack + deterministic mint |
+| `era_skills` | Content pack load/browse (+ mint in PR5) |
 | `vital_graph` | Health / stamina / hunger / thirst / fatigue |
 | `chronicle_join` | Thin spawn + food resolve |
 

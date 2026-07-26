@@ -20,8 +20,10 @@ mod tests {
     #[test]
     fn scaffold_compiles() {
         assert!(scaffold_ok());
-        // Ensure path deps resolve
-        assert!(era_skills::scaffold_ok());
         assert!(vital_graph::scaffold_ok());
+        // era_skills content loads for integration smoke
+        let dir = era_skills::workspace_data_dir();
+        let pack = era_skills::ContentPack::load_dir(&dir).expect("content pack");
+        assert_eq!(pack.skill_count(), 9);
     }
 }

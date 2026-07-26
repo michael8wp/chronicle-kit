@@ -8,7 +8,7 @@
 /// Crate version (workspace).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// Placeholder until PR6.
+/// Placeholder until PR6 (vitals apply/tick).
 pub fn scaffold_ok() -> bool {
     true
 }
