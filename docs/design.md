@@ -7,8 +7,8 @@
 | **Repo path** | `C:\Projects\chronicle-kit` |
 | **Author** | design-doc-writer / architecture session |
 | **Date** | 2026-07-25 |
-| **Status** | Approved for implementation · rev 4 — user product decisions |
-| **Version** | 0.0.1 design · rev 4 |
+| **Status** | Approved for implementation · rev 5 — Appendix A combat (post-v0) |
+| **Version** | 0.0.1 design · rev 5 |
 | **Audience** | Engineers scaffolding a fresh repo from this document |
 | **Branding note** | **Not** `tstn_engine`, **not** `bevy_godot4`, **not** physics packaging. Product name: **chronicle-kit**. Archives stay clean. |
 
@@ -117,7 +117,7 @@ v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalo
 - **No mana / magic systems** in v0 — later pack / feature flag only; default channel set excludes mana
 - **No spatial AoE / world graph** required for v0
 - **No AI LLM integration** for mint (seeded combinatorial mint only)
-- **No complex combat rules engine** beyond pure-numeric Eat / TakeDamage / Rest + passive decay
+- **No multipass combat** (offer / counter / resolve) — pure-numeric Eat / TakeDamage / Rest + passive decay only; combat is post-v0 ([Appendix A](#appendix-a--combat-resolve-post-v0))
 - **No resurrection of `tstn_engine` or `era-skills-engine` packaging** — copy content/patterns, not product identity
 - **No dedicated browse CLI or web UI** in v0 DoD (read APIs on `ContentPack` only)
 
@@ -1361,8 +1361,112 @@ Do not:
   - Claim multiplayer or public substrate in v0 README
   - Port occupation skills that do not exist as full skill records
   - Implement required_skill_ids eligibility via prereq_closure (direct skill_ids only)
+  - Implement offer/counter/resolve combat before mint + vitals golden path
 ```
 
 ---
 
-*End of design document (Approved for implementation · v0.0.1 rev 4 — chronicle-kit).*
+## Appendix A — Combat resolve (post-v0)
+
+**Status:** Design intent only. **Not in v0 PR plan.** Does not change mint, spawn, apply, or tick for the vertical slice.
+
+### Why this appendix exists
+
+A natural reading of the old TSTN “forward / reverse / crystallize” multipass is a **game combat handshake**, not spacetime physics:
+
+| Old physics label | Combat meaning (this product) |
+|-------------------|-------------------------------|
+| Forward pass | **Offer** — intents declared by actors |
+| Reverse pass | **Counter** — defenses / reactions |
+| Crystallize | **Resolve** — table-driven net effects → pure vitals actions |
+
+v0 **does not** implement multipass combat. It only needs single-body channels (health, stamina, hunger, thirst, fatigue) and host-ordered `apply` then `tick`. This appendix freezes vocabulary so a later combat layer does not re-import physics branding or rewrite `vital_graph` into a wave equation.
+
+### Priority order (product)
+
+1. **Era-skills first** — content graph + deterministic `mint` (who can exist / what skills exist).  
+2. **Vitals next** — body channels + passive survival sim (eat, rest, hunger, fatigue, simple `TakeDamage`).  
+3. **Combat resolve later** — offer / counter / resolve when identity + vitals are solid.
+
+Combat is **not** required for the educational historical identity substrate. Survival/vitals alone already exercise the runtime half.
+
+### PvE vs PvP
+
+| Mode | Fit |
+|------|-----|
+| **PvE-first (recommended)** | Host or content authors declare NPC **offers** and **counters** (or scripted AI tables). Same resolve function; one human player + environment. Matches closed-world content and golden tests. |
+| **PvP later** | Same protocol: both sides submit offers/counters; resolve is pure and deterministic given seed + declarations. No separate engine—only input source changes (second human / lag compensation / netcode are **host** problems, not core lib). |
+
+Design rule: implement **resolve as a pure function** with no assumption about who authored the intents. PvE is the default **content and example** focus; PvP is a hosting mode, not a fork of the math.
+
+### Protocol (normative when implemented)
+
+```text
+1. OFFER   — each actor declares zero or more tagged intents
+             (e.g. attack:fire_bolt, attack:melee_swing)
+             Gated by Profile skills + ActionAllowList + equipment tags.
+
+2. COUNTER — each actor declares zero or more defenses/reactions
+             (e.g. defend:mana_shield, defend:material_brass, defend:dodge)
+             Or auto-derived from equipped loadout if host chooses.
+
+3. RESOLVE — interaction table (JSON content pack) maps
+             (offer_tags × counter_tags) → list of pure vital_graph Actions
+             (and optional equipment durability deltas owned by host).
+
+4. APPLY   — host runs Action list on each BodyState via existing Model A apply.
+
+5. TICK    — optional passive tick after the clash (DoT, burn, fatigue).
+```
+
+```mermaid
+sequenceDiagram
+  participant H as Host
+  participant R as resolve pack
+  participant V as vital_graph
+
+  H->>H: collect offers[] + counters[]
+  H->>R: resolve(offers, counters, seed?)
+  R-->>H: Action[] per actor (pure numerics)
+  H->>V: apply each Action
+  H->>V: tick(n) optional
+```
+
+### Content, not multipass numerology
+
+Interesting design lives in **typed tags + tables**, not graph reversal:
+
+| Offer tags (example) | Counter tags (example) | Resolve recipe (example) |
+|----------------------|------------------------|---------------------------|
+| `element:fire` | `shield:mana` | Spend mana; reduce fire damage 80% → residual `TakeDamage` |
+| `element:fire` | `material:wood` | Damage shield durability (host); partial HP leak |
+| `element:fire` | `material:brass` | Mostly block HP; small stamina cost |
+| `element:fire` | *(none)* | Full `TakeDamage { amount }` |
+
+- **era_skills** / equipment content owns **which tags** a Profile or loadout may use.  
+- **resolve pack** (future crate or `data/resolve/`) owns the **matrix**.  
+- **vital_graph** only ever sees **Model A numerics** (same as food → Eat).
+
+Magic (e.g. mana channel, mana shields) stays a **later feature pack**, consistent with v0 channel set.
+
+### Explicit non-goals for this appendix
+
+- No retarded/advanced/crystallized **physics** names in public APIs.  
+- No requirement that counter pass “reverses” a graph.  
+- No simultaneous multi-entity world graph in the first combat PR—start with **two actors**, table resolve, then expand.  
+- No claim that v0 `TakeDamage` is the full combat system.
+
+### Suggested future PR slice (after PR9 DoD)
+
+Only when mint + vitals goldens are stable:
+
+1. Tag vocabulary + `data/resolve/` schema.  
+2. Pure `resolve(offers, counters) → Actions`.  
+3. Example: scripted PvE “ember vs wooden board” → golden channel deltas.  
+4. Optional mana feature flag when content needs it.
+
+Until then, **ignore combat** in implementation priority.
+
+---
+
+*End of design document (Approved for implementation · v0.0.1 rev 5 — chronicle-kit; Appendix A combat post-v0).*
