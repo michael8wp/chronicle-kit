@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/era_skills",
+    "crates/vital_graph",
+    "crates/chronicle_join",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+authors = ["Michael Payton"]
+repository = ""
+
+[workspace.dependencies]
+# Pinned for deterministic mint (design: ChaCha8Rng)
+rand = "0.8.5"
+rand_chacha = "0.3.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"

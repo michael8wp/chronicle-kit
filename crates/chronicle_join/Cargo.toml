@@ -1,0 +1,18 @@
+[package]
+name = "chronicle_join"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Thin join: Profile → BodyState + allow-list; food resolve"
+
+[dependencies]
+era_skills = { path = "../era_skills" }
+vital_graph = { path = "../vital_graph" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+
+[lib]
+path = "src/lib.rs"

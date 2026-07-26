@@ -1,0 +1,56 @@
+# chronicle-kit
+
+Historical **era → skills → occupations** identity mint + multi-channel **body vitals** runtime for games and simulations.
+
+| | |
+|--|--|
+| **Status** | Scaffold (PR1) |
+| **Language** | Rust workspace |
+| **Design** | [`../designs/era-skills-vitals-design.md`](../designs/era-skills-vitals-design.md) |
+| **Claims** | [`CLAIMS.md`](./CLAIMS.md) |
+
+```text
+mint(era, seed) → Profile
+spawn(Profile)  → BodyState + ActionAllowList
+apply actions   → pure numeric channel changes
+tick(n)         → passive hunger/fatigue/… rates
+```
+
+## Crates
+
+| Crate | Role |
+|-------|------|
+| `era_skills` | Content pack + deterministic mint |
+| `vital_graph` | Health / stamina / hunger / thirst / fatigue |
+| `chronicle_join` | Thin spawn + food resolve |
+
+## v0 definition of done (not yet implemented)
+
+```text
+mint(NEO, 42) → spawn(humanoid_default) → resolve food_grain → apply Eat
+→ apply TakeDamage(10) → tick(10) → match golden fixture
+```
+
+## Build
+
+```bash
+cd C:\Projects\chronicle-kit
+cargo test --locked
+cargo clippy --workspace -- -D warnings
+cargo fmt --check
+```
+
+## Non-goals (v0)
+
+- No Godot/Bevy bindings in core  
+- No mana / magic (later feature pack)  
+- No MMO hosting / accounts  
+- No physics cosplay (see CLAIMS)
+
+## License
+
+UNLICENSED / TBD (product choice open).
+
+## Content tone
+
+Hard-historical education for v0 (Neolithic seed). Later expansions through modern tech, skills, and occupations. Magic systems fold into vitals later, not in the default channel set.
