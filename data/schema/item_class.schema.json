@@ -9,16 +9,36 @@
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$",
-      "description": "Stable host token (grain, bronze_spear, …)"
+      "description": "Stable portable token (grain, bronze_spear). Required for cross-game goods."
     },
     "name": { "type": "string", "minLength": 1 },
     "kind": {
       "type": "string",
-      "enum": ["food", "drink", "weapon", "tool", "container", "material", "other"]
+      "enum": [
+        "food",
+        "drink",
+        "weapon",
+        "tool",
+        "container",
+        "material",
+        "armor",
+        "other"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["historical", "fantasy", "modern"],
+      "default": "historical",
+      "description": "Setting layer; hosts load only domains they support"
     },
     "era_introduced": {
       "type": "string",
       "pattern": "^[A-Z]{2,4}$"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.]*$",
+      "description": "Function family for fallback equivalence, e.g. weapon.melee.polearm"
     },
     "tags": {
       "type": "array",
@@ -74,6 +94,11 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Tech flags typically required for world-common use"
+    },
+    "supersedes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+      "description": "Older class ids this class replaces (migration)"
     }
   }
 }

@@ -4,18 +4,37 @@
     "name": "Steel sword",
     "kind": "weapon",
     "era_introduced": "IND",
-    "tags": ["metal", "melee", "sample"],
+    "tags": [
+      "metal",
+      "melee",
+      "sample"
+    ],
     "description": "Offline sample class for pre-internet industrial context (no full IND pack yet).",
-    "common_via_tech": ["tech_steel_weapons"],
-    "required_tech": ["tech_steel_weapons"]
+    "common_via_tech": [
+      "tech_steel_weapons"
+    ],
+    "required_tech": [
+      "tech_steel_weapons"
+    ],
+    "domain": "modern",
+    "family": "weapon.melee.sword",
+    "supersedes": []
   },
   {
     "id": "printed_book",
     "name": "Printed book",
     "kind": "other",
     "era_introduced": "IND",
-    "tags": ["print", "sample"],
+    "tags": [
+      "print",
+      "sample"
+    ],
     "description": "Offline sample class for industrial context demos.",
-    "common_via_tech": ["tech_print"]
+    "common_via_tech": [
+      "tech_print"
+    ],
+    "domain": "modern",
+    "family": "other.media.book",
+    "supersedes": []
   }
 ]

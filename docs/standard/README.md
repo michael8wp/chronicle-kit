@@ -31,6 +31,7 @@ Games that speak chronicle-kit can share **who a person is at work in a society*
 | [passport-v1.md](./passport-v1.md) | Normative identity + residency |
 | [vocabulary-v1.md](./vocabulary-v1.md) | Id registry rules |
 | [community-climate-v1.md](./community-climate-v1.md) | Density + local context |
+| [item-classes-v1.md](./item-classes-v1.md) | Mandatory portable goods vocabulary + future domains |
 | [bridges.md](./bridges.md) | Non-normative OMI / glTF / VRM / OpenXR |
 
 ## Normative schemas

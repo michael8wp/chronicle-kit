@@ -34,7 +34,10 @@
     ],
     "required_tech": [
       "tech_bronze"
-    ]
+    ],
+    "domain": "historical",
+    "family": "weapon.melee.polearm",
+    "supersedes": []
   },
   {
     "id": "bronze_axe",
@@ -68,7 +71,10 @@
     ],
     "required_tech": [
       "tech_bronze"
-    ]
+    ],
+    "domain": "historical",
+    "family": "weapon.melee.axe",
+    "supersedes": []
   },
   {
     "id": "copper_ingot",
@@ -88,7 +94,10 @@
     ],
     "occupation_tags": [
       "craft"
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.metal.ingot.copper",
+    "supersedes": []
   },
   {
     "id": "bronze_ingot",
@@ -108,7 +117,10 @@
     ],
     "occupation_tags": [
       "craft"
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.metal.ingot.bronze",
+    "supersedes": []
   },
   {
     "id": "plow",
@@ -138,7 +150,10 @@
     ],
     "required_tech": [
       "tech_plow"
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.agriculture.plow",
+    "supersedes": []
   },
   {
     "id": "cart",
@@ -170,7 +185,10 @@
     ],
     "required_tech": [
       "tech_wheel"
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.transport.cart",
+    "supersedes": []
   },
   {
     "id": "beer",
@@ -196,7 +214,10 @@
       "hunger_relief": 5.0,
       "thirst_relief": 15.0,
       "stamina_gain": 3.0
-    }
+    },
+    "domain": "historical",
+    "family": "drink.fermented.grain",
+    "supersedes": []
   },
   {
     "id": "tin_ingot",
@@ -216,7 +237,10 @@
     ],
     "occupation_tags": [
       "craft"
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.metal.ingot.tin",
+    "supersedes": []
   },
   {
     "id": "clay_tablet",
@@ -236,7 +260,10 @@
     ],
     "occupation_tags": [
       "scholar"
-    ]
+    ],
+    "domain": "historical",
+    "family": "other.record.tablet",
+    "supersedes": []
   },
   {
     "id": "woven_cloth",
@@ -252,7 +279,10 @@
     ],
     "occupation_tags": [
       "craft"
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.textile.cloth",
+    "supersedes": []
   },
   {
     "id": "chariot",
@@ -273,7 +303,10 @@
     "related_occupations": [
       "job_chariot_runner",
       "job_chariot_driver"
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.transport.chariot",
+    "supersedes": []
   },
   {
     "id": "river_boat",
@@ -295,7 +328,10 @@
     "related_occupations": [
       "job_river_patrol",
       "job_river_boatman"
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.transport.boat",
+    "supersedes": []
   },
   {
     "id": "granary_token",
@@ -317,12 +353,15 @@
     "occupation_tags": [
       "scholar",
       "food"
-    ]
+    ],
+    "domain": "historical",
+    "family": "other.admin.token",
+    "supersedes": []
   },
   {
     "id": "bronze_helmet",
     "name": "Bronze helmet",
-    "kind": "weapon",
+    "kind": "armor",
     "era_introduced": "BRZ",
     "tags": [
       "metal",
@@ -349,12 +388,15 @@
     ],
     "required_tech": [
       "tech_bronze"
-    ]
+    ],
+    "domain": "historical",
+    "family": "armor.head",
+    "supersedes": []
   },
   {
     "id": "bronze_scale",
     "name": "Bronze scale armor",
-    "kind": "material",
+    "kind": "armor",
     "era_introduced": "BRZ",
     "tags": [
       "metal",
@@ -379,12 +421,15 @@
     ],
     "required_tech": [
       "tech_bronze"
-    ]
+    ],
+    "domain": "historical",
+    "family": "armor.body",
+    "supersedes": []
   },
   {
     "id": "leather_shield",
     "name": "Leather shield",
-    "kind": "tool",
+    "kind": "armor",
     "era_introduced": "BRZ",
     "tags": [
       "hide",
@@ -410,6 +455,9 @@
         "skill_id": "skill_hunting_small_game",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "armor.shield",
+    "supersedes": []
   }
 ]

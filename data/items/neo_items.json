@@ -24,7 +24,10 @@
       "hunger_relief": 20.0,
       "thirst_relief": 0.0,
       "stamina_gain": 5.0
-    }
+    },
+    "domain": "historical",
+    "family": "food.staple.grain",
+    "supersedes": []
   },
   {
     "id": "water",
@@ -44,7 +47,10 @@
       "hunger_relief": 0.0,
       "thirst_relief": 25.0,
       "stamina_gain": 2.0
-    }
+    },
+    "domain": "historical",
+    "family": "drink.water",
+    "supersedes": []
   },
   {
     "id": "pottery_vessel",
@@ -71,7 +77,10 @@
         "skill_id": "skill_hand_building_pottery",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "container.ceramic.vessel",
+    "supersedes": []
   },
   {
     "id": "earthen_shelter",
@@ -96,7 +105,10 @@
         "skill_id": "skill_earthen_shelter_building",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.building.shelter",
+    "supersedes": []
   },
   {
     "id": "stone_knife",
@@ -132,7 +144,10 @@
       "job_forager_scout",
       "job_bone_tool_carver",
       "job_town_guard"
-    ]
+    ],
+    "domain": "historical",
+    "family": "weapon.melee.knife",
+    "supersedes": []
   },
   {
     "id": "digging_stick",
@@ -160,7 +175,10 @@
         "skill_id": "skill_root_digger",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.agriculture.dig",
+    "supersedes": []
   },
   {
     "id": "herding_staff",
@@ -185,7 +203,10 @@
         "skill_id": "skill_animal_domestication",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.animal.staff",
+    "supersedes": []
   },
   {
     "id": "dried_meat",
@@ -211,7 +232,10 @@
       "hunger_relief": 18.0,
       "thirst_relief": 0.0,
       "stamina_gain": 4.0
-    }
+    },
+    "domain": "historical",
+    "family": "food.trail.meat",
+    "supersedes": []
   },
   {
     "id": "bone_point",
@@ -239,7 +263,10 @@
         "skill_id": "skill_bone_antler_carving",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "weapon.point.bone",
+    "supersedes": []
   },
   {
     "id": "grinding_stone",
@@ -265,7 +292,10 @@
         "skill_id": "skill_ground_stone_tools",
         "min_rank": "basic"
       }
-    ]
+    ],
+    "domain": "historical",
+    "family": "tool.lithic.grind",
+    "supersedes": []
   },
   {
     "id": "leather_bundle",
@@ -286,6 +316,9 @@
     "occupation_tags": [
       "hunter",
       "food"
-    ]
+    ],
+    "domain": "historical",
+    "family": "material.hide.leather",
+    "supersedes": []
   }
 ]

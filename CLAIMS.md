@@ -34,6 +34,7 @@
 | S18 | **Resident / traveler** membership on Profile; community density derive counts residents by default; `mint_arrival` for unemployed PCs |
 | S19 | **Passport v1** export/import (`passport_schema_version`, content_version) for portable identity handoff |
 | S20 | Named community density presets `camp` / `town` / `city`; multi-community independent floors |
+| S21 | Item classes carry **domain** (historical/fantasy/modern), **family** (function path), and **supersedes** for portable goods interop |
 
 ## X — Forbidden product claims
 

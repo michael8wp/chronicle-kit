@@ -10,6 +10,9 @@ use std::path::Path;
 use vital_graph::Action;
 
 /// Broad item category for filtering and host UI.
+///
+/// Stable across historical / fantasy / modern packs — do not overload with
+/// setting-specific kinds; use [`ItemDomain`] + [`ItemClassDef::family`] instead.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum ItemKind {
@@ -25,8 +28,26 @@ pub enum ItemKind {
     Container,
     /// Refined stock (ingots, cloth).
     Material,
+    /// Body protection (helmet, scale, shield as armor-primary).
+    Armor,
     /// Catch-all (tokens, books, …).
     Other,
+}
+
+/// Content layer for future-proof multi-setting packs without id collisions.
+///
+/// Hosts that only load historical packs never see fantasy/modern classes.
+/// Cross-game interop requires **shared class ids** (or an explicit host map).
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ItemDomain {
+    /// Hard-historical reference (default NEO/BRZ/… packs).
+    #[default]
+    Historical,
+    /// Speculative / magic setting extensions.
+    Fantasy,
+    /// Industrial → contemporary extensions.
+    Modern,
 }
 
 /// Consume effects mapped to [`Action::Eat`] (food and drink share the channel path).
@@ -55,16 +76,27 @@ fn default_rank() -> Rank {
 }
 
 /// Canonical item class definition.
+///
+/// **Interop contract:** `id` is the portable token. Hosts that accept foreign
+/// crafted goods **must** know this id (or map it). Prefer adding new ids over
+/// renaming; use [`Self::supersedes`] for migrations. Use [`Self::family`] for
+/// weaker cross-game fallback equivalence.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ItemClassDef {
-    /// Stable host token (`grain`, `bronze_spear`, …).
+    /// Stable host token (`grain`, `bronze_spear`, …). Never put mesh paths here.
     pub id: String,
-    /// Display name.
+    /// Display name (host may re-skin copy).
     pub name: String,
-    /// Category.
+    /// Category (food/weapon/tool/…).
     pub kind: ItemKind,
-    /// First era this class appears.
+    /// Setting layer: historical (default), fantasy, or modern.
+    #[serde(default)]
+    pub domain: ItemDomain,
+    /// First era this class appears in the reference timeline.
     pub era_introduced: String,
+    /// Function family for fallback equivalence (`weapon.melee.polearm`, …).
+    #[serde(default)]
+    pub family: Option<String>,
     /// Free tags.
     #[serde(default)]
     pub tags: Vec<String>,
@@ -89,6 +121,9 @@ pub struct ItemClassDef {
     /// Tech typically required for world-common use.
     #[serde(default)]
     pub required_tech: Vec<String>,
+    /// Older class ids this replaces (content migration / future-proofing).
+    #[serde(default)]
+    pub supersedes: Vec<String>,
 }
 
 /// Loaded item class catalog.
@@ -190,6 +225,48 @@ impl ItemClassPack {
     /// Weapons.
     pub fn weapons(&self) -> Vec<&ItemClassDef> {
         self.by_kind(ItemKind::Weapon)
+    }
+
+    /// Filter by setting domain.
+    pub fn by_domain(&self, domain: ItemDomain) -> Vec<&ItemClassDef> {
+        self.by_id
+            .values()
+            .filter(|i| i.domain == domain)
+            .collect()
+    }
+
+    /// All classes sharing a function family (for fallback equivalence).
+    pub fn by_family(&self, family: &str) -> Vec<&ItemClassDef> {
+        self.by_id
+            .values()
+            .filter(|i| i.family.as_deref() == Some(family))
+            .collect()
+    }
+
+    /// Resolve id, or if unknown, first class with same `family` as a known hint.
+    ///
+    /// Prefer exact id for strong interop; family is a graceful degrade.
+    pub fn resolve_equivalent(&self, class_id: &str, fallback_family: Option<&str>) -> Option<&ItemClassDef> {
+        if let Some(def) = self.get(class_id) {
+            return Some(def);
+        }
+        let family = fallback_family.or_else(|| {
+            // If id was superseded, find who supersedes it
+            self.by_id
+                .values()
+                .find(|d| d.supersedes.iter().any(|s| s == class_id))
+                .and_then(|d| d.family.as_deref())
+        })?;
+        self.by_family(family).into_iter().next()
+    }
+
+    /// Whether this pack can honor a portable class id (exact or supersession).
+    pub fn supports_class(&self, class_id: &str) -> bool {
+        self.get(class_id).is_some()
+            || self
+                .by_id
+                .values()
+                .any(|d| d.supersedes.iter().any(|s| s == class_id))
     }
 
     /// Count.
@@ -314,6 +391,13 @@ mod tests {
         assert!(!p.by_kind(ItemKind::Food).is_empty());
         assert!(!p.by_kind(ItemKind::Drink).is_empty());
         assert!(!p.weapons().is_empty());
+        assert!(p.supports_class("bronze_spear"));
+        let spear = p.require("bronze_spear").unwrap();
+        assert_eq!(spear.domain, ItemDomain::Historical);
+        assert_eq!(spear.family.as_deref(), Some("weapon.melee.polearm"));
+        assert!(!p.by_family("weapon.melee.polearm").is_empty());
+        assert!(p.get("steel_sword").unwrap().domain == ItemDomain::Modern);
+        assert!(p.get("bronze_helmet").unwrap().kind == ItemKind::Armor);
     }
 
     #[test]

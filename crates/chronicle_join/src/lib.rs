@@ -39,7 +39,7 @@ pub use food::{resolve_food, FoodDef, FoodEffects, FoodPack};
 pub use items::{
     derive_context_item_classes, item_is_commonly_available, items_for_profile_occupation,
     resolve_consume, use_requirement_for_item, ConsumeEffects, ItemClassDef, ItemClassPack,
-    ItemKind, ItemSkillHint,
+    ItemDomain, ItemKind, ItemSkillHint,
 };
 pub use labor::{
     count_matching, economy_health, era_transition_readiness, EconomyGap, EconomyReport,
