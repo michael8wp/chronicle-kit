@@ -590,12 +590,20 @@ mod tests {
     #[test]
     fn mint_required_skill_direct_only() {
         let p = pack();
+        // Eligibility uses DIRECT occupation.skill_ids only — polishing is never a job core.
         let c = MintConstraints {
-            required_skill_ids: vec!["skill_gathering_edible_plants".into()],
+            required_skill_ids: vec!["skill_bone_tool_polishing".into()],
             ..Default::default()
         };
         let err = mint(&p, "NEO", 1, &c).unwrap_err();
         assert!(matches!(err, MintError::NoEligibleOccupation { .. }));
+        // Forager has gathering as direct skill → eligible.
+        let c2 = MintConstraints {
+            required_skill_ids: vec!["skill_gathering_edible_plants".into()],
+            ..Default::default()
+        };
+        let prof = mint(&p, "NEO", 1, &c2).unwrap();
+        assert_eq!(prof.occupation_id, "job_forager_scout");
     }
 
     #[test]

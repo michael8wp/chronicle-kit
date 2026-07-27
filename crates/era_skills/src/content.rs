@@ -333,9 +333,9 @@ mod tests {
         assert_eq!(pack.content_version(), "0.3.2");
         assert!(pack.get_era("NEO").is_some());
         assert!(pack.get_era("BRZ").is_some());
-        // NEO 15 + BRZ 20 skills; NEO 8 + BRZ 16 jobs (geometric era growth ×2)
+        // NEO 15 + BRZ 20 skills; NEO 13 + BRZ 22 jobs (adventure/combat lean added)
         assert_eq!(pack.skill_count(), 35);
-        assert_eq!(pack.occupation_count(), 24);
+        assert_eq!(pack.occupation_count(), 35);
         assert!(pack.get_skill("skill_early_plant_cultivation").is_some());
         assert!(pack.get_skill("skill_open_firing_pottery").is_some());
         assert!(pack.get_skill("skill_earthen_shelter_building").is_some());
@@ -345,11 +345,12 @@ mod tests {
         assert!(pack.get_occupation("job_clay_hearth_generalist").is_some());
         assert!(pack.get_occupation("job_bronze_smith").is_some());
         assert!(pack.get_occupation("job_caravan_trader").is_some());
+        assert!(pack.get_occupation("job_small_game_hunter").is_some());
+        assert!(pack.get_occupation("job_town_guard").is_some());
         let neo_jobs: Vec<_> = pack.occupation_ids_for_era("NEO").collect();
-        assert_eq!(neo_jobs.len(), 8);
+        assert_eq!(neo_jobs.len(), 13);
         let brz_jobs: Vec<_> = pack.occupation_ids_for_era("BRZ").collect();
-        assert_eq!(brz_jobs.len(), 16);
-        assert_eq!(brz_jobs.len(), neo_jobs.len() * 2);
+        assert_eq!(brz_jobs.len(), 22);
         // sorted
         let mut sorted = neo_jobs.clone();
         sorted.sort();
