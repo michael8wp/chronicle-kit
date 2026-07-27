@@ -28,7 +28,7 @@
 | `vital_graph` | Channels, instant actions, **ongoing effects**, `tick` |
 | `chronicle_join` | Spawn, food resolve, **context** / `can_use` / `derive_tech_flags` |
 | `tools/validate_content` | Schema + closed-world validate |
-| `tools/chronicle_devui` | **Dev-only** GB-color TUI — does **not** ship |
+| `tools/chronicle_devui` | **Dev-only** full GB-color TUI (party, talk stubs, growth, can_use) — does **not** ship |
 | `examples/mint_and_tick` | Golden vertical slice |
 
 ---
@@ -105,7 +105,7 @@ User preference (latest):
 1. ~~Skill **growth** from practice~~ **done**.  
 2. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
 3. NPC **adopt/retrain** occupation when gates + skills allow.  
-4. DevUI hooks for growth + “jobs unlocked by context”.  
+4. ~~DevUI playground~~ **expanded** (party, stubs, growth, probes); still needs job-gate hooks when library adds them.  
 5. Combat resolve — still later.
 
 ---
@@ -117,7 +117,7 @@ cd C:\Projects\chronicle-kit
 cargo test --locked
 cargo run -p validate_content -- data
 cargo run -p mint_and_tick
-cargo run -p chronicle_devui    # local GB-style menus; Q/Esc quit
+cargo run -p chronicle_devui    # full GB playground; SEED village → TALK; Q/Esc quit
 ```
 
 ---

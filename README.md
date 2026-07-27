@@ -102,7 +102,17 @@ Optional Game Boy–style **terminal UI** to poke the sim locally:
 cargo run -p chronicle_devui
 ```
 
-Mint NEO/BRZ agents, view profile/context/body bars, apply/tick effects, practice skills, run atrophy. **Not** a product client — for authors and debugging only (`tools/chronicle_devui`).
+| Feature | Notes |
+|---------|--------|
+| Party / seed village | Multi-agent sample for majority-floor re-derive |
+| Mint | Era, seed, force occupation, heritage tilt |
+| Talk | **Stub** dialogue only (host owns real dialogue forever) — reacts to job, context tech, vitals |
+| Skills | `practice_skill` growth + atrophy |
+| Body / actions | Continuous vitals, bleed effects, party tick |
+| Check | `can_use` probes (bronze spear, frontier, …) |
+| World | Load hand contexts or re-derive from party @ 80% |
+
+**Not** a product client — authors and debugging only (`tools/chronicle_devui`). Keys: ↑↓ Enter Esc · Q quit · mint: ←→ +/− F H.
 
 ## Non-goals (this repo)
 
