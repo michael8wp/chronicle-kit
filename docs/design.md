@@ -52,32 +52,23 @@ This project is a **fresh repository** that provides two cooperating libraries a
 ### Starting constraints (historical design notes)
 
 1. **Identity SoR must be engine-agnostic** — skill/occupation data and mint APIs must not depend on a game engine bridge.
-2. **Content must be CI-gated** — strict JSON only (no // comments); closed-world skill refs.
+2. **Content must be CI-gated** — closed-world skill refs; deterministic load (file format may evolve).
 3. **Closed-world seed** — ship only complete skill records so occupations never dangle.
-4. **Vitals shape** — multi-channel balances, discrete step, scenario/template JSON, clear init/step split; game body channels only.
+4. **Vitals shape** — multi-channel balances, discrete step, templates, clear init/step split; game body channels only.
 5. **Thin join** — identity mint and body tick meet at a typed spawn boundary.
 
-### Why greenline-plants discipline
+### Process discipline (product-owned)
 
-`C:\Users\micha\greenline-plants\docs\design.md` demonstrates:
+Useful engineering habits for this monorepo — **not** borrowed product constraints from other apps:
 
-- Content-as-code (versioned JSON, schema, CI fail on invalid content)
-- Explicit dual-surface product thinking (free catalog vs generate/score path)
-- Ordered PR plan with independent mergeability
-- Key Decisions table + open questions
-- Golden fixtures + regenerate tooling
+- **Content-as-code** — versioned packs under `data/`, validated in CI (closed-world refs, cycles)
+- **Typed SoR** — same skill/occupation/item catalogs power mint, craft, climate, and hosts
+- **Golden fixtures** — deterministic mint/tick paths with regenerate tooling
+- **Key decisions table** — explicit locks vs open questions
 
-This design adopts that **process discipline** for a library monorepo (not a web product).
+**Content serialization format is not sacred.** Loaders today use serde + JSON files because that shipped v0 quickly and validates with JSON Schema. Prefer whatever best fits chronicle-kit efficiency and authoring (JSON, RON, TOML, binary packs, hybrid). Change format when it pays for itself; do not stay on an inferior format out of session habit.
 
-### Dual-funnel analogy (product shape, v0 honesty)
-
-| Greenline | This project (v0) |
-|-----------|-------------------|
-| Free encyclopedia browse | **Content JSON on disk + `ContentPack` read APIs** (`list`/`get` by id). No dedicated browse CLI in v0 DoD; optional `examples/browse_neo` is nice-to-have after load works |
-| Paid quiz → scored plan | **`mint`** → constrained random (or fixed) **Profile** from seed + constraints |
-| Same plant SoR powers both | Same era/skill/occupation SoR powers catalog reads + mint |
-
-v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalog with typed accessors.
+Product shape in one line: **catalog + mint + body + join** — not a web dual-funnel.
 
 ---
 
@@ -88,7 +79,7 @@ v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalo
 | # | Goal | Success signal |
 |---|------|----------------|
 | G1 | Modular crates with clear public APIs | Crates `era_skills`, `vital_graph`, `chronicle_join`; docs + unit tests |
-| G2 | Content schema + CI validation | Strict JSON (no `//`); JSON Schema; closed-world skill refs; cycles error |
+| G2 | Content schema + CI validation | Packs load deterministically; closed-world skill refs; cycles error; format may evolve |
 | G3 | Deterministic mint | Same `(era, seed, constraints)` + pinned content → same `Profile` (seed-only RNG; see Key Decisions) |
 | G4 | Deterministic tick | Same starting `BodyState` + action sequence → same channels within epsilon policy |
 | G5 | Vertical slice example | `examples/mint_and_tick`: mint NEO → spawn → Eat → TakeDamage → tick(10) → golden |
@@ -133,8 +124,8 @@ Public global games-space substrate for NPC/PC generation, powered by expanding 
 | **Repo layout** | Cargo workspace: `era_skills` + `vital_graph` + **`chronicle_join`** | Clear SoR boundaries; join crate name is fixed (not “spawn” as crate name). |
 | **Identity vs runtime** | Separate crates | Creation is catalog sample; runtime is dynamical system. |
 | **Join surface** | Crate **`chronicle_join`** only | Hosts depend on join; pure crates stay decoupled. |
-| **Content SoR** | Strict JSON under `data/` + JSON Schema + CI | Greenline pattern; forbids `//`. |
-| **Content format** | **JSON only** (not RON/TOML) for v0 data | Matches greenline/CI; RON deferred (see Alternatives). |
+| **Content SoR** | Versioned packs under `data/` + CI closed-world checks | Format of files is an implementation detail (see Content format). |
+| **Content format** | **Current:** serde + **JSON** loaders + JSON Schema in `validate_content` | **Not a product lock.** Prefer the format that best fits authoring/speed; RON/TOML/binary OK when loaders+CI catch up. |
 | **Skill/occupation IDs** | `^skill_[a-z0-9_]+$`, `^job_[a-z0-9_]+$` | Stable graph edges; display names separate. |
 | **Pack version** | Single **pack-level** `content_version` in `data/pack.json` (v0 one era) | Avoid dual version sources; eras omit independent version. |
 | **Vitals channels (v0)** | `health`, `stamina`, `hunger`, `thirst`, `fatigue` | Mana **not shipped in v0** (feature-gated off; later pack only). |
@@ -1015,7 +1006,7 @@ cargo test -p chronicle_join golden_mint_tick
 Only regenerate when intentional content/algorithm change; same PR updates fixture.
 ```
 
-Greenline-style: checked-in vectors + generator path; never hand-edit floats without re-run.
+Checked-in golden vectors + generator path; never hand-edit floats without re-run.
 
 ---
 
@@ -1139,13 +1130,13 @@ Greenfield. Comparative:
 
 | **Decision** | **Fresh repo** |
 
-### 7. Content format: JSON vs RON/TOML
+### 7. Content format: JSON vs RON/TOML vs other
 
-| | Strict JSON | RON |
-|--|-------------|-----|
-| Pros | Greenline parity; universal validators; non-Rust tools | Idiomatic Rust game tooling; comments allowed in RON |
-| Cons | No comments (by design) | Extra ecosystem; weaker shared CI with JSON Schema culture |
-| **Decision** | **Strict JSON for v0 data/** | RON may be an import source later, not SoR |
+| | JSON (current) | RON / TOML / binary |
+|--|----------------|---------------------|
+| Pros | Shipped loaders; JSON Schema CI; universal tools | Comments (RON), ergonomics, size/speed (binary) |
+| Cons | No comments; verbose | Need loader + validate path; migration cost |
+| **Decision** | **Ship with JSON loaders now** | **Not locked forever** — pick by product efficiency when changing |
 
 ### 8. Action application: pure enum `apply` vs command-buffer replay log
 
@@ -1250,7 +1241,7 @@ Golden failure blocks merge. Pin crate versions. No prod service.
 | **This design (canonical copy)** | `C:\Projects\designs\era-skills-vitals-design.md` |
 | **Target repo** | `C:\Projects\chronicle-kit` (scaffold PR1) |
 | Reference content | data/ in this repo (NEO/BRZ/IRN packs) |
-| Greenline design + validate + schema | `C:\Users\micha\greenline-plants\docs\design.md`, `scripts\validate-content.ts`, `data\schema\plant.schema.json` |
+| Content validate tool | `tools/validate_content` + `data/schema/*.schema.json` (current JSON path) |
 
 ---
 
