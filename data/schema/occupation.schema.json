@@ -31,6 +31,11 @@
       "items": { "type": "string", "minLength": 1 },
       "description": "Majority-floor tech flags required to hold this job"
     },
+    "typical_item_classes": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+      "description": "Tools/goods this occupation typically uses or produces"
+    },
     "historical": { "type": "string", "minLength": 1 },
     "tags": {
       "type": "array",

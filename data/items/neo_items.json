@@ -1,0 +1,110 @@
+[
+  {
+    "id": "grain",
+    "name": "Grain ration",
+    "kind": "food",
+    "era_introduced": "NEO",
+    "tags": ["staple", "crop"],
+    "description": "Stored cereal for eating or seed.",
+    "common_via_tech": ["tech_early_agriculture"],
+    "related_occupations": [
+      "job_plant_selector",
+      "job_land_steward_generalist",
+      "job_crop_experimenter"
+    ],
+    "occupation_tags": ["food"],
+    "consume": {
+      "hunger_relief": 20.0,
+      "thirst_relief": 0.0,
+      "stamina_gain": 5.0
+    }
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "kind": "drink",
+    "era_introduced": "NEO",
+    "tags": ["staple"],
+    "description": "Drinking water from stream, well, or vessel.",
+    "common_via_tech": [],
+    "occupation_tags": ["food", "generalist"],
+    "consume": {
+      "hunger_relief": 0.0,
+      "thirst_relief": 25.0,
+      "stamina_gain": 2.0
+    }
+  },
+  {
+    "id": "pottery_vessel",
+    "name": "Pottery vessel",
+    "kind": "container",
+    "era_introduced": "NEO",
+    "tags": ["clay", "storage"],
+    "description": "Hand-built open-fired pot for storage and cooking.",
+    "common_via_tech": ["tech_open_firing_pottery"],
+    "related_occupations": ["job_village_potter", "job_clay_hearth_generalist"],
+    "occupation_tags": ["craft"],
+    "use_skills": [
+      { "skill_id": "skill_hand_building_pottery", "min_rank": "basic" }
+    ]
+  },
+  {
+    "id": "earthen_shelter",
+    "name": "Earthen shelter kit",
+    "kind": "material",
+    "era_introduced": "NEO",
+    "tags": ["building"],
+    "description": "Materials and know-how markers for earthen dwelling work.",
+    "common_via_tech": ["tech_earthen_shelter"],
+    "related_occupations": ["job_shelter_builder"],
+    "occupation_tags": ["craft"],
+    "use_skills": [
+      { "skill_id": "skill_earthen_shelter_building", "min_rank": "basic" }
+    ]
+  },
+  {
+    "id": "stone_knife",
+    "name": "Stone knife",
+    "kind": "weapon",
+    "era_introduced": "NEO",
+    "tags": ["lithic", "melee", "tool"],
+    "description": "Knapped cutting edge used as tool or close weapon.",
+    "common_via_tech": ["tech_ground_stone"],
+    "occupation_tags": ["hunter", "laborer", "food"],
+    "use_skills": [
+      { "skill_id": "skill_knapping_stone_tools", "min_rank": "basic" }
+    ],
+    "required_tech": ["tech_ground_stone"]
+  },
+  {
+    "id": "digging_stick",
+    "name": "Digging stick",
+    "kind": "tool",
+    "era_introduced": "NEO",
+    "tags": ["wood", "agriculture"],
+    "description": "Simple wooden digger for roots and planting.",
+    "common_via_tech": ["tech_early_agriculture"],
+    "related_occupations": [
+      "job_tuber_and_root_specialist",
+      "job_land_steward_generalist"
+    ],
+    "occupation_tags": ["food", "laborer"],
+    "use_skills": [
+      { "skill_id": "skill_root_digger", "min_rank": "basic" }
+    ]
+  },
+  {
+    "id": "herding_staff",
+    "name": "Herding staff",
+    "kind": "tool",
+    "era_introduced": "NEO",
+    "tags": ["wood", "animal"],
+    "description": "Staff for driving and watching early domestic herds.",
+    "common_via_tech": [],
+    "related_occupations": ["job_herd_follower"],
+    "occupation_tags": ["food", "hunter"],
+    "use_skills": [
+      { "skill_id": "skill_animal_domestication", "min_rank": "basic" }
+    ]
+  }
+]

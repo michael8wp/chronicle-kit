@@ -56,6 +56,12 @@ pub enum JoinError {
         /// Recipe id.
         id: String,
     },
+    /// Unknown item class id.
+    #[error("unknown item class `{id}`")]
+    UnknownItemClass {
+        /// Item class id.
+        id: String,
+    },
     /// Not enough resource stock.
     #[error("insufficient `{id}`: need {need}, have {have}")]
     InsufficientResource {

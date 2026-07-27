@@ -1,6 +1,7 @@
 {
   "id": "food_grain",
   "name": "Grain ration",
+  "item_class": "grain",
   "effects": {
     "hunger_relief": 20.0,
     "thirst_relief": 0.0,

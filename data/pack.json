@@ -1,5 +1,5 @@
 {
-  "content_version": "0.3.0",
+  "content_version": "0.3.1",
   "default_currency": {
     "id": "currency_token",
     "name": "Token",

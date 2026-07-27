@@ -208,8 +208,11 @@ pub fn find_crafters(population: &[&Profile], recipe: &RecipeDef) -> Vec<(usize,
     out
 }
 
-/// Item class is **commonly available** if context has any `common_via_tech` flag,
-/// or the item class is listed on context.item_classes.
+/// Item class is **commonly available** if listed on context, or any recipe
+/// that produces it has `common_via_tech` present in context.
+///
+/// Prefer [`crate::items::item_is_commonly_available`] when an [`crate::items::ItemClassPack`]
+/// is loaded (catalog is authoritative).
 pub fn is_commonly_available(
     context: &ContextState,
     recipes: &RecipePack,
@@ -229,6 +232,18 @@ pub fn is_commonly_available(
         }
     }
     false
+}
+
+/// Common availability using the item catalog (preferred).
+pub fn is_commonly_available_item(
+    context: &ContextState,
+    items: &crate::items::ItemClassPack,
+    item_class: &str,
+) -> bool {
+    match items.get(item_class) {
+        Some(def) => crate::items::item_is_commonly_available(context, def),
+        None => context.has_item_class(item_class),
+    }
 }
 
 /// Derive suggested common item classes from context tech flags + recipe table.

@@ -11,6 +11,7 @@
     "apprentice_skill_ids": [
       "skill_early_plant_cultivation"
     ],
+    "typical_item_classes": ["grain", "digging_stick", "water"],
     "historical": "Multi-skilled caretaker of wild crops and beasts in early villages, combining sowing, herding, and digging to create food surpluses for communal sharing.",
     "tags": ["generalist", "food", "laborer"],
     "category_code": "11",

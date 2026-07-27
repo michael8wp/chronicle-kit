@@ -11,6 +11,7 @@ mod context;
 mod craft;
 mod error;
 mod food;
+mod items;
 mod labor;
 mod resources;
 mod spawn;
@@ -24,10 +25,16 @@ pub use context::{
 };
 pub use craft::{
     can_craft, can_craft_skills, can_craft_stocks, craft, derive_common_item_classes, find_crafters,
-    is_commonly_available, missing_craft_skills, RecipeDef, RecipePack, RecipeSkillReq,
+    is_commonly_available, is_commonly_available_item, missing_craft_skills, RecipeDef, RecipePack,
+    RecipeSkillReq,
 };
 pub use error::JoinError;
 pub use food::{resolve_food, FoodDef, FoodEffects, FoodPack};
+pub use items::{
+    derive_context_item_classes, item_is_commonly_available, items_for_profile_occupation,
+    resolve_consume, use_requirement_for_item, ConsumeEffects, ItemClassDef, ItemClassPack,
+    ItemKind, ItemSkillHint,
+};
 pub use labor::{
     count_matching, economy_health, era_transition_readiness, EconomyGap, EconomyReport,
 };

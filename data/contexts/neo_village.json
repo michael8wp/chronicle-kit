@@ -8,9 +8,10 @@
     "tech_early_agriculture"
   ],
   "item_classes": [
-    "stone_axe",
+    "stone_knife",
     "pottery_vessel",
     "grain",
+    "water",
     "digging_stick"
   ]
 }

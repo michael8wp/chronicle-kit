@@ -55,6 +55,7 @@ fn run(data_root: &Path) -> Result<()> {
     let golden_schema = load_validator(&schema_dir.join("golden.schema.json"))?;
     let resource_schema = load_validator(&schema_dir.join("resource.schema.json"))?;
     let recipe_schema = load_validator(&schema_dir.join("recipe.schema.json"))?;
+    let item_schema = load_validator(&schema_dir.join("item_class.schema.json"))?;
 
     // pack.json
     let pack_path = data_root.join("pack.json");
@@ -98,6 +99,38 @@ fn run(data_root: &Path) -> Result<()> {
         HashMap::new()
     };
 
+    // item classes (optional)
+    let items_dir = data_root.join("items");
+    let items = if items_dir.is_dir() {
+        load_array_files(items_dir, &item_schema, "id")?
+    } else {
+        HashMap::new()
+    };
+    for (iid, item) in &items {
+        if let Some(arr) = item.get("use_skills").and_then(|v| v.as_array()) {
+            for req in arr {
+                if let Some(sid) = req.get("skill_id").and_then(|x| x.as_str()) {
+                    if !skills.contains_key(sid) {
+                        return Err(Error::Msg(format!(
+                            "item `{iid}` unknown use skill `{sid}`"
+                        )));
+                    }
+                }
+            }
+        }
+        if let Some(arr) = item.get("related_occupations").and_then(|v| v.as_array()) {
+            for o in arr {
+                if let Some(oid) = o.as_str() {
+                    if !occupations.contains_key(oid) {
+                        return Err(Error::Msg(format!(
+                            "item `{iid}` unknown occupation `{oid}`"
+                        )));
+                    }
+                }
+            }
+        }
+    }
+
     // recipes (optional) — skill refs closed-world
     let recipes_dir = data_root.join("recipes");
     let recipes = if recipes_dir.is_dir() {
@@ -126,6 +159,39 @@ fn run(data_root: &Path) -> Result<()> {
                 }
             }
         }
+        if let Some(out) = recipe.get("output_item_class").and_then(|v| v.as_str()) {
+            if !items.is_empty() && !items.contains_key(out) {
+                return Err(Error::Msg(format!(
+                    "recipe `{rid}` unknown output item class `{out}`"
+                )));
+            }
+        }
+    }
+
+    // foods → item_class closed-world when catalog present
+    for (fid, food) in &foods {
+        if let Some(ic) = food.get("item_class").and_then(|v| v.as_str()) {
+            if !items.is_empty() && !items.contains_key(ic) {
+                return Err(Error::Msg(format!(
+                    "food `{fid}` unknown item_class `{ic}`"
+                )));
+            }
+        }
+    }
+
+    // occupations typical_item_classes
+    for (oid, job) in &occupations {
+        if let Some(arr) = job.get("typical_item_classes").and_then(|v| v.as_array()) {
+            for ic in arr {
+                if let Some(id) = ic.as_str() {
+                    if !items.is_empty() && !items.contains_key(id) {
+                        return Err(Error::Msg(format!(
+                            "occupation `{oid}` unknown typical item `{id}`"
+                        )));
+                    }
+                }
+            }
+        }
     }
 
     // world contexts (optional dir; free-string tech flags)
@@ -140,6 +206,19 @@ fn run(data_root: &Path) -> Result<()> {
     } else {
         HashMap::new()
     };
+    for (cid, ctx) in &contexts {
+        if let Some(arr) = ctx.get("item_classes").and_then(|v| v.as_array()) {
+            for ic in arr {
+                if let Some(id) = ic.as_str() {
+                    if !items.is_empty() && !items.contains_key(id) {
+                        return Err(Error::Msg(format!(
+                            "context `{cid}` unknown item_class `{id}`"
+                        )));
+                    }
+                }
+            }
+        }
+    }
 
     // golden fixtures (optional)
     let fixtures_dir = data_root.join("fixtures");
@@ -237,7 +316,7 @@ fn run(data_root: &Path) -> Result<()> {
     }
 
     println!(
-        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={} resources={} recipes={}",
+        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={} resources={} recipes={} items={}",
         eras.len(),
         skills.len(),
         occupations.len(),
@@ -245,7 +324,8 @@ fn run(data_root: &Path) -> Result<()> {
         foods.len(),
         contexts.len(),
         resources.len(),
-        recipes.len()
+        recipes.len(),
+        items.len()
     );
     Ok(())
 }

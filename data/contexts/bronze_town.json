@@ -22,6 +22,8 @@
   ],
   "item_classes": [
     "grain",
+    "water",
+    "beer",
     "pottery_vessel",
     "bronze_axe",
     "bronze_spear",
@@ -32,6 +34,8 @@
     "woven_cloth",
     "chariot",
     "river_boat",
-    "granary_token"
+    "granary_token",
+    "copper_ingot",
+    "bronze_ingot"
   ]
 }

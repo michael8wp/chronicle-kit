@@ -80,7 +80,10 @@ mint(NEO, 42) → spawn → optional eat → TakeDamage(10) → tick(10) → gol
 | `skills/` | Era skill arrays |
 | `occupations/` | Era occupation arrays |
 | `body_templates/` | e.g. `humanoid_default.json` |
-| `foods/` | e.g. `food_grain.json` |
+| `foods/` | e.g. `food_grain.json` (links `item_class`) |
+| `items/` | Item class catalog (food, drink, weapon, tool, …) |
+| `resources/` | Stockpile resource kinds |
+| `recipes/` | Craft recipes → item classes |
 | `contexts/` | World context samples (tech flags + item classes) |
 
 ## Context = majority floor (Appendix B)

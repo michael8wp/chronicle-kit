@@ -14,6 +14,9 @@ pub struct FoodDef {
     pub id: String,
     /// Display name.
     pub name: String,
+    /// Canonical item class (`grain`, …) when dual-authored with the item catalog.
+    #[serde(default)]
+    pub item_class: Option<String>,
     /// Channel effects for Eat.
     pub effects: FoodEffects,
     /// Must be `"eat"` in v0.

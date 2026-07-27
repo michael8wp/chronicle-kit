@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/item_class.schema.json",
+  "title": "Item class definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "era_introduced"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Stable host token (grain, bronze_spear, …)"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["food", "drink", "weapon", "tool", "container", "material", "other"]
+    },
+    "era_introduced": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "description": { "type": "string" },
+    "common_via_tech": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Context tech flags that make this class commonly available"
+    },
+    "related_occupations": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^job_[a-z0-9_]+$" },
+      "description": "Jobs that typically produce or use this class"
+    },
+    "occupation_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Occupation tags that typically use this class"
+    },
+    "consume": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "If set, resolve to Eat-style body action (food/drink)",
+      "required": ["hunger_relief", "thirst_relief", "stamina_gain"],
+      "properties": {
+        "hunger_relief": { "type": "number" },
+        "thirst_relief": { "type": "number" },
+        "stamina_gain": { "type": "number" }
+      }
+    },
+    "use_skills": {
+      "type": "array",
+      "description": "Suggested personal skills to use effectively (host builds UseRequirement)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill_id"],
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "pattern": "^skill_[a-z0-9_]+$"
+          },
+          "min_rank": {
+            "type": "string",
+            "enum": ["basic", "intermediate", "advanced"]
+          }
+        }
+      }
+    },
+    "required_tech": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tech flags typically required for world-common use"
+    }
+  }
+}

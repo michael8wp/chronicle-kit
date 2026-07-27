@@ -12,6 +12,12 @@
     "requires_context_tech": [
       "tech_copper_smelting"
     ],
+    "typical_item_classes": [
+      "bronze_spear",
+      "bronze_axe",
+      "bronze_ingot",
+      "copper_ingot"
+    ],
     "historical": "Workshop specialist who alloys, casts, and finishes bronze tools and weapons for a town or palace economy.",
     "tags": [
       "craft",

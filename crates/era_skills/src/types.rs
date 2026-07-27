@@ -89,6 +89,9 @@ pub struct OccupationRecord {
     /// Context tech flags that must be on the majority floor to hold this job.
     #[serde(default)]
     pub requires_context_tech: Vec<String>,
+    /// Item classes this job typically uses or produces (`grain`, `bronze_spear`, …).
+    #[serde(default)]
+    pub typical_item_classes: Vec<String>,
     /// Short historical framing.
     pub historical: String,
     /// Tags (laborer, food, …).

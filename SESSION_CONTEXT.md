@@ -77,7 +77,8 @@
 - NEO: **8** jobs, **15** skills.
 - BRZ: **16** jobs, **20** skills.
 - Next era target: **32** jobs.
-- Pack `content_version`: **0.3.0** (check `data/pack.json`).
+- Pack `content_version`: **0.3.1** (check `data/pack.json`).
+- **Item classes** (`data/items/`): food, drink, weapon, tool, container, material — support occupations + craft outputs.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Embed this library for **identity, majority tech climate, career stages, resources/currency, craft/commission, labor health, era readiness, and continuous body math**. Hosts own art, dialogue, netcode, inventory UI, and optional custom currency skins.
 
-**Content version:** see `data/pack.json` (currently `0.3.0`).
+**Content version:** see `data/pack.json` (currently `0.3.1`).
 
 ---
 
@@ -10,7 +10,7 @@ Embed this library for **identity, majority tech climate, career stages, resourc
 
 ```text
 1. Load content
-   ContentPack, ResourcePack, RecipePack, BodyTemplatePack, FoodPack, ContextPack
+   ContentPack, ItemClassPack, ResourcePack, RecipePack, BodyTemplatePack, FoodPack, ContextPack
 
 2. Population
    mint / mint_with_heritage / unassigned mint
@@ -51,6 +51,10 @@ Embed this library for **identity, majority tech climate, career stages, resourc
 | Can they use X? | `can_use` / `can_use_with_pack` |
 | Can they craft Y? | `can_craft` / `craft` (skills + stocks) |
 | Who can make it for them? | `find_crafters` |
+| What item classes exist (food/drink/weapon/tool)? | `ItemClassPack` by `ItemKind` |
+| Eat/drink from catalog? | `resolve_consume(items, "grain"\|"water")` |
+| Use gate for a weapon/tool? | `use_requirement_for_item` → `can_use` |
+| Items for a job? | `items_for_profile_occupation` / job `typical_item_classes` |
 | What resources exist? | `ResourcePack` + era baselines |
 | Currency balance? | `CurrencyLedger` + pack `default_currency` |
 | Healthy labor mix? | `economy_health` |

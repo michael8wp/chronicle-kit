@@ -11,6 +11,11 @@
       "pattern": "^food_[a-z0-9_]+$"
     },
     "name": { "type": "string", "minLength": 1 },
+    "item_class": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Canonical item class id (e.g. grain)"
+    },
     "effects": {
       "type": "object",
       "additionalProperties": false,

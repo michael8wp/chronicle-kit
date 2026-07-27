@@ -30,6 +30,7 @@
 | S14 | Resource catalog + `Stockpile` / `CurrencyLedger` (default currency in pack meta); era baseline abundance hints |
 | S15 | Craft recipes: `can_craft` / `craft` / `find_crafters`; common availability via context tech + recipe `common_via_tech` |
 | S16 | `economy_health` and `era_transition_readiness` use **pop + occupation mix + context tech** (+ optional resource floors)—not tech alone |
+| S17 | **Item class** catalog (`ItemKind`: food, drink, weapon, tool, …) with occupation links, consume effects, use-skill hints, and common-via-tech |
 
 ## X — Forbidden product claims
 
