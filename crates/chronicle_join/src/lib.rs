@@ -53,8 +53,10 @@ pub use template::{BodyTemplate, BodyTemplatePack, MinMax, RateMultipliers, Star
 // Career helpers (re-export) — pass `context.tech_flags` as the tech set.
 pub use era_skills::{
     advance_occupation, can_advance_occupation, can_enter_apprentice, eligible_occupations,
-    enter_apprentice, leave_occupation, mint_arrival, mint_arrival_with_heritage, mint_background,
-    residents_of, travelers_in, CareerError, CommunityMembership, OccupationStage, ResidencyStatus,
+    enter_apprentice, export_passport, import_passport, leave_occupation, mint_arrival,
+    mint_arrival_with_heritage, mint_background, passport_from_json, passport_to_json,
+    residents_of, travelers_in, CareerError, CommunityMembership, OccupationStage, Passport,
+    PassportError, ResidencyStatus, PASSPORT_SCHEMA_VERSION,
 };
 
 /// Crate version (workspace).

@@ -56,6 +56,8 @@ fn run(data_root: &Path) -> Result<()> {
     let resource_schema = load_validator(&schema_dir.join("resource.schema.json"))?;
     let recipe_schema = load_validator(&schema_dir.join("recipe.schema.json"))?;
     let item_schema = load_validator(&schema_dir.join("item_class.schema.json"))?;
+    // Ensure passport schema file is valid JSON Schema (interop standard)
+    let _passport_schema = load_validator(&schema_dir.join("passport.schema.json"))?;
 
     // pack.json
     let pack_path = data_root.join("pack.json");

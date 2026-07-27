@@ -38,6 +38,27 @@ impl Default for CommunityDensityConfig {
 }
 
 impl CommunityDensityConfig {
+    /// Standard density profile names (interop / docs).
+    pub fn named(name: &str) -> Option<Self> {
+        match name {
+            "default" => Some(Self::default()),
+            "camp" => Some(Self::camp()),
+            "town" => Some(Self::town()),
+            "city" => Some(Self::city()),
+            _ => None,
+        }
+    }
+
+    /// Small camp: still needs more than a duo to set majority tech.
+    pub fn camp() -> Self {
+        Self {
+            min_fraction: 0.80,
+            min_sample_size: 3,
+            min_holders: 2,
+            residents_only: true,
+        }
+    }
+
     /// Strict town floor: need a real population and at least 2 holders.
     pub fn town() -> Self {
         Self {
@@ -48,12 +69,12 @@ impl CommunityDensityConfig {
         }
     }
 
-    /// Small camp: still needs more than a duo to set majority tech.
-    pub fn camp() -> Self {
+    /// Dense urban majority floor.
+    pub fn city() -> Self {
         Self {
             min_fraction: 0.80,
-            min_sample_size: 3,
-            min_holders: 2,
+            min_sample_size: 20,
+            min_holders: 3,
             residents_only: true,
         }
     }
@@ -316,5 +337,58 @@ mod tests {
         let p = mint_arrival(&pack, "NEO", 42).unwrap();
         assert!(p.is_unassigned());
         assert!(p.community_memberships.is_empty());
+    }
+
+    #[test]
+    fn named_density_presets() {
+        assert_eq!(
+            CommunityDensityConfig::named("town").unwrap().min_sample_size,
+            8
+        );
+        assert_eq!(
+            CommunityDensityConfig::named("city").unwrap().min_holders,
+            3
+        );
+        assert!(CommunityDensityConfig::named("planet").is_none());
+    }
+
+    #[test]
+    fn two_communities_independent_floors() {
+        let pack = pack();
+        // Village A: many NEO plant specialists as residents
+        let mut a_people = Vec::new();
+        for i in 0..10 {
+            let mut p = mint_background(
+                &pack,
+                "NEO",
+                100 + i,
+                &MintConstraints {
+                    occupation_id: Some("job_plant_selector".into()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            p.become_resident("village_a", Some(0));
+            a_people.push(p);
+        }
+        // Village B: empty travelers only
+        let mut traveler = mint_arrival(&pack, "BRZ", 200).unwrap();
+        traveler.enter_as_traveler("village_b", Some(0));
+
+        let dens = CommunityDensityConfig::town();
+        let refs_a: Vec<&Profile> = a_people.iter().collect();
+        let flags_a = derive_community_tech_flags(&pack, "village_a", &refs_a, &dens);
+        let flags_b =
+            derive_community_tech_flags(&pack, "village_b", &[&traveler], &dens);
+        assert!(
+            !flags_a.is_empty(),
+            "village_a residents should set some ag floor"
+        );
+        assert!(
+            flags_b.is_empty(),
+            "village_b has no residents / density → empty floor"
+        );
+        // Independence: B empty does not clear A
+        assert!(!flags_a.is_empty());
     }
 }

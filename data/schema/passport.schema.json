@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/passport.schema.json",
+  "title": "Chronicle Passport v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["passport_schema_version", "content_version", "profile"],
+  "properties": {
+    "passport_schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Breaking passport field changes increment this"
+    },
+    "content_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Content pack version the profile was minted or last validated against"
+    },
+    "profile": {
+      "type": "object",
+      "description": "Living Profile (era_skills::Profile); validated structurally here",
+      "required": [
+        "era_id",
+        "occupation_id",
+        "skill_ids",
+        "skill_ranks",
+        "tags",
+        "seed",
+        "content_version",
+        "provenance"
+      ],
+      "properties": {
+        "era_id": { "type": "string" },
+        "occupation_id": { "type": "string" },
+        "occupation_stage": {
+          "type": "string",
+          "enum": ["unassigned", "apprentice", "qualified"]
+        },
+        "skill_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "skill_ranks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["basic", "intermediate", "advanced"]
+          }
+        },
+        "skill_last_used": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "skill_practice": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "community_memberships": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["community_id", "status"],
+            "properties": {
+              "community_id": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["traveler", "resident"]
+              },
+              "joined_tick": { "type": ["integer", "null"], "minimum": 0 },
+              "resident_since_tick": { "type": ["integer", "null"], "minimum": 0 }
+            }
+          }
+        },
+        "active_community_id": { "type": ["string", "null"] },
+        "seed": { "type": "integer", "minimum": 0 },
+        "content_version": { "type": "string" },
+        "provenance": {
+          "type": "object",
+          "required": ["kind", "content_version"],
+          "properties": {
+            "kind": { "type": "string" },
+            "minted_at": { "type": ["string", "null"] },
+            "content_version": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

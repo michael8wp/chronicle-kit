@@ -32,6 +32,8 @@
 | S16 | `economy_health` and `era_transition_readiness` use **pop + occupation mix + context tech** (+ optional resource floors)—not tech alone |
 | S17 | **Item class** catalog (`ItemKind`: food, drink, weapon, tool, …) with occupation links, consume effects, use-skill hints, and common-via-tech |
 | S18 | **Resident / traveler** membership on Profile; community density derive counts residents by default; `mint_arrival` for unemployed PCs |
+| S19 | **Passport v1** export/import (`passport_schema_version`, content_version) for portable identity handoff |
+| S20 | Named community density presets `camp` / `town` / `city`; multi-community independent floors |
 
 ## X — Forbidden product claims
 

@@ -1,137 +1,78 @@
 # chronicle-kit
 
-**Non-visual game rules layer** for continuous open-world games (including MMO-hosted): historical identity, world context, and body status math — not rendering, not accounts, not the network stack.
+**Non-visual rules layer** for open-world / MMO-able hosts: portable competence, **local community climate**, and generative economy math — not rendering, not accounts, not the network stack.
 
 | | |
 |--|--|
-| **Status** | Active library (vertical slice + continuous effects + NEO/BRZ content) |
+| **Status** | Active library + **interop standard surface** (Passport + Community Climate) |
 | **Language** | Rust workspace |
+| **Standard** | [`docs/standard/`](./docs/standard/) |
+| **Host guide** | [`docs/host-integration.md`](./docs/host-integration.md) |
 | **Design** | [`docs/design.md`](./docs/design.md) |
 | **Claims** | [`CLAIMS.md`](./CLAIMS.md) |
 
-## Product intent
+## Secret sauce
 
-```text
-Host (VR / AR / mobile / desktop / dedicated server)
-  visuals, input, world space, optional multiplayer netcode
-        │
-        ▼
-chronicle-kit
-  who someone is · what the world allows · active + passive body effects
-  on one continuous timeline (no separate “battle mode”)
-```
+Generative **local** economies: unemployed arrivals earn careers; majority tech floors come from **resident density** in a community (not a global tree); abstract item classes and craft/commission stay host-brandable.
 
-| This library | Host owns |
-|--------------|-----------|
-| Mint profiles, skills, heritage bias | Rendering, audio, UI |
-| Context tech / item gates | Maps, movement, net replication |
-| `apply` + `tick` (instant + ongoing effects) | Clock rate, authority, accounts |
+## Interop claim
 
-**MMO-able / open-world:** many profiles + shared `ContextState`; pure deterministic rules for server or client.  
-**Not:** an MMO product you log into, a turn-based RPG framework, or a full engine.
+> Hosts that speak chronicle-kit can share **who a person is at work in a society** and **what a place’s majority climate allows**, without sharing meshes, quests, or netcode.
 
-```text
-mint(era, seed) [+ heritage] → Profile
-spawn(Profile)               → BodyState + ActionAllowList
-can_use(Profile, Context, …) → allow + effectiveness
-apply(Action)                → instant channel changes and/or start/cancel effects
-tick(n)                      → passive rates + ongoing effects (same in “fight” or not)
-```
+Presentation interop (glTF, VRM, OpenXR, OMI assets) stays host/industry — see [`docs/standard/bridges.md`](./docs/standard/bridges.md).
+
+## Conformance modules
+
+| Module | Required? | What |
+|--------|-----------|------|
+| **Core** | Yes | Passport (`mint_arrival`, residency), Community Climate (`derive_community_context`) |
+| **Economy** | Recommended | Resources, recipes, craft, labor health, era readiness |
+| **Body** | Optional | Continuous vitals (`apply` / `tick`) |
 
 ## Crates
 
 | Crate | Role |
 |-------|------|
-| `era_skills` | Content pack, deterministic `mint` / `mint_with_heritage`, lineage helpers |
-| `vital_graph` | Channels + continuous `apply` / `tick` + ongoing effects |
-| `chronicle_join` | Spawn, food, context/`can_use`, **resources/currency**, **craft**, **labor/era readiness** |
+| `era_skills` | Content, mint (arrival/background), careers, learn/growth/atrophy, **passport export** |
+| `vital_graph` | Body channels + continuous effects |
+| `chronicle_join` | Spawn, context, community density, items, craft, economy |
 
-## Build
+## Quick start
 
 ```bash
 cd C:\Projects\chronicle-kit
 cargo test --locked
-cargo clippy --workspace -- -D warnings
-cargo fmt --check
 cargo run -p validate_content -- data
+cargo run -p economy_slice
+cargo run -p mint_and_tick
 ```
 
-Host integration: [`docs/host-integration.md`](./docs/host-integration.md).
-
-### Vertical slices
-
-```bash
-cargo run -p mint_and_tick              # compare to golden
-cargo run -p mint_and_tick -- --write-golden
-cargo run -p economy_slice              # labor + craft + era gate demo
-```
+### Player vs background
 
 ```text
-mint(NEO, 42) → spawn → optional eat → TakeDamage(10) → tick(10) → golden
+mint_arrival(era, seed)              → unemployed PC
+profile.enter_as_traveler(place)
+profile.become_resident(place)       → counts toward density
+derive_community_context(...)        → local tech floor
+learn / enter_apprentice / craft …
+
+mint_background(era, seed, job…)     → NPC economy fill
+export_passport(profile)             → lobby / save handoff
 ```
 
-## Content (`data/`)
+### Density presets
 
-| Path | Role |
-|------|------|
-| `pack.json` | Pack-level `content_version` |
-| `schema/` | JSON Schema |
-| `eras/` | `NEO`, `BRZ`, … |
-| `skills/` | Era skill arrays |
-| `occupations/` | Era occupation arrays |
-| `body_templates/` | e.g. `humanoid_default.json` |
-| `foods/` | e.g. `food_grain.json` (links `item_class`) |
-| `items/` | Item class catalog (food, drink, weapon, tool, …) |
-| `resources/` | Stockpile resource kinds |
-| `recipes/` | Craft recipes → item classes |
-| `contexts/` | World context samples (tech flags + item classes) |
+`CommunityDensityConfig::camp()` · `town()` · `city()` · `named("town")`
 
-## Context = majority floor (Appendix B)
+## Host vs kit
 
-**Context** is what ~80% of a population already unlocks (`unlocks_tech` on skills) — **not** the most advanced players.  
-**Profile** is personal skill; you can lag or **lead** (frontier).
+| Kit | Host |
+|-----|------|
+| Skills, jobs, climate, craft rules | Art, dialogue, maps |
+| Item **classes** | Item **instances** + brand skins |
+| Resident / traveler | Place presentation |
+| Deterministic pure functions | Authority, netcode, accounts |
 
-| Path | When |
-|------|------|
-| Common world (`RequireContext`) | Towns/shops use majority tech |
-| Frontier (`ContextOrPersonalUnlock`) | You unlock tech before context does → `Allowed.frontier` + small effectiveness bonus |
+## Content
 
-`derive_tech_flags(pack, profiles, …)` rebuilds live context; JSON under `contexts/` is offline authoring.
-
-**Atrophy:** unused skills demote/drop (`record_skill_use` / `atrophy_unused_skills`). If ~80% forget unlocks for a tech, it **leaves context** — the world can lose foundations while still-used modern skills continue (frontier specialists).
-
-## Dev tool (does not ship)
-
-Optional Game Boy–style **terminal UI** to poke the sim locally:
-
-```bash
-cargo run -p chronicle_devui
-```
-
-| Feature | Notes |
-|---------|--------|
-| Party / seed village | Multi-agent sample for majority-floor re-derive |
-| Mint | Era, seed, force occupation, heritage tilt |
-| Talk | **Stub** dialogue only (host owns real dialogue forever) — reacts to job, context tech, vitals |
-| Skills | `practice_skill` growth + atrophy |
-| Body / actions | Continuous vitals, bleed effects, party tick |
-| Check | `can_use` probes (bronze spear, frontier, …) |
-| World | Load hand contexts or re-derive from party @ 80% |
-
-**Not** a product client — authors and debugging only (`tools/chronicle_devui`). Keys: ↑↓ Enter Esc · Q quit · mint: ←→ +/− F H.
-
-## Non-goals (this repo)
-
-- Engine bindings / FFI package (deferred)  
-- Multipass combat tables (design Appendix A; deferred)  
-- Login, matchmaking, sockets, anti-cheat (host/MMO service)  
-- Physics cosplay (see CLAIMS)  
-- Mana / magic default channels (later feature pack)
-
-## License
-
-UNLICENSED / TBD (product choice open).
-
-## Content tone
-
-Hard-historical education. Neolithic (NEO) + early Bronze (BRZ) packs first; expand toward modern tech/skills/occupations. Magic folds into vitals later if needed.
+Reference packs NEO/BRZ under `data/` (not the only legal vocabulary). See [`docs/standard/vocabulary-v1.md`](./docs/standard/vocabulary-v1.md).

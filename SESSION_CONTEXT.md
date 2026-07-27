@@ -30,6 +30,7 @@
 | `tools/validate_content` | Schema + closed-world validate |
 | `tools/chronicle_devui` | **Dev-only** full GB-color TUI (party, talk stubs, growth, can_use) — does **not** ship |
 | `examples/mint_and_tick` | Golden vertical slice |
+| `docs/standard/` | **Interop standard**: Passport + Community Climate (Core/Economy/Body modules) |
 
 ---
 

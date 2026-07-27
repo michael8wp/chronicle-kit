@@ -17,6 +17,7 @@ mod growth;
 mod heritage;
 mod learn;
 mod mint;
+mod passport;
 mod residency;
 mod types;
 
@@ -51,6 +52,10 @@ pub use learn::{
 };
 pub use mint::{
     mint, mint_arrival, mint_arrival_with_heritage, mint_background, mint_with_heritage,
+};
+pub use passport::{
+    export_passport, import_passport, passport_from_json, passport_round_trip, passport_to_json,
+    Passport, PassportError, PASSPORT_SCHEMA_VERSION,
 };
 pub use types::{
     CommunityMembership, ContentProvenance, CurrencyMeta, EraEconomy, EraRecord, EraTransition,
