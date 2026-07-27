@@ -55,8 +55,12 @@
 ### Atrophy / unstable community
 - `record_skill_use` / `atrophy_unused_skills` (Advanced→…→Basic→drop).
 - Idle default 1000 host ticks; missing last_used = 0.
-- **Growth from practice (rank-up) not implemented** — use only prevents atrophy today.
 - Re-derive context after population atrophy → foundations can **leave** majority floor while practiced modern skills remain (frontier specialists).
+
+### Growth from practice
+- `practice_skill` / `apply_skill_growth` (Basic→Intermediate→Advanced cap).
+- Default `uses_per_promotion = 5`; `skill_practice` resets on promote/demote/drop.
+- Prefer `practice_skill` when host actions both train and prevent atrophy.
 
 ### Continuous body
 - Instant: Eat, TakeDamage, Heal, SpendStamina, Rest, StartEffect, CancelEffect.
@@ -80,9 +84,9 @@
 | MMO hosting, accounts, netcode | Host forever |
 | Dialogue | Host forever |
 | Full market prices/inventory sim | Host (or later); library = competence + tech climate |
-| Skill **growth** / rank-up from use | **Next preferred library work** |
-| Context-gated occupations / NPC retrain | **Next preferred** after or with growth |
-| Player push tech → NPCs unlock advanced jobs | Design agreed; needs growth + occupation gates |
+| Skill **growth** / rank-up from use | **Implemented** (`practice_skill`, `GrowthConfig`) |
+| Context-gated occupations / NPC retrain | **Next preferred** library work |
+| Player push tech → NPCs unlock advanced jobs | Design agreed; needs occupation gates + growth (growth done) |
 
 ---
 
@@ -98,7 +102,7 @@ User preference (latest):
 
 **Suggested implement order when coding resumes:**
 
-1. Skill **growth** from practice (mirror atrophy).  
+1. ~~Skill **growth** from practice~~ **done**.  
 2. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
 3. NPC **adopt/retrain** occupation when gates + skills allow.  
 4. DevUI hooks for growth + “jobs unlocked by context”.  
@@ -132,7 +136,7 @@ cargo run -p chronicle_devui    # local GB-style menus; Q/Esc quit
 
 ## Resume prompt (paste for a new session)
 
-> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: skill growth + context-gated occupations for NPC economy climate; combat stays deferred. Do not re-scaffold FFI unless asked.
+> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: context-gated occupations + NPC retrain for economy climate; skill growth is done; combat stays deferred. Do not re-scaffold FFI unless asked.
 
 ---
 

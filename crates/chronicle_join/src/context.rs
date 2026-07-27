@@ -477,6 +477,7 @@ mod tests {
             skill_ids,
             skill_ranks,
             skill_last_used: BTreeMap::new(),
+            skill_practice: BTreeMap::new(),
             tags: vec![],
             seed: 0,
             content_version: "0.2.0".into(),

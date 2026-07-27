@@ -91,6 +91,7 @@ pub fn atrophy_unused_skills(
             // Orphan id without rank — drop
             profile.skill_ids.retain(|s| s != &skill_id);
             profile.skill_last_used.remove(&skill_id);
+            crate::growth::clear_practice(profile, &skill_id);
             events.push(AtrophyEvent::Dropped {
                 skill_id: skill_id.clone(),
             });
@@ -105,6 +106,7 @@ pub fn atrophy_unused_skills(
                 profile
                     .skill_last_used
                     .insert(skill_id.clone(), current_tick);
+                crate::growth::clear_practice(profile, &skill_id);
                 events.push(AtrophyEvent::Demoted {
                     skill_id,
                     from: Rank::Advanced,
@@ -116,6 +118,7 @@ pub fn atrophy_unused_skills(
                 profile
                     .skill_last_used
                     .insert(skill_id.clone(), current_tick);
+                crate::growth::clear_practice(profile, &skill_id);
                 events.push(AtrophyEvent::Demoted {
                     skill_id,
                     from: Rank::Intermediate,
@@ -126,6 +129,7 @@ pub fn atrophy_unused_skills(
                 profile.skill_ids.retain(|s| s != &skill_id);
                 profile.skill_ranks.remove(&skill_id);
                 profile.skill_last_used.remove(&skill_id);
+                crate::growth::clear_practice(profile, &skill_id);
                 events.push(AtrophyEvent::Dropped { skill_id });
             }
         }

@@ -1613,8 +1613,9 @@ Heritage biases **personal** mint only. It does not add tech to context. Dynasti
 Living profiles can **lose** skills that are not practiced. That feeds context: when enough people drop skills that unlocked T, `derive_tech_flags` removes T from the majority floor — the world server can **lose touch with foundations** while still-used modern skills continue.
 
 ```text
-record_skill_use(profile, skill_id, tick)   // host: this action practiced the skill
-atrophy_unused_skills(profile, tick, cfg)   // idle >= idle_ticks → demote or drop
+practice_skill(profile, skill_id, tick, growth_cfg)  // last_used + practice count + maybe promote
+// or: record_skill_use(...) then apply_skill_growth(...)
+atrophy_unused_skills(profile, tick, atrophy_cfg)    // idle >= idle_ticks → demote or drop
 // then periodically:
 context.tech_flags = derive_tech_flags(pack, all_profiles, 0.80)
 ```
@@ -1625,7 +1626,9 @@ context.tech_flags = derive_tech_flags(pack, all_profiles, 0.80)
 | Default idle | `idle_ticks = 1000` (host time units) |
 | Demotion ladder | Advanced → Intermediate → Basic → **dropped** (one step per atrophy call) |
 | Grace after demote | `skill_last_used = current_tick` so another full idle window is required |
-| Used skills | `record_skill_use` refreshes last_used → no demote |
+| Used skills | `record_skill_use` / `practice_skill` refreshes last_used → no demote |
+| Growth ladder | Basic → Intermediate → Advanced (cap); default `uses_per_promotion = 5` |
+| Practice counter | `skill_practice` increments on practice; resets on promote, demote, or drop |
 | Modern without roots | Practicing only a derivative skill keeps **that** skill + its `unlocks_tech`; unused prereq skills can fall off the sheet |
 | Context drop | Same 80% rule in reverse: if &lt;80% still unlock T, T leaves context |
 
@@ -1636,7 +1639,7 @@ context.tech_flags = derive_tech_flags(pack, all_profiles, 0.80)
 - Automatic netcode for population sampling (host supplies profile lists).  
 - Closed global ontology of all tech strings (free strings; content declares unlocks).  
 - Item durability / full equipment sim.  
-- Automatic rank-up from use (practice only prevents atrophy; training is host-defined).
+- Free skill acquisition (growth only promotes skills already on the sheet; learning new skills is host/content).
 
 ---
 

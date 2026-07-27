@@ -161,6 +161,7 @@ pub fn mint_with_heritage(
         skill_ids,
         skill_ranks,
         skill_last_used: BTreeMap::new(),
+        skill_practice: BTreeMap::new(),
         tags,
         seed,
         content_version: cv.clone(),

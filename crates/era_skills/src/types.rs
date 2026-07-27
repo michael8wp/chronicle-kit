@@ -228,12 +228,16 @@ pub struct Profile {
     pub occupation_id: String,
     /// Core package + optional interlink extras (and their prereqs), sorted by id.
     pub skill_ids: Vec<String>,
-    /// Rank per skill (rolled at mint; may demote via atrophy).
+    /// Rank per skill (rolled at mint; may demote via atrophy or promote via growth).
     pub skill_ranks: BTreeMap<String, Rank>,
     /// Last practice tick per skill id (host clock). Missing → treated as 0 at atrophy.
-    /// Updated by [`crate::atrophy::record_skill_use`]; unused skills demote/drop.
+    /// Updated by [`crate::atrophy::record_skill_use`] / [`crate::growth::practice_skill`].
     #[serde(default)]
     pub skill_last_used: BTreeMap<String, u64>,
+    /// Practice uses toward the next rank (reset on promote / demote / drop).
+    /// Updated by [`crate::growth::practice_skill`].
+    #[serde(default)]
+    pub skill_practice: BTreeMap<String, u32>,
     /// Occupation tags sorted unique ascending.
     pub tags: Vec<String>,
     /// Seed used for mint RNG.
