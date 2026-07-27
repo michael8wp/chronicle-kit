@@ -10,7 +10,7 @@
 | **Status** | Approved for implementation · rev 5 — Appendix A combat (post-v0) |
 | **Version** | 0.0.1 design · rev 5 |
 | **Audience** | Engineers scaffolding a fresh repo from this document |
-| **Branding note** | **Not** `tstn_engine`, **not** `bevy_godot4`, **not** physics packaging. Product name: **chronicle-kit**. Archives stay clean. |
+| **Branding note** | Product name: **chronicle-kit**. Core libraries are engine-agnostic (no Bevy/Godot dependency). |
 
 ---
 
@@ -20,7 +20,7 @@ This project is a **fresh repository** that provides two cooperating libraries a
 
 1. **`era_skills`** — Historical capability graph and character-identity **mint**. Eras (Paleolithic, Neolithic, …) contain versioned skill trees and occupations. `mint(era, seed, constraints) → Profile` produces hard-coded NPCs, AI NPC seeds, or random player characters with historically framed loadouts.
 
-2. **`vital_graph`** — Runtime multi-channel body balances (software shape salvaged from TSTN, domain fully renounced). Channels: health, stamina, hunger, thirst, fatigue. Discrete `tick`/`step` with transfer, decay, burn. **No physics cosplay** (no EM/grav fields, no GW170817, no Wheeler–Feynman marketing). **No mana/magic in v0** (later pack / feature flag only).
+2. **`vital_graph`** — Runtime multi-channel body balances. Channels: health, stamina, hunger, thirst, fatigue. Discrete `tick`/`step` with transfer, decay, burn. **No mana/magic in v0** (later pack / feature flag only).
 
 3. **`chronicle_join`** — Thin join: `mint → spawn → tick`. Profile (identity) maps once to initial `BodyState` + `ActionAllowList`. Tick mutates only runtime; retrain/respawn may re-mint.
 
@@ -30,7 +30,7 @@ This project is a **fresh repository** that provides two cooperating libraries a
 
 **Product shape (locked):** non-visual **continuous** sim core for open-world / **MMO-able** hosts. Active and passive body effects share one `apply`/`tick` timeline (no battle mode). The library is not a renderer and not the multiplayer service; hosts may embed it in VR/AR/mobile/desktop/server.
 
-**v0 is a local vertical slice**, not an MMO or public hosting platform. Definition of done (from TSTN `SALVAGE.md`, with normative action ordering):
+**v0 is a local vertical slice**, not an MMO or public hosting platform. Definition of done (normative action ordering):
 
 ```text
 1. era_skills.mint(era="NEO", seed=42, default constraints) -> Profile
@@ -38,29 +38,24 @@ This project is a **fresh repository** that provides two cooperating libraries a
 3. Host resolves food_grain -> Action::Eat { numerics }; body.apply(Eat); body.apply(TakeDamage { amount: 10.0 })
 4. body.tick(10)  // passive + cross-channel only; actions are OUTSIDE the tick loop
 5. assert Profile + final BodyState match data/fixtures/mint_tick_golden.json (f64 epsilon policy below)
-6. no mention of LIGO / GW170817 / Wheeler–Feynman in the README
 ```
 
 ---
 
 ## Background & Motivation
 
-### Two prior engines, one mental model
+### Motivation
 
-| Thread | Path | Role | Status |
-|--------|------|------|--------|
-| **Character / civilization** | `C:\Projects\World-Building\era-skills-engine` | Occupations + skill-tree JSON, historical framing | Content-rich but **entangled with upstream `bevy_godot4` crate/README**; skill trees use nonstandard `//` comments |
-| **Runtime graph** | `C:\tstn_engine` | Multi-channel balances, rate transfer, damping, JSON scenarios, seed culture | **Archived** with honesty pass (`CLAIMS.md`, `SALVAGE.md`, `POSTMORTEM.md`); physics packaging must **not** ship |
+**NPC/PC identity generation + body runtime** as cooperating libraries: a historical skill/occupation mint plus multi-channel body balances, joined by a thin spawn/tick layer.
 
-The postmortem insight worth keeping: *transactional graphs that mint consistent states* are a general pattern. Physics was one domain; **NPC/PC identity generation + body runtime** is the shippable product pivot.
 
-### Pain points of the current state
+### Starting constraints (historical design notes)
 
-1. **era-skills-engine is not a SoR for identity** — crate name/packaging is Bevy–Godot bridge (`Cargo.toml` `name = "bevy_godot4"`); skill/occupation data rides along an engine glue tree.
-2. **Content is not CI-gated** — `data/skills/skill-tree.json` and root `skills-tree.json` contain `//` comments (strict parsers fail). Note: `data/occupations/occupations.json` is already **comment-free** valid JSON; port risk is mainly skills stubs + name→id integrity, not occupation comment stripping.
-3. **Skill stubs vs occupations** — Only ~9 skills are fully authored in the skill-tree; occupations (~90) often reference skills that exist only as `//` comment names. Shipping without a **closed-world** seed set would produce dangling refs.
-4. **TSTN software shape is valuable; claims are not** — multi-channel tokens, discrete step, scenario JSON, monitors, init/step/models split are salvageable (`SALVAGE.md`). EM/strong/Higgs/grav names, phase rotation, advanced-wave reverse pass, and GW170817 product myth are **leave-behind**.
-5. **No thin join exists** — identity mint and body tick never met at a typed `spawn` boundary.
+1. **Identity SoR must be engine-agnostic** — skill/occupation data and mint APIs must not depend on a game engine bridge.
+2. **Content must be CI-gated** — strict JSON only (no // comments); closed-world skill refs.
+3. **Closed-world seed** — ship only complete skill records so occupations never dangle.
+4. **Vitals shape** — multi-channel balances, discrete step, scenario/template JSON, clear init/step split; game body channels only.
+5. **Thin join** — identity mint and body tick meet at a typed spawn boundary.
 
 ### Why greenline-plants discipline
 
@@ -97,9 +92,9 @@ v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalo
 | G3 | Deterministic mint | Same `(era, seed, constraints)` + pinned content → same `Profile` (seed-only RNG; see Key Decisions) |
 | G4 | Deterministic tick | Same starting `BodyState` + action sequence → same channels within epsilon policy |
 | G5 | Vertical slice example | `examples/mint_and_tick`: mint NEO → spawn → Eat → TakeDamage → tick(10) → golden |
-| G6 | Salvage software patterns only | Multi-channel balances, rate transfer, damping, scenario JSON, init/step split — **no physics branding** |
+| G6 | Body vitals patterns | Multi-channel balances, rate transfer, damping, scenario JSON, init/step split — game vitals only |
 | G7 | Closed-world NEO seed content | Explicit inventory of skill + occupation ids; every occupation skill resolves |
-| G8 | Fresh branding | Repo **chronicle-kit** at `C:\Projects\chronicle-kit`; README does not claim LIGO, EM fields, or Bevy/Godot as core deps |
+| G8 | Fresh branding | Repo **chronicle-kit** at `C:\Projects\chronicle-kit`; README markets sim core only (not a renderer/engine) |
 | G9 | Hard-historical content tone | Skill/occupation prose is educational / historically framed; no fantasy magic in v0 content |
 
 ### Content roadmap note (goals vs v0 scope)
@@ -113,14 +108,12 @@ v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalo
 ### Non-Goals (v0)
 
 - **No Godot, Bevy, or game-engine requirement** for core libraries (engines are optional future consumers)
-- **No LIGO / GW170817 / Wheeler–Feynman / EM-grav field physics** packaging or marketing
 - **No accounts, multiplayer, MMO hosting, or global public substrate** in v0
 - **No full historical encyclopedia** of all eras — v0 ships **one era (NEO)** with a small closed skill/occupation set (modern eras are long-term content work, not v0)
 - **No mana / magic systems** in v0 — later pack / feature flag only; default channel set excludes mana
 - **No spatial AoE / world graph** required for v0
 - **No AI LLM integration** for mint (seeded combinatorial mint only)
 - **No multipass combat tables** (offer / counter / resolve) — continuous pure-numeric actions + ongoing effects + passive rates; tabled combat is post-v0 ([Appendix A](#appendix-a--combat-resolve-post-v0))
-- **No resurrection of `tstn_engine` or `era-skills-engine` packaging** — copy content/patterns, not product identity
 - **No dedicated browse CLI or web UI** in v0 DoD (read APIs on `ContentPack` only)
 
 ### Long-term north star (out of v0 scope)
@@ -144,7 +137,7 @@ Public global games-space substrate for NPC/PC generation, powered by expanding 
 | **Content format** | **JSON only** (not RON/TOML) for v0 data | Matches greenline/CI; RON deferred (see Alternatives). |
 | **Skill/occupation IDs** | `^skill_[a-z0-9_]+$`, `^job_[a-z0-9_]+$` | Stable graph edges; display names separate. |
 | **Pack version** | Single **pack-level** `content_version` in `data/pack.json` (v0 one era) | Avoid dual version sources; eras omit independent version. |
-| **Vitals channels (v0)** | `health`, `stamina`, `hunger`, `thirst`, `fatigue` | Mana **not shipped in v0** (feature-gated off; later pack only). SALVAGE listed mana as illustrative only. |
+| **Vitals channels (v0)** | `health`, `stamina`, `hunger`, `thirst`, `fatigue` | Mana **not shipped in v0** (feature-gated off; later pack only). |
 | **Numeric type** | `f64` + **epsilon compare** on goldens | `abs_eps = 1e-9` for channel floats; exact for ints/strings/bools. Not bit-identical multi-OS claim. |
 | **RNG** | **`rand_chacha::ChaCha8Rng`** seeded from `u64` via `SeedableRng::seed_from_u64` | Stable algorithm; pin `rand` + `rand_chacha` in workspace `Cargo.lock`. **Not** `StdRng`. |
 | **Seed mixing** | **Seed-only** for mint/spawn RNG (do **not** hash `content_version` into RNG) | Content edits that change eligible sets still change outputs; seed+same content = stable goldens. Profile still *records* `content_version` for audit. |
@@ -156,7 +149,7 @@ Public global games-space substrate for NPC/PC generation, powered by expanding 
 | **Graph library** | **No petgraph in v0** | Single-body multi-channel state. |
 | **Skill tree structure** | Flattened records + ID refs | Schema-validatable. |
 | **Engine bindings** | None in core | Pure lib + CLI example. |
-| **Honesty / claims** | S-tier software only; **CI banned-term grep on README + crate rustdoc** (not `CLAIMS.md` / `docs/**`) | Honest CLAIMS may name renounced claims; see Observability. |
+| **Honesty / claims** | S-tier software only in `CLAIMS.md`; README markets sim middleware | Prefer under-claim in public surfaces. |
 | **Repo location** | **`C:\Projects\chronicle-kit`** | User decision (final). |
 | **Licensing** | **Placeholder in PR1** (`LICENSE` deferred or `UNLICENSED` note until user picks) | Still open — does not block code PRs. |
 | **Mint ranks** | All skills **`Basic`** in v0 | No RNG rank rolls until content needs them. |
@@ -376,7 +369,7 @@ Pattern (JSON Schema): `"^skill_[a-z0-9_]+$"` / `"^job_[a-z0-9_]+$"`.
 
 #### Closed-world NEO inventory
 
-v0 ships **only complete records**. Food + tool paths came from era-skills-engine seed; **pottery + shelter** are authored as a linked domain (shared clay + hearth roots).
+v0 ships **only complete records**. Food + tool paths and **pottery + shelter** form a linked domain (shared clay + hearth roots).
 
 **Skills (expand only with full fields):**
 
@@ -587,9 +580,9 @@ CONST: DEFAULT_ASSIGN_WEIGHT = 0.1
 | `thirst` | 0..=max_thirst | `+= thirst_per_tick` |
 | `fatigue` | 0..=max_fatigue | `+= fatigue_per_tick` |
 
-#### Salvaged patterns → game form
+#### Body vitals patterns
 
-| TSTN (leave branding) | vital_graph (keep shape) |
+| Pattern | vital_graph form |
 |-----------------------|---------------------------|
 | Multi-field token balances | `Channels` as `f64` |
 | Rate-based transfer | `Action` numeric transfers |
@@ -600,7 +593,7 @@ CONST: DEFAULT_ASSIGN_WEIGHT = 0.1
 | Monitors | optional tick snapshots |
 | init / step / models | body / step / actions / rules |
 
-**Not ported:** complex amplitudes, phase, Minkowski, advanced/retarded reverse graph, petgraph chains.
+**Not in v0:** multi-entity world graphs, multipass combat tables as core kit.
 
 #### Public API (`vital_graph`)
 
@@ -1035,12 +1028,7 @@ Greenline-style: checked-in vectors + generator path; never hand-edit floats wit
 5. Id pattern checks; unique ids across files.
 6. Pack `content_version` present.
 7. Golden fixture schema validate (structure); full mint/tick compare in tests.
-8. **Banned-term grep (marketing surface only)** — see Observability for full scope.
-   Fail if match `(?i)LIGO|GW170817|Wheeler.?Feynman|first.principles|graviton` in:
-   - `README.md`
-   - crate `**/src/**/*.rs` module-level / doc comments that ship as rustdoc (practically: `crates/*/src/lib.rs` and public `//!` / `///` in `src/`)
-   **Exempt (must not fail CI):** `CLAIMS.md` (may name renounced claims), entire `docs/**`, `data/**`, test sources, this design doc, changelogs that quote archives.
-   Rationale: honest S-tier CLAIMS must be allowed to write “do not claim GW170817 …” without grepping itself red.
+8. Content + golden validation only.
 
 ---
 
@@ -1089,19 +1077,19 @@ fn main() -> Result<()> {
 
 Greenfield. Comparative:
 
-| Concern | Old (do not ship) | New |
-|---------|-------------------|-----|
-| Identity | Informal JSON in Godot-entangled tree | `era_skills::mint` → `Profile` |
-| Runtime | `TstnGraph` + field tensors | `BodyState` + pure-numeric `Action` |
-| Food / items | N/A | `foods/*.json` → resolved **outside** vitals |
-| Init | spacetime chain JSON | `ContentPack` + `BodyTemplatePack` + `spawn` |
-| Channels | em/strong/weak/higgs/grav | health/stamina/hunger/thirst/fatigue |
+| Concern | Approach |
+|---------|----------|
+| Identity | `era_skills::mint` → `Profile` |
+| Runtime | `BodyState` + pure-numeric `Action` |
+| Food / items | `foods/*.json` → resolved **outside** vitals |
+| Init | `ContentPack` + `BodyTemplatePack` + `spawn` |
+| Channels | health/stamina/hunger/thirst/fatigue |
 
 ---
 
 ## Data Model Changes
 
-### Migration from era-skills-engine
+### Content migration notes
 
 | Source | Target | Transform |
 |--------|--------|-----------|
@@ -1111,10 +1099,6 @@ Greenfield. Comparative:
 | Occupations JSON | Mostly already strict JSON | No comment strip needed |
 | Verbose prose fields | Optional / deferred | See schema required list |
 | Category NAICS codes | optional `category_code` | metadata only |
-
-### Migration from TSTN
-
-Patterns only; rewrite tests for eat/damage/hunger. No binary compatibility.
 
 ### Content versioning
 
@@ -1151,7 +1135,7 @@ Patterns only; rewrite tests for eat/damage/hunger. No binary compatibility.
 
 | **Decision** | **f64 + abs epsilon 1e-9** on goldens |
 
-### 6. Fresh repo vs continue era-skills-engine
+### 6. Fresh repo vs continue an engine-coupled tree
 
 | **Decision** | **Fresh repo** |
 
@@ -1201,21 +1185,9 @@ v0 is a **local library**.
 |-------|-------------|
 | Logging | optional `tracing` feature |
 | Tick monitors | optional snapshots |
-| CI | `cargo test --locked`, clippy `-D warnings`, `validate_content`, golden test, **banned-term grep (scoped)** |
-| Claims | `CLAIMS.md` S-tier; may *name* forbidden claims to renounce them; README links; Implementation cheat sheet |
+| CI | `cargo test --locked`, clippy `-D warnings`, `validate_content`, golden test |
+| Claims | `CLAIMS.md` S-tier software claims; README links; Implementation cheat sheet |
 
-**Banned-term CI (normative scope):**
-
-| In scope (fail on hit) | Out of scope (exempt) |
-|------------------------|------------------------|
-| `README.md` | `CLAIMS.md` |
-| `crates/*/src/**/*.rs` rustdoc / module docs (`//!`, `///`) | `docs/**` (including design, prior-art, content-port) |
-| | `data/**`, tests, examples’ long comments if needed |
-| | `CHANGELOG.md` / archive quotes |
-
-Tokens (case-insensitive): `LIGO`, `GW170817`, `Wheeler-Feynman`, `Wheeler–Feynman`, `first principles` / `first-principles`, `graviton`.
-
-Purpose: keep **product marketing** (README + public crate docs) free of physics overclaim language. Purpose is **not** to ban honesty documentation that lists renounced claims.
 
 ---
 
@@ -1243,7 +1215,7 @@ Golden failure blocks merge. Pin crate versions. No prod service.
 |------|----------|------------|
 | Porting skill stubs | High | Closed-world inventory; fail CI on dangling skill_ids |
 | Action model drift | High | Model A locked; pure numerics only in vital_graph |
-| Physics language leak | High | Banned-term CI + CLAIMS |
+| Scope creep | High | Non-goals + CLAIMS |
 | HashMap nondeterminism | Med | BTree* only for RNG-affecting iteration |
 | f64 multi-OS noise | Low | 1e-9 abs epsilon |
 | Scope creep engines/MMO | High | Non-goals; PR rejection |
@@ -1267,7 +1239,7 @@ Golden failure blocks merge. Pin crate versions. No prod service.
 2. **Public remote** — GitHub org/user/visibility when ready.
 3. **Post-v0 first consumer** — CLI, Bevy, Godot GDExtension, Python — packaging only (does not affect v0 core).
 
-**Closed by prior design revs (no longer open):** seed mixing = seed-only; action model = A; RNG = ChaCha8Rng; join crate name = `chronicle_join`; f64 epsilon = 1e-9 abs; mint ranks = all Basic; no interlink sampling; pack-level content_version; allow-list host-advisory; required_skill_ids = direct skill_ids only; banned-term CI excludes CLAIMS.md/docs.
+**Closed by prior design revs (no longer open):** seed mixing = seed-only; action model = A; RNG = ChaCha8Rng; join crate name = `chronicle_join`; f64 epsilon = 1e-9 abs; mint ranks = all Basic; no interlink sampling; pack-level content_version; allow-list host-advisory; required_skill_ids = direct skill_ids only; CLAIMS.md is software claims only.
 
 ---
 
@@ -1277,10 +1249,7 @@ Golden failure blocks merge. Pin crate versions. No prod service.
 |----------|-------------|
 | **This design (canonical copy)** | `C:\Projects\designs\era-skills-vitals-design.md` |
 | **Target repo** | `C:\Projects\chronicle-kit` (scaffold PR1) |
-| Era skills data | `C:\Projects\World-Building\era-skills-engine\data\occupations\occupations.json` (comment-free), `data\skills\skill-tree.json` (// stubs) |
-| Comment-laden tree | `C:\Projects\World-Building\era-skills-engine\skills-tree.json` |
-| TSTN salvage / transition / claims / postmortem | `C:\tstn_engine\` |
-| TSTN patterns | `src\models.rs`, `stepper.rs`, `init.rs` |
+| Reference content | data/ in this repo (NEO/BRZ/IRN packs) |
 | Greenline design + validate + schema | `C:\Users\micha\greenline-plants\docs\design.md`, `scripts\validate-content.ts`, `data\schema\plant.schema.json` |
 
 ---
@@ -1292,9 +1261,9 @@ Each PR leaves **`cargo test --locked` + content validate** green on `main`. Ind
 ### PR1 — Workspace scaffold, CLAIMS, CI skeleton
 
 - **Title:** `chore: scaffold Cargo workspace, crates stubs, CI, CLAIMS`
-- **Files:** workspace `Cargo.toml` (pin `rand`, `rand_chacha`); stub crates `era_skills`, `vital_graph`, `chronicle_join`; README; CLAIMS.md; CI (`test --locked`, clippy, fmt, **banned-term grep on README + crate rustdoc only — not CLAIMS.md / docs/**`); LICENSE placeholder note; `.gitignore`
+- **Files:** workspace `Cargo.toml` (pin `rand`, `rand_chacha`); stub crates `era_skills`, `vital_graph`, `chronicle_join`; README; CLAIMS.md; CI (`test --locked`, clippy, fmt); LICENSE placeholder note; `.gitignore`
 - **Dependencies:** none
-- **Description:** Scaffold under `C:\Projects\chronicle-kit`. Fresh branding (**chronicle-kit**); empty modules. No content yet. License file optional until license Open Question decided. CLAIMS may mention renounced physics terms; CI must not false-positive on it.
+- **Description:** Scaffold under `C:\Projects\chronicle-kit`. Fresh branding (**chronicle-kit**); empty modules. No content yet. License file optional until license Open Question decided.
 
 ### PR2 — Content schemas + pack.json + template/food shells + validator
 
@@ -1356,9 +1325,9 @@ Each PR leaves **`cargo test --locked` + content validate** green on `main`. Ind
 ### PR10 — Docs polish, rustdoc, authoring guide
 
 - **Title:** `docs: rustdoc, content-authoring, architecture, CHANGELOG`
-- **Files:** rustdoc; `docs/content-authoring.md`; README cheat sheet; prior-art links
+- **Files:** rustdoc; `docs/content-authoring.md`; README cheat sheet
 - **Dependencies:** PR9
-- **Description:** Onboarding; archives as read-only prior art.
+- **Description:** Onboarding; CLAIMS software registry; host-integration notes.
 
 ### PR11 — (Optional) WASM smoke + feature flags
 
@@ -1386,7 +1355,7 @@ Action model A:
   foods/*.json resolved in chronicle_join / host
 
 Do not:
-  - Add EM/grav/phase/LIGO/GW170817/Wheeler–Feynman language to README or public rustdoc (CI grep; CLAIMS/docs exempt for renunciations)
+  - Market chronicle-kit as a renderer, MMO service, or physics engine
   - Make Godot/Bevy a core dependency
   - Allow // in JSON content
   - Put tick logic or food_id inside era_skills / vital_graph content coupling
@@ -1418,13 +1387,13 @@ Do not:
 
 ### Why multipass vocabulary still exists
 
-A natural reading of the old TSTN “forward / reverse / crystallize” multipass is a **game combat handshake**, not spacetime physics:
+Optional multipass combat can be read as a **game combat handshake**:
 
-| Old physics label | Optional discrete meaning |
+| Pass | Optional discrete meaning |
 |-------------------|---------------------------|
-| Forward pass | **Offer** — intents declared by actors |
-| Reverse pass | **Counter** — defenses / reactions |
-| Crystallize | **Resolve** — table-driven net effects → pure vitals actions |
+| Offer | Intents declared by actors |
+| Counter | Defenses / reactions |
+| Resolve | Table-driven net effects → pure vitals actions |
 
 v0 **does not** require multipass. Single-body channels + host-ordered `apply` / `tick` are enough. Continuous XR hosts emit many contact samples per second instead of turns.
 
@@ -1496,7 +1465,7 @@ Magic (e.g. mana channel, mana shields) stays a **later feature pack**, consiste
 
 ### Explicit non-goals for this appendix
 
-- No retarded/advanced/crystallized **physics** names in public APIs.  
+- No multipass combat tables in v0 core APIs.  
 - No requirement that counter pass “reverses” a graph.  
 - No simultaneous multi-entity world graph in the first combat PR—start with **two actors**, table resolve, then expand.  
 - No claim that v0 `TakeDamage` is the full combat system.

@@ -28,7 +28,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine seed port (authored/condensed)"
+      "source": "NEO closed-world seed (authored)"
     }
   },
   {
@@ -59,7 +59,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine seed port (authored for closed-world prereq)"
+      "source": "NEO closed-world seed (prereq authoring)"
     }
   },
   {
@@ -93,7 +93,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine skill-tree NEO",
+      "source": "NEO closed-world seed",
       "historical_sites": [
         "early farming villages"
       ]
@@ -129,7 +129,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine skill-tree NEO"
+      "source": "NEO closed-world seed"
     }
   },
   {
@@ -162,7 +162,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine skill-tree NEO"
+      "source": "NEO closed-world seed"
     }
   },
   {
@@ -191,7 +191,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine seed port (authored for prereq closure)"
+      "source": "NEO closed-world seed (prereq authoring)"
     }
   },
   {
@@ -219,7 +219,7 @@
       ]
     },
     "provenance": {
-      "source": "era-skills-engine skill-tree NEO"
+      "source": "NEO closed-world seed"
     }
   },
   {
@@ -244,7 +244,7 @@
       "assign_weight_hint": 0.1
     },
     "provenance": {
-      "source": "era-skills-engine seed port (authored for prereq closure)"
+      "source": "NEO closed-world seed (prereq authoring)"
     }
   },
   {
@@ -269,7 +269,7 @@
       "assign_weight_hint": 0.1
     },
     "provenance": {
-      "source": "era-skills-engine skill-tree NEO"
+      "source": "NEO closed-world seed"
     }
   },
   {

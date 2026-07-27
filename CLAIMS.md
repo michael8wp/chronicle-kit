@@ -1,15 +1,14 @@
 # Claims registry — chronicle-kit
 
-**Status:** Active software project (v0). Software claims only.
+**Status:** Active software project. Software claims only.
 
 | Tier | Meaning |
 |------|---------|
 | **S — Software** | Code does this on a machine |
 | **N — Numerical** | Deterministic sim outputs under fixed seed + content (in-simulator) |
 | **H — Hypothesis** | Game design / historical framing ideas |
-| **X — Forbidden** | Must not appear as product claims |
 
-## S — Supported (target v0)
+## S — Supported
 
 | ID | Claim |
 |----|--------|
@@ -53,24 +52,6 @@
 | S37 | **People-conflict v1**: host-reported harm/theft/breach/insult; standing+cohesion fallout; feuds; no kit PvP damage; sandbox `conflict` |
 | S38 | **§7 information/truth v1**: document quality; archive deposit/withdraw + standing gate; forge + inspect; study legibility; sandbox `forge` / `inspect` / `archive deposit` |
 | S39 | **Content 0.5.1 + Snapshot extensions v1**: IRN animals; water/meat/milk foods; typed `extensions` (stocks, places, contracts, conflicts, archive, social, dens, …) |
-
-## X — Forbidden product claims
-
-Do **not** claim in README or crate rustdoc:
-
-- LIGO / Virgo / GW170817 “reproduction” or multimessenger physics validation  
-- Wheeler–Feynman / first-principles spacetime physics as this product’s purpose  
-- EM / strong / weak / Higgs / gravitational field simulation as game vitals  
-- That this is a peer-reviewed historical encyclopedia of all human occupations  
-
-Honest discussion of renounced prior art may live in **this file** and `docs/**` only.
-
-## Prior art (read-only)
-
-| Archive | Role |
-|---------|------|
-| `C:\Projects\World-Building\era-skills-engine` | Content inspiration (occupations/skills); was entangled with bevy_godot4 |
-| `C:\tstn_engine` | Graph/step salvage patterns only; physics packaging discarded |
 
 ## Preferred one-liner
 

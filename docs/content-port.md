@@ -27,12 +27,11 @@ Examples:
 | Bone/Antler Carving | `skill_bone_antler_carving` |
 | Land Steward Generalist | `job_land_steward_generalist` |
 
-## Source archives
+## Authoring notes
 
-| Source | Use |
-|--------|-----|
-| `C:\Projects\World-Building\era-skills-engine\data\skills\skill-tree.json` | Prose inspiration; many `//` stubs — **do not port stubs** |
-| `...\data\occupations\occupations.json` | Job names/historical text; only if all `skills` resolve |
+- Port **only complete** skill records (no stub/`//` names).  
+- Every occupation `skill_ids` entry must exist in the skill pack (closed-world CI).  
+- Prefer educational hard-historical prose; no magic in v0 packs.
 
 ## Seed inventory
 

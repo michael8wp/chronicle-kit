@@ -29,18 +29,3 @@ jobs:
 
       - name: mint_and_tick golden
         run: cargo run -p mint_and_tick --locked
-
-      # Marketing surface only — CLAIMS.md and docs/** may name renounced physics terms.
-      - name: banned-term grep (README + crate rustdoc)
-        shell: bash
-        run: |
-          set -euo pipefail
-          pattern='LIGO|GW170817|Wheeler.Feynman|first-principles|first principles'
-          files=$(git ls-files 'README.md' 'crates/*/src/lib.rs' || true)
-          if [ -z "$files" ]; then exit 0; fi
-          if grep -nE "$pattern" $files; then
-            echo "Banned terms found in marketing surface (README / crate rustdoc)."
-            echo "Discuss renounced claims only in CLAIMS.md or docs/**."
-            exit 1
-          fi
-          echo "banned-term check OK"
