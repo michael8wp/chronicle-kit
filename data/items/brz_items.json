@@ -4,93 +4,194 @@
     "name": "Bronze spear",
     "kind": "weapon",
     "era_introduced": "BRZ",
-    "tags": ["metal", "melee", "polearm"],
-    "description": "Cast or forged bronze spear for hunting and war.",
-    "common_via_tech": ["tech_bronze"],
-    "related_occupations": ["job_bronze_smith"],
-    "occupation_tags": ["craft"],
-    "use_skills": [
-      { "skill_id": "skill_bronze_weapon_smithing", "min_rank": "basic" }
+    "tags": [
+      "metal",
+      "melee",
+      "polearm"
     ],
-    "required_tech": ["tech_bronze"]
+    "description": "Cast or forged bronze spear for hunting and war.",
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_bronze_smith",
+      "job_town_guard",
+      "job_caravan_guard",
+      "job_river_patrol",
+      "job_chariot_runner",
+      "job_chariot_driver",
+      "job_bronze_armorer"
+    ],
+    "occupation_tags": [
+      "craft",
+      "hunter"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_bronze_weapon_smithing",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_bronze"
+    ]
   },
   {
     "id": "bronze_axe",
     "name": "Bronze axe",
     "kind": "weapon",
     "era_introduced": "BRZ",
-    "tags": ["metal", "melee", "tool"],
-    "description": "Bronze axe for timber work and close combat.",
-    "common_via_tech": ["tech_bronze"],
-    "related_occupations": ["job_bronze_smith", "job_town_wall_builder"],
-    "occupation_tags": ["craft", "laborer"],
-    "use_skills": [
-      { "skill_id": "skill_bronze_tool_finishing", "min_rank": "basic" }
+    "tags": [
+      "metal",
+      "melee",
+      "tool"
     ],
-    "required_tech": ["tech_bronze"]
+    "description": "Bronze axe for timber work and close combat.",
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_bronze_smith",
+      "job_town_wall_builder",
+      "job_town_guard",
+      "job_bronze_tool_finisher"
+    ],
+    "occupation_tags": [
+      "craft",
+      "laborer"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_bronze_tool_finishing",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_bronze"
+    ]
   },
   {
     "id": "copper_ingot",
     "name": "Copper ingot",
     "kind": "material",
     "era_introduced": "BRZ",
-    "tags": ["metal", "trade"],
+    "tags": [
+      "metal",
+      "trade"
+    ],
     "description": "Smelted copper stock.",
-    "common_via_tech": ["tech_copper_smelting"],
-    "related_occupations": ["job_copper_furnace_hand"],
-    "occupation_tags": ["craft"]
+    "common_via_tech": [
+      "tech_copper_smelting"
+    ],
+    "related_occupations": [
+      "job_copper_furnace_hand"
+    ],
+    "occupation_tags": [
+      "craft"
+    ]
   },
   {
     "id": "bronze_ingot",
     "name": "Bronze ingot",
     "kind": "material",
     "era_introduced": "BRZ",
-    "tags": ["metal", "trade"],
+    "tags": [
+      "metal",
+      "trade"
+    ],
     "description": "Alloyed bronze stock for tools and weapons.",
-    "common_via_tech": ["tech_bronze"],
-    "related_occupations": ["job_bronze_smith"],
-    "occupation_tags": ["craft"]
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_bronze_smith"
+    ],
+    "occupation_tags": [
+      "craft"
+    ]
   },
   {
     "id": "plow",
     "name": "Plow",
     "kind": "tool",
     "era_introduced": "BRZ",
-    "tags": ["agriculture", "wood"],
-    "description": "Early plow for opening soils with draft animals.",
-    "common_via_tech": ["tech_plow"],
-    "related_occupations": ["job_plow_team_driver"],
-    "occupation_tags": ["food", "laborer"],
-    "use_skills": [
-      { "skill_id": "skill_plow_agriculture", "min_rank": "basic" }
+    "tags": [
+      "agriculture",
+      "wood"
     ],
-    "required_tech": ["tech_plow"]
+    "description": "Early plow for opening soils with draft animals.",
+    "common_via_tech": [
+      "tech_plow"
+    ],
+    "related_occupations": [
+      "job_plow_team_driver"
+    ],
+    "occupation_tags": [
+      "food",
+      "laborer"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_plow_agriculture",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_plow"
+    ]
   },
   {
     "id": "cart",
     "name": "Wheeled cart",
     "kind": "tool",
     "era_introduced": "BRZ",
-    "tags": ["transport", "wood"],
-    "description": "Cart for moving grain, metal, and pottery.",
-    "common_via_tech": ["tech_wheel"],
-    "related_occupations": ["job_cart_hauler"],
-    "occupation_tags": ["laborer", "generalist"],
-    "use_skills": [
-      { "skill_id": "skill_wheel_transport", "min_rank": "basic" }
+    "tags": [
+      "transport",
+      "wood"
     ],
-    "required_tech": ["tech_wheel"]
+    "description": "Cart for moving grain, metal, and pottery.",
+    "common_via_tech": [
+      "tech_wheel"
+    ],
+    "related_occupations": [
+      "job_cart_hauler",
+      "job_caravan_guard",
+      "job_caravan_trader"
+    ],
+    "occupation_tags": [
+      "laborer",
+      "generalist"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_wheel_transport",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_wheel"
+    ]
   },
   {
     "id": "beer",
     "name": "Grain beer",
     "kind": "drink",
     "era_introduced": "BRZ",
-    "tags": ["fermented", "staple"],
+    "tags": [
+      "fermented",
+      "staple"
+    ],
     "description": "Weak fermented grain drink common in early towns.",
-    "common_via_tech": ["tech_early_agriculture"],
-    "occupation_tags": ["food"],
-    "related_occupations": ["job_storehouse_scribe", "job_plow_team_driver"],
+    "common_via_tech": [
+      "tech_early_agriculture"
+    ],
+    "occupation_tags": [
+      "food"
+    ],
+    "related_occupations": [
+      "job_storehouse_scribe",
+      "job_plow_team_driver"
+    ],
     "consume": {
       "hunger_relief": 5.0,
       "thirst_relief": 15.0,
@@ -102,62 +203,213 @@
     "name": "Tin ingot",
     "kind": "material",
     "era_introduced": "BRZ",
-    "tags": ["metal", "trade"],
+    "tags": [
+      "metal",
+      "trade"
+    ],
     "description": "Refined tin for bronze alloy.",
-    "common_via_tech": ["tech_tin_trade"],
-    "related_occupations": ["job_tin_prospector"],
-    "occupation_tags": ["craft"]
+    "common_via_tech": [
+      "tech_tin_trade"
+    ],
+    "related_occupations": [
+      "job_tin_prospector"
+    ],
+    "occupation_tags": [
+      "craft"
+    ]
   },
   {
     "id": "clay_tablet",
     "name": "Clay tablet",
     "kind": "other",
     "era_introduced": "BRZ",
-    "tags": ["record", "admin"],
+    "tags": [
+      "record",
+      "admin"
+    ],
     "description": "Early administrative writing surface.",
-    "common_via_tech": ["tech_early_record_keeping"],
-    "related_occupations": ["job_storehouse_scribe"],
-    "occupation_tags": ["scholar"]
+    "common_via_tech": [
+      "tech_early_record_keeping"
+    ],
+    "related_occupations": [
+      "job_storehouse_scribe"
+    ],
+    "occupation_tags": [
+      "scholar"
+    ]
   },
   {
     "id": "woven_cloth",
     "name": "Woven cloth",
     "kind": "material",
     "era_introduced": "BRZ",
-    "tags": ["textile"],
+    "tags": [
+      "textile"
+    ],
     "description": "Loom-woven cloth for clothing and trade.",
-    "common_via_tech": ["tech_textile_loom"],
-    "occupation_tags": ["craft"]
+    "common_via_tech": [
+      "tech_textile_loom"
+    ],
+    "occupation_tags": [
+      "craft"
+    ]
   },
   {
     "id": "chariot",
     "name": "Chariot",
     "kind": "tool",
     "era_introduced": "BRZ",
-    "tags": ["transport", "elite"],
+    "tags": [
+      "transport",
+      "elite"
+    ],
     "description": "Light wheeled war or status vehicle.",
-    "common_via_tech": ["tech_chariot"],
-    "occupation_tags": ["laborer"]
+    "common_via_tech": [
+      "tech_chariot"
+    ],
+    "occupation_tags": [
+      "laborer"
+    ],
+    "related_occupations": [
+      "job_chariot_runner",
+      "job_chariot_driver"
+    ]
   },
   {
     "id": "river_boat",
     "name": "River boat",
     "kind": "tool",
     "era_introduced": "BRZ",
-    "tags": ["transport", "water"],
+    "tags": [
+      "transport",
+      "water"
+    ],
     "description": "River craft for bulk goods and people.",
-    "common_via_tech": ["tech_river_boat"],
-    "occupation_tags": ["laborer", "generalist"]
+    "common_via_tech": [
+      "tech_river_boat"
+    ],
+    "occupation_tags": [
+      "laborer",
+      "generalist"
+    ],
+    "related_occupations": [
+      "job_river_patrol",
+      "job_river_boatman"
+    ]
   },
   {
     "id": "granary_token",
     "name": "Granary token",
     "kind": "other",
     "era_introduced": "BRZ",
-    "tags": ["admin", "food"],
+    "tags": [
+      "admin",
+      "food"
+    ],
     "description": "Claim marker against storehouse grain.",
-    "common_via_tech": ["tech_temple_admin", "tech_early_record_keeping"],
-    "related_occupations": ["job_storehouse_scribe"],
-    "occupation_tags": ["scholar", "food"]
+    "common_via_tech": [
+      "tech_temple_admin",
+      "tech_early_record_keeping"
+    ],
+    "related_occupations": [
+      "job_storehouse_scribe"
+    ],
+    "occupation_tags": [
+      "scholar",
+      "food"
+    ]
+  },
+  {
+    "id": "bronze_helmet",
+    "name": "Bronze helmet",
+    "kind": "weapon",
+    "era_introduced": "BRZ",
+    "tags": [
+      "metal",
+      "armor"
+    ],
+    "description": "Fitted bronze head protection for guards and chariot crews.",
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_bronze_armorer",
+      "job_town_guard",
+      "job_chariot_runner"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "craft"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_bronze_armor_fitting",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_bronze"
+    ]
+  },
+  {
+    "id": "bronze_scale",
+    "name": "Bronze scale armor",
+    "kind": "material",
+    "era_introduced": "BRZ",
+    "tags": [
+      "metal",
+      "armor"
+    ],
+    "description": "Linked or sewn bronze scales for elite body protection.",
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_bronze_armorer"
+    ],
+    "occupation_tags": [
+      "craft",
+      "hunter"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_bronze_armor_fitting",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_bronze"
+    ]
+  },
+  {
+    "id": "leather_shield",
+    "name": "Leather shield",
+    "kind": "tool",
+    "era_introduced": "BRZ",
+    "tags": [
+      "hide",
+      "armor",
+      "defense"
+    ],
+    "description": "Hide-covered shield for wall watch and caravan escort.",
+    "common_via_tech": [
+      "tech_bronze"
+    ],
+    "related_occupations": [
+      "job_town_guard",
+      "job_caravan_guard",
+      "job_river_patrol",
+      "job_chariot_runner",
+      "job_bronze_armorer"
+    ],
+    "occupation_tags": [
+      "hunter"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_hunting_small_game",
+        "min_rank": "basic"
+      }
+    ]
   }
 ]

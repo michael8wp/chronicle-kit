@@ -74,10 +74,10 @@
 
 ### Content growth rule
 - **Occupation counts grow geometrically era→era (×2 default).**
-- NEO: **8** jobs, **15** skills.
-- BRZ: **16** jobs, **20** skills.
-- Next era target: **32** jobs.
-- Pack `content_version`: **0.3.1** (check `data/pack.json`).
+- NEO: **13** jobs (hunter/knapper/forager adventure lean), **15** skills.
+- BRZ: **22** jobs (guard/armorer/patrol adventure lean), **20** skills.
+- Next era target: keep growing toward pre-industrial.
+- Pack `content_version`: **0.3.2** (check `data/pack.json`).
 - **Item classes** (`data/items/`): food, drink, weapon, tool, container, material — support occupations + craft outputs.
 
 ---

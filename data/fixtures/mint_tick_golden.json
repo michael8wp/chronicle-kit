@@ -8,16 +8,15 @@
     "food_id": "",
     "take_damage_amount": 10.0,
     "tick_count": 10,
-    "content_version": "0.3.1"
+    "content_version": "0.3.2"
   },
   "expected": {
     "profile": {
       "era_id": "NEO",
-      "occupation_id": "job_shelter_builder",
+      "occupation_id": "job_village_potter",
       "occupation_stage": "qualified",
       "skill_ids": [
         "skill_clay_and_earth_working",
-        "skill_earthen_shelter_building",
         "skill_hand_building_pottery",
         "skill_hearth_and_fire_tending",
         "skill_open_firing_pottery",
@@ -25,23 +24,23 @@
       ],
       "skill_ranks": {
         "skill_clay_and_earth_working": "basic",
-        "skill_earthen_shelter_building": "basic",
         "skill_hand_building_pottery": "basic",
-        "skill_hearth_and_fire_tending": "intermediate",
+        "skill_hearth_and_fire_tending": "basic",
         "skill_open_firing_pottery": "intermediate",
-        "skill_wattle_and_daub": "basic"
+        "skill_wattle_and_daub": "intermediate"
       },
       "skill_last_used": {},
+      "skill_practice": {},
       "tags": [
         "craft",
         "laborer"
       ],
       "seed": 42,
-      "content_version": "0.3.1",
+      "content_version": "0.3.2",
       "provenance": {
         "kind": "mint",
         "minted_at": null,
-        "content_version": "0.3.1"
+        "content_version": "0.3.2"
       }
     },
     "body_after": {

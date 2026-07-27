@@ -4,15 +4,22 @@
     "name": "Grain ration",
     "kind": "food",
     "era_introduced": "NEO",
-    "tags": ["staple", "crop"],
+    "tags": [
+      "staple",
+      "crop"
+    ],
     "description": "Stored cereal for eating or seed.",
-    "common_via_tech": ["tech_early_agriculture"],
+    "common_via_tech": [
+      "tech_early_agriculture"
+    ],
     "related_occupations": [
       "job_plant_selector",
       "job_land_steward_generalist",
       "job_crop_experimenter"
     ],
-    "occupation_tags": ["food"],
+    "occupation_tags": [
+      "food"
+    ],
     "consume": {
       "hunger_relief": 20.0,
       "thirst_relief": 0.0,
@@ -24,10 +31,15 @@
     "name": "Water",
     "kind": "drink",
     "era_introduced": "NEO",
-    "tags": ["staple"],
+    "tags": [
+      "staple"
+    ],
     "description": "Drinking water from stream, well, or vessel.",
     "common_via_tech": [],
-    "occupation_tags": ["food", "generalist"],
+    "occupation_tags": [
+      "food",
+      "generalist"
+    ],
     "consume": {
       "hunger_relief": 0.0,
       "thirst_relief": 25.0,
@@ -39,13 +51,26 @@
     "name": "Pottery vessel",
     "kind": "container",
     "era_introduced": "NEO",
-    "tags": ["clay", "storage"],
+    "tags": [
+      "clay",
+      "storage"
+    ],
     "description": "Hand-built open-fired pot for storage and cooking.",
-    "common_via_tech": ["tech_open_firing_pottery"],
-    "related_occupations": ["job_village_potter", "job_clay_hearth_generalist"],
-    "occupation_tags": ["craft"],
+    "common_via_tech": [
+      "tech_open_firing_pottery"
+    ],
+    "related_occupations": [
+      "job_village_potter",
+      "job_clay_hearth_generalist"
+    ],
+    "occupation_tags": [
+      "craft"
+    ],
     "use_skills": [
-      { "skill_id": "skill_hand_building_pottery", "min_rank": "basic" }
+      {
+        "skill_id": "skill_hand_building_pottery",
+        "min_rank": "basic"
+      }
     ]
   },
   {
@@ -53,13 +78,24 @@
     "name": "Earthen shelter kit",
     "kind": "material",
     "era_introduced": "NEO",
-    "tags": ["building"],
+    "tags": [
+      "building"
+    ],
     "description": "Materials and know-how markers for earthen dwelling work.",
-    "common_via_tech": ["tech_earthen_shelter"],
-    "related_occupations": ["job_shelter_builder"],
-    "occupation_tags": ["craft"],
+    "common_via_tech": [
+      "tech_earthen_shelter"
+    ],
+    "related_occupations": [
+      "job_shelter_builder"
+    ],
+    "occupation_tags": [
+      "craft"
+    ],
     "use_skills": [
-      { "skill_id": "skill_earthen_shelter_building", "min_rank": "basic" }
+      {
+        "skill_id": "skill_earthen_shelter_building",
+        "min_rank": "basic"
+      }
     ]
   },
   {
@@ -67,30 +103,63 @@
     "name": "Stone knife",
     "kind": "weapon",
     "era_introduced": "NEO",
-    "tags": ["lithic", "melee", "tool"],
-    "description": "Knapped cutting edge used as tool or close weapon.",
-    "common_via_tech": ["tech_ground_stone"],
-    "occupation_tags": ["hunter", "laborer", "food"],
-    "use_skills": [
-      { "skill_id": "skill_knapping_stone_tools", "min_rank": "basic" }
+    "tags": [
+      "lithic",
+      "melee",
+      "tool"
     ],
-    "required_tech": ["tech_ground_stone"]
+    "description": "Knapped cutting edge used as tool or close weapon.",
+    "common_via_tech": [
+      "tech_ground_stone"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "laborer",
+      "food"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_knapping_stone_tools",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_ground_stone"
+    ],
+    "related_occupations": [
+      "job_small_game_hunter",
+      "job_flint_knapper",
+      "job_forager_scout",
+      "job_bone_tool_carver",
+      "job_town_guard"
+    ]
   },
   {
     "id": "digging_stick",
     "name": "Digging stick",
     "kind": "tool",
     "era_introduced": "NEO",
-    "tags": ["wood", "agriculture"],
+    "tags": [
+      "wood",
+      "agriculture"
+    ],
     "description": "Simple wooden digger for roots and planting.",
-    "common_via_tech": ["tech_early_agriculture"],
+    "common_via_tech": [
+      "tech_early_agriculture"
+    ],
     "related_occupations": [
       "job_tuber_and_root_specialist",
       "job_land_steward_generalist"
     ],
-    "occupation_tags": ["food", "laborer"],
+    "occupation_tags": [
+      "food",
+      "laborer"
+    ],
     "use_skills": [
-      { "skill_id": "skill_root_digger", "min_rank": "basic" }
+      {
+        "skill_id": "skill_root_digger",
+        "min_rank": "basic"
+      }
     ]
   },
   {
@@ -98,13 +167,125 @@
     "name": "Herding staff",
     "kind": "tool",
     "era_introduced": "NEO",
-    "tags": ["wood", "animal"],
+    "tags": [
+      "wood",
+      "animal"
+    ],
     "description": "Staff for driving and watching early domestic herds.",
     "common_via_tech": [],
-    "related_occupations": ["job_herd_follower"],
-    "occupation_tags": ["food", "hunter"],
+    "related_occupations": [
+      "job_herd_follower"
+    ],
+    "occupation_tags": [
+      "food",
+      "hunter"
+    ],
     "use_skills": [
-      { "skill_id": "skill_animal_domestication", "min_rank": "basic" }
+      {
+        "skill_id": "skill_animal_domestication",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "dried_meat",
+    "name": "Dried meat",
+    "kind": "food",
+    "era_introduced": "NEO",
+    "tags": [
+      "hunt",
+      "staple"
+    ],
+    "description": "Sun- or fire-dried meat from small game for trail rations.",
+    "common_via_tech": [],
+    "related_occupations": [
+      "job_small_game_hunter",
+      "job_herd_follower",
+      "job_forager_scout"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "food"
+    ],
+    "consume": {
+      "hunger_relief": 18.0,
+      "thirst_relief": 0.0,
+      "stamina_gain": 4.0
+    }
+  },
+  {
+    "id": "bone_point",
+    "name": "Bone point",
+    "kind": "weapon",
+    "era_introduced": "NEO",
+    "tags": [
+      "bone",
+      "melee",
+      "projectile"
+    ],
+    "description": "Sharpened bone or antler tip for spears, arrows, or knives.",
+    "common_via_tech": [],
+    "related_occupations": [
+      "job_bone_tool_carver",
+      "job_small_game_hunter",
+      "job_flint_knapper"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "craft"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_bone_antler_carving",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "grinding_stone",
+    "name": "Grinding stone",
+    "kind": "tool",
+    "era_introduced": "NEO",
+    "tags": [
+      "lithic",
+      "craft"
+    ],
+    "description": "Ground stone for polishing edges and processing plant foods.",
+    "common_via_tech": [
+      "tech_ground_stone"
+    ],
+    "related_occupations": [
+      "job_ground_stone_worker"
+    ],
+    "occupation_tags": [
+      "craft"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_ground_stone_tools",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "leather_bundle",
+    "name": "Leather bundle",
+    "kind": "material",
+    "era_introduced": "NEO",
+    "tags": [
+      "hide",
+      "craft"
+    ],
+    "description": "Prepared hide for clothing, straps, and light armor.",
+    "common_via_tech": [],
+    "related_occupations": [
+      "job_small_game_hunter",
+      "job_herd_follower",
+      "job_bone_tool_carver"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "food"
     ]
   }
 ]

@@ -8,7 +8,8 @@
     "recommended_population": 16,
     "occupation_targets": [
       { "tag": "food", "min_count": 2, "min_stage": "apprentice" },
-      { "tag": "craft", "min_count": 1, "min_stage": "apprentice" }
+      { "tag": "craft", "min_count": 1, "min_stage": "apprentice" },
+      { "tag": "hunter", "min_count": 1, "min_stage": "apprentice" }
     ],
     "transition": {
       "next_era": "BRZ",

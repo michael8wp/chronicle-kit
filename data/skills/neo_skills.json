@@ -53,7 +53,10 @@
     ],
     "simulation": {
       "food_yield_bonus": 0.12,
-      "assign_weight_hint": 0.25
+      "assign_weight_hint": 0.25,
+      "unlocks_tech": [
+        "tech_small_game_hunting"
+      ]
     },
     "provenance": {
       "source": "era-skills-engine seed port (authored for closed-world prereq)"

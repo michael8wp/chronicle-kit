@@ -11,7 +11,7 @@
     "apprentice_skill_ids": [
       "skill_early_plant_cultivation"
     ],
-    "typical_item_classes": ["grain", "digging_stick", "water"],
+    "typical_item_classes": ["grain", "digging_stick", "water", "herding_staff"],
     "historical": "Multi-skilled caretaker of wild crops and beasts in early villages, combining sowing, herding, and digging to create food surpluses for communal sharing.",
     "tags": ["generalist", "food", "laborer"],
     "category_code": "11",
@@ -22,6 +22,7 @@
     "era": "NEO",
     "name": "Crop Experimenter",
     "skill_ids": ["skill_early_plant_cultivation"],
+    "typical_item_classes": ["grain", "digging_stick", "water", "pottery_vessel"],
     "historical": "Tester of wild seeds in small plots near villages, observing growth to select for better yields at the dawn of agriculture.",
     "tags": ["food", "generalist"],
     "category_code": "11",
@@ -32,6 +33,7 @@
     "era": "NEO",
     "name": "Herd Follower",
     "skill_ids": ["skill_animal_domestication"],
+    "typical_item_classes": ["herding_staff", "water", "dried_meat", "stone_knife"],
     "historical": "Keeper who moves with and tends early domestic herds for milk, fiber, and familiarity with animals in grassland settlements.",
     "tags": ["food", "laborer", "hunter"],
     "category_code": "11",
@@ -42,6 +44,7 @@
     "era": "NEO",
     "name": "Tuber and Root Specialist",
     "skill_ids": ["skill_root_digger"],
+    "typical_item_classes": ["digging_stick", "water", "grain"],
     "historical": "Focused digger of tubers and roots along waterways and meadows, expanding plant foods beyond surface greens.",
     "tags": ["food", "laborer"],
     "category_code": "11",
@@ -52,6 +55,7 @@
     "era": "NEO",
     "name": "Plant Selector",
     "skill_ids": ["skill_early_plant_cultivation"],
+    "typical_item_classes": ["grain", "water", "pottery_vessel"],
     "historical": "Observer who chooses seed stock and planting spots to improve reliability of early cultivated plants.",
     "tags": ["food", "scholar"],
     "category_code": "11",
@@ -62,6 +66,7 @@
     "era": "NEO",
     "name": "Village Potter",
     "skill_ids": ["skill_open_firing_pottery"],
+    "typical_item_classes": ["pottery_vessel", "water"],
     "historical": "Maker of hand-built, open-fired vessels for storage and cooking in early villages. Clay and hearth skill link pottery to the same fire and earth that shape the dwelling.",
     "tags": ["craft", "laborer"],
     "category_code": "23",
@@ -72,6 +77,7 @@
     "era": "NEO",
     "name": "Shelter Builder",
     "skill_ids": ["skill_earthen_shelter_building"],
+    "typical_item_classes": ["earthen_shelter", "digging_stick", "water"],
     "historical": "Raiser of earthen and wattle-and-daub dwellings with integrated hearths, using clay mixes shared with vessel makers in settled communities.",
     "tags": ["craft", "laborer"],
     "category_code": "23",
@@ -86,9 +92,66 @@
       "skill_wattle_and_daub",
       "skill_hearth_and_fire_tending"
     ],
+    "apprentice_skill_ids": ["skill_hearth_and_fire_tending"],
+    "typical_item_classes": ["pottery_vessel", "earthen_shelter", "water"],
     "historical": "Multi-skilled worker who treats clay, fire, walls, and simple pots as one household craft—typical of early villages where pottery and shelter are not separate professions.",
     "tags": ["craft", "generalist", "laborer"],
     "category_code": "23",
     "subcategory_code": "03"
+  },
+  {
+    "id": "job_small_game_hunter",
+    "era": "NEO",
+    "name": "Small Game Hunter",
+    "skill_ids": ["skill_hunting_small_game"],
+    "typical_item_classes": ["stone_knife", "bone_point", "dried_meat", "water", "leather_bundle"],
+    "historical": "Tracker and taker of small animals with simple weapons or traps—primary protein path and the skill root for later martial familiarity with animals and weapons.",
+    "tags": ["hunter", "food", "laborer"],
+    "category_code": "12",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_forager_scout",
+    "era": "NEO",
+    "name": "Forager Scout",
+    "skill_ids": ["skill_gathering_edible_plants"],
+    "typical_item_classes": ["water", "digging_stick", "stone_knife", "dried_meat"],
+    "historical": "Wide-ranging collector of wild edibles who also reads trails and seasonal range—overlaps forage with light scouting for the band.",
+    "tags": ["hunter", "food", "generalist"],
+    "category_code": "12",
+    "subcategory_code": "02"
+  },
+  {
+    "id": "job_flint_knapper",
+    "era": "NEO",
+    "name": "Flint Knapper",
+    "skill_ids": ["skill_knapping_stone_tools"],
+    "typical_item_classes": ["stone_knife", "bone_point", "digging_stick"],
+    "historical": "Maker of sharp stone edges for knives, points, and scrapers—the settlement’s source of cutting weapons and tools before metal.",
+    "tags": ["craft", "hunter", "laborer"],
+    "category_code": "33",
+    "subcategory_code": "10"
+  },
+  {
+    "id": "job_ground_stone_worker",
+    "era": "NEO",
+    "name": "Ground Stone Worker",
+    "skill_ids": ["skill_ground_stone_tools"],
+    "typical_item_classes": ["grinding_stone", "stone_knife", "digging_stick"],
+    "historical": "Polisher and grinder of durable stone implements—axes, pounders, and ground edges used in both household and hunt kits.",
+    "tags": ["craft", "laborer"],
+    "category_code": "33",
+    "subcategory_code": "11"
+  },
+  {
+    "id": "job_bone_tool_carver",
+    "era": "NEO",
+    "name": "Bone Tool Carver",
+    "skill_ids": ["skill_bone_antler_carving"],
+    "typical_item_classes": ["bone_point", "leather_bundle", "stone_knife"],
+    "historical": "Carver of bone and antler into points, needles, and handles—light weapons and craft gear from hunt byproducts.",
+    "tags": ["craft", "hunter"],
+    "category_code": "33",
+    "subcategory_code": "12"
   }
 ]

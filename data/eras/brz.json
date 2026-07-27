@@ -9,7 +9,9 @@
     "occupation_targets": [
       { "tag": "food", "min_count": 3, "min_stage": "apprentice" },
       { "tag": "craft", "min_count": 2, "min_stage": "apprentice" },
-      { "occupation_id": "job_bronze_smith", "min_count": 1, "min_stage": "apprentice" }
+      { "tag": "hunter", "min_count": 2, "min_stage": "apprentice" },
+      { "occupation_id": "job_bronze_smith", "min_count": 1, "min_stage": "apprentice" },
+      { "occupation_id": "job_town_guard", "min_count": 1, "min_stage": "apprentice" }
     ],
     "transition": {
       "next_era": "PRE",
