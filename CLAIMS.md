@@ -31,6 +31,7 @@
 | S15 | Craft recipes: `can_craft` / `craft` / `find_crafters`; common availability via context tech + recipe `common_via_tech` |
 | S16 | `economy_health` and `era_transition_readiness` use **pop + occupation mix + context tech** (+ optional resource floors)—not tech alone |
 | S17 | **Item class** catalog (`ItemKind`: food, drink, weapon, tool, …) with occupation links, consume effects, use-skill hints, and common-via-tech |
+| S18 | **Resident / traveler** membership on Profile; community density derive counts residents by default; `mint_arrival` for unemployed PCs |
 
 ## X — Forbidden product claims
 

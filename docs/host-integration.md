@@ -1,44 +1,80 @@
 # Host integration — chronicle-kit middleware
 
-Embed this library for **identity, majority tech climate, career stages, resources/currency, craft/commission, labor health, era readiness, and continuous body math**. Hosts own art, dialogue, netcode, inventory UI, and optional custom currency skins.
+Embed this library for **portable identity, local community climate, careers, resources/currency, craft/commission, labor health, era readiness, and continuous body math**. Hosts own art, dialogue, netcode, inventory UI, brand items, and optional custom currency skins.
 
-**Content version:** see `data/pack.json` (currently `0.3.1`).
+**Content version:** see `data/pack.json`.
 
 ---
 
-## Canonical loop
+## Portable identity vs host brand
+
+| Travels with the PC (kit / save) | Host brand (per game) |
+|----------------------------------|------------------------|
+| Profile skills, ranks, practice | Meshes, VFX, audio |
+| Occupation + stage | Job titles display copy |
+| Community memberships (resident/traveler) | Place maps, architecture |
+| Abstract item **class** ids (`bronze_spear`) | Skin, rarity UI, unique named loot |
+| Default currency balances (optional) | Coin art, multi-currency fantasy |
+| content_version | Pack DLC / era modules |
+
+**Ready-Player-One-style lobby (future):** kit identity is the passport; each VR experience is a host that re-binds the same `Profile` to local communities and brand assets. Asset compatibility stays a host problem; the kit only guarantees **rules-compatible** identity and class tokens.
+
+**Plug-and-play rule:** use kit item class / job / skill / community **ids** as the contract; replace presentation freely.
+
+---
+
+## Residents and travelers
+
+Kit-tracked on `Profile`:
 
 ```text
-1. Load content
-   ContentPack, ItemClassPack, ResourcePack, RecipePack, BodyTemplatePack, FoodPack, ContextPack
-
-2. Population
-   mint / mint_with_heritage / unassigned mint
-   spawn → BodyState
-
-3. Time
-   body.apply(Action) / body.tick(n)
-   practice_skill / atrophy_unused_skills
-   learn_skill / learn_from_mentor_pass
-
-4. Climate
-   derive_tech_flags(pack, population, 0.80) → ContextState.tech_flags
-   is_commonly_available(context, recipes, item_class)
-   can_use / can_use_with_pack
-
-5. Careers
-   enter_apprentice(pack, profile, job, &context.tech_flags)
-   advance_occupation(...)
-   eligible_occupations(...)
-
-6. Economy
-   Stockpile / CurrencyLedger
-   can_craft / craft / find_crafters
-   economy_health(pack, era, population)
-   era_transition_readiness(pack, era, population, context, stocks?)
+enter_as_traveler(community_id, tick)   // present, optional UI "Traveler"
+become_resident(community_id, tick)     // counts toward density / context
+leave_community(community_id)
+active_residency_display() → "Resident · village_x"
 ```
 
-**Re-derive context** after population skill changes (learn, atrophy, death leave). Tech alone does not advance eras — see transition API.
+**Local context** uses density on **residents by default**:
+
+```text
+derive_community_context(pack, community_id, present, density, era, items?)
+```
+
+| Density knob | Default |
+|--------------|---------|
+| `min_fraction` | 0.80 |
+| `min_sample_size` | 5 (empty floor if smaller) |
+| `min_holders` | 1 (raise for sturdier towns) |
+| `residents_only` | true |
+
+Travelers do **not** invent a bronze civilization for a village they are only passing through.
+
+---
+
+## Canonical loop (local community)
+
+```text
+1. Load content packs (shared abstract ids)
+
+2. PC: mint_arrival(era, seed)           // unemployed
+   NPC: mint_background(era, seed, …)  // fill economy
+   spawn → BodyState
+
+3. Presence
+   pc.enter_as_traveler("village_a", tick)
+   // later: pc.become_resident("village_a", tick)
+   background NPCs: become_resident when placed as townsfolk
+
+4. Local climate (never global)
+   ctx = derive_community_context(pack, "village_a", present, density, …)
+   re-derive when residents learn/atrophy/leave
+
+5. Careers into local economy
+   learn / practice / enter_apprentice / advance_occupation using ctx.tech_flags
+
+6. Economy
+   stocks, craft, commission, economy_health / era_transition on **community sample**
+```
 
 ---
 

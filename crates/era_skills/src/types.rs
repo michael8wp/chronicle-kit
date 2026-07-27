@@ -352,10 +352,80 @@ impl Heritage {
 /// Empty `occupation_id` means unassigned (no job package at mint).
 pub const UNASSIGNED_OCCUPATION: &str = "";
 
+/// Standing in a named community (village, ward, caravan, cell, …).
+///
+/// Kit-tracked for density / context derive and optional host UI ("Resident" / "Traveler").
+/// Portable across hosts as abstract ids; host maps `community_id` to place assets.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum ResidencyStatus {
+    /// Present but not counted toward local majority floor by default.
+    #[default]
+    Traveler,
+    /// Counts toward community density and context tech floor.
+    Resident,
+}
+
+impl ResidencyStatus {
+    /// Short UI label hosts may show as-is or re-skin.
+    pub fn display_label(self) -> &'static str {
+        match self {
+            ResidencyStatus::Traveler => "Traveler",
+            ResidencyStatus::Resident => "Resident",
+        }
+    }
+}
+
+/// Membership record for one community.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CommunityMembership {
+    /// Host-stable place id (`village_ashford`, `shard3_ward_7`, …).
+    pub community_id: String,
+    /// Resident vs traveler.
+    pub status: ResidencyStatus,
+    /// Host clock when first joined this community (optional).
+    #[serde(default)]
+    pub joined_tick: Option<u64>,
+    /// Host clock when promoted to resident (optional).
+    #[serde(default)]
+    pub resident_since_tick: Option<u64>,
+}
+
+impl CommunityMembership {
+    /// New traveler membership at `tick`.
+    pub fn traveler(community_id: impl Into<String>, tick: Option<u64>) -> Self {
+        Self {
+            community_id: community_id.into(),
+            status: ResidencyStatus::Traveler,
+            joined_tick: tick,
+            resident_since_tick: None,
+        }
+    }
+
+    /// New resident membership at `tick`.
+    pub fn resident(community_id: impl Into<String>, tick: Option<u64>) -> Self {
+        Self {
+            community_id: community_id.into(),
+            status: ResidencyStatus::Resident,
+            joined_tick: tick,
+            resident_since_tick: tick,
+        }
+    }
+
+    /// Optional host display string, e.g. `"Resident · village_ashford"`.
+    pub fn display_line(&self) -> String {
+        format!("{} · {}", self.status.display_label(), self.community_id)
+    }
+}
+
 /// Minted / living character identity sheet.
+///
+/// **Portable core** for cross-host / future lobby play: skills, ranks, occupation
+/// stage, heritage bias inputs, community memberships, content_version.
+/// Host brand (meshes, dialogue, prices) is never stored here.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Profile {
-    /// Era id.
+    /// Era id (content lens at mint; not a global world unlock).
     pub era_id: String,
     /// Chosen occupation id, or empty ([`UNASSIGNED_OCCUPATION`]) if unassigned.
     pub occupation_id: String,
@@ -377,6 +447,12 @@ pub struct Profile {
     pub skill_practice: BTreeMap<String, u32>,
     /// Occupation tags sorted unique ascending.
     pub tags: Vec<String>,
+    /// Memberships by `community_id` (traveler/resident). Kit-tracked; host displays.
+    #[serde(default)]
+    pub community_memberships: BTreeMap<String, CommunityMembership>,
+    /// Where the agent is “present” right now for UI / default density sample.
+    #[serde(default)]
+    pub active_community_id: Option<String>,
     /// Seed used for mint RNG.
     pub seed: u64,
     /// Pack content version at mint time.
@@ -400,6 +476,83 @@ impl Profile {
             .copied()
             .map(|r| r >= min_rank)
             .unwrap_or(false)
+    }
+
+    /// Membership for a community, if any.
+    pub fn membership(&self, community_id: &str) -> Option<&CommunityMembership> {
+        self.community_memberships.get(community_id)
+    }
+
+    /// Residency in `community_id` (None if not a member).
+    pub fn residency_in(&self, community_id: &str) -> Option<ResidencyStatus> {
+        self.membership(community_id).map(|m| m.status)
+    }
+
+    /// True if resident of `community_id`.
+    pub fn is_resident_of(&self, community_id: &str) -> bool {
+        self.residency_in(community_id) == Some(ResidencyStatus::Resident)
+    }
+
+    /// True if traveler (or non-resident member) in `community_id`.
+    pub fn is_traveler_in(&self, community_id: &str) -> bool {
+        self.residency_in(community_id) == Some(ResidencyStatus::Traveler)
+    }
+
+    /// Optional display for active community, e.g. `"Traveler · village_x"`.
+    pub fn active_residency_display(&self) -> Option<String> {
+        let id = self.active_community_id.as_deref()?;
+        self.membership(id).map(|m| m.display_line())
+    }
+
+    /// Join or refresh presence as **traveler** (does not count toward density by default).
+    pub fn enter_as_traveler(&mut self, community_id: impl Into<String>, tick: Option<u64>) {
+        let id = community_id.into();
+        let mut m = self
+            .community_memberships
+            .remove(&id)
+            .unwrap_or_else(|| CommunityMembership::traveler(&id, tick));
+        m.community_id = id.clone();
+        if m.joined_tick.is_none() {
+            m.joined_tick = tick;
+        }
+        // Demote resident → traveler if re-entering as traveler explicitly
+        if m.status == ResidencyStatus::Resident {
+            m.status = ResidencyStatus::Traveler;
+            m.resident_since_tick = None;
+        } else {
+            m.status = ResidencyStatus::Traveler;
+        }
+        self.community_memberships.insert(id.clone(), m);
+        self.active_community_id = Some(id);
+    }
+
+    /// Promote to **resident** of `community_id` (counts toward local context).
+    ///
+    /// Creates membership if missing. Sets active community.
+    pub fn become_resident(&mut self, community_id: impl Into<String>, tick: Option<u64>) {
+        let id = community_id.into();
+        let mut m = self
+            .community_memberships
+            .remove(&id)
+            .unwrap_or_else(|| CommunityMembership::resident(&id, tick));
+        m.community_id = id.clone();
+        m.status = ResidencyStatus::Resident;
+        if m.joined_tick.is_none() {
+            m.joined_tick = tick;
+        }
+        if m.resident_since_tick.is_none() {
+            m.resident_since_tick = tick;
+        }
+        self.community_memberships.insert(id.clone(), m);
+        self.active_community_id = Some(id);
+    }
+
+    /// Leave a community (drops membership). Clears active if it matched.
+    pub fn leave_community(&mut self, community_id: &str) {
+        self.community_memberships.remove(community_id);
+        if self.active_community_id.as_deref() == Some(community_id) {
+            self.active_community_id = None;
+        }
     }
 }
 

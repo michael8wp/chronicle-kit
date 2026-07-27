@@ -39,7 +39,10 @@
 - ChaCha8Rng seed-only; occupation uniform (or heritage tag bias).
 - Core = job skills + prereq closure; **interlink extras** weighted; **ranks** rolled by band.
 - `mint` = orphan; `mint_with_heritage` optional submerged bias.
-- **`unassigned: true`** → no occupation, empty skill sheet (learn into the world).
+- **`unassigned: true`** / **`mint_arrival`** → no occupation, empty skill sheet (PC default).
+- **`mint_background`** → occupational NPCs for local economy fill.
+- **Residency:** `enter_as_traveler` / `become_resident` / `leave_community`; display `"Resident · {id}"`.
+- **Local context:** `derive_community_context` with density (`min_sample_size`, fraction, min_holders); residents-only by default — not global tech.
 
 ### Learn / tech path mentorship
 - `tech_skill_path`, `rank_mentors_for_path`, `learn_skill` / `learn_from_mentor_pass`.

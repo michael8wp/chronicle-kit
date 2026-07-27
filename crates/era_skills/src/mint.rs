@@ -35,6 +35,59 @@ pub fn mint(
     mint_with_heritage(pack, era_id, seed, constraints, None)
 }
 
+/// **PC / stranger default:** unemployed arrival (empty skills, no job).
+///
+/// Host should attach community membership as traveler, then let the agent
+/// learn into the **local** economy. Prefer this over occupational mint for players.
+pub fn mint_arrival(
+    pack: &ContentPack,
+    era_id: &str,
+    seed: u64,
+) -> Result<Profile, MintError> {
+    mint(
+        pack,
+        era_id,
+        seed,
+        &MintConstraints {
+            unassigned: true,
+            ..Default::default()
+        },
+    )
+}
+
+/// **PC arrival with heritage bias** (still unemployed).
+pub fn mint_arrival_with_heritage(
+    pack: &ContentPack,
+    era_id: &str,
+    seed: u64,
+    heritage: Option<&Heritage>,
+) -> Result<Profile, MintError> {
+    mint_with_heritage(
+        pack,
+        era_id,
+        seed,
+        &MintConstraints {
+            unassigned: true,
+            ..Default::default()
+        },
+        heritage,
+    )
+}
+
+/// **Background NPC** for filling local economy / density (occupational mint).
+///
+/// Use for residents that should already hold jobs. Not the default PC path.
+pub fn mint_background(
+    pack: &ContentPack,
+    era_id: &str,
+    seed: u64,
+    constraints: &MintConstraints,
+) -> Result<Profile, MintError> {
+    let mut c = constraints.clone();
+    c.unassigned = false;
+    mint(pack, era_id, seed, &c)
+}
+
 /// Mint a [`Profile`], optionally applying submerged [`Heritage`] bias.
 ///
 /// Normative algorithm: design doc § mint + heritage. Occupation pick is uniform
@@ -77,6 +130,8 @@ pub fn mint_with_heritage(
             skill_last_used: BTreeMap::new(),
             skill_practice: BTreeMap::new(),
             tags: Vec::new(),
+            community_memberships: BTreeMap::new(),
+            active_community_id: None,
             seed,
             content_version: cv.clone(),
             provenance: ProfileProvenance {
@@ -198,6 +253,8 @@ pub fn mint_with_heritage(
         skill_last_used: BTreeMap::new(),
         skill_practice: BTreeMap::new(),
         tags,
+        community_memberships: BTreeMap::new(),
+        active_community_id: None,
         seed,
         content_version: cv.clone(),
         provenance: ProfileProvenance {

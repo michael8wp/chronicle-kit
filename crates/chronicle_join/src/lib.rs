@@ -6,6 +6,7 @@
 
 #![deny(missing_docs)]
 
+mod community;
 mod compare;
 mod context;
 mod craft;
@@ -17,6 +18,11 @@ mod resources;
 mod spawn;
 mod template;
 
+pub use community::{
+    community_presence_summary, community_roster_labels, community_sample,
+    derive_community_context, derive_community_tech_flags, derive_context_from_residents,
+    CommunityDensityConfig, CommunityPresenceSummary,
+};
 pub use compare::{f64_eq, f64_near, F64_ABS_EPSILON};
 pub use context::{
     can_use, can_use_with_pack, context_from_population, derive_tech_flags, rank_effectiveness,
@@ -47,7 +53,8 @@ pub use template::{BodyTemplate, BodyTemplatePack, MinMax, RateMultipliers, Star
 // Career helpers (re-export) — pass `context.tech_flags` as the tech set.
 pub use era_skills::{
     advance_occupation, can_advance_occupation, can_enter_apprentice, eligible_occupations,
-    enter_apprentice, leave_occupation, CareerError, OccupationStage,
+    enter_apprentice, leave_occupation, mint_arrival, mint_arrival_with_heritage, mint_background,
+    residents_of, travelers_in, CareerError, CommunityMembership, OccupationStage, ResidencyStatus,
 };
 
 /// Crate version (workspace).

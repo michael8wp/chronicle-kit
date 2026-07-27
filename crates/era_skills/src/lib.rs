@@ -17,6 +17,7 @@ mod growth;
 mod heritage;
 mod learn;
 mod mint;
+mod residency;
 mod types;
 
 pub use atrophy::{
@@ -27,6 +28,10 @@ pub use career::{
     advance_occupation, can_advance_occupation, can_enter_apprentice, eligible_occupations,
     enter_apprentice, leave_occupation, missing_context_tech, missing_skills, CareerError,
     CAREER_MIN_RANK,
+};
+pub use residency::{
+    ensure_present_traveler, present_in, residency_counts, residency_display_rows, residents_of,
+    travelers_in,
 };
 pub use content::{workspace_data_dir, ContentPack};
 pub use error::{ContentError, LearnError, MintError};
@@ -44,12 +49,14 @@ pub use learn::{
     rank_mentors_for_path, skills_unlocking_tech, tech_skill_path, techs_below_majority,
     techs_not_unlocked_by, LearnConfig, MentorPolicy,
 };
-pub use mint::{mint, mint_with_heritage};
+pub use mint::{
+    mint, mint_arrival, mint_arrival_with_heritage, mint_background, mint_with_heritage,
+};
 pub use types::{
-    ContentProvenance, CurrencyMeta, EraEconomy, EraRecord, EraTransition, Heritage,
-    HeritageProvenance, MintConstraints, OccupationRecord, OccupationStage, OccupationTarget,
-    PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints, SkillRecord,
-    UNASSIGNED_OCCUPATION,
+    CommunityMembership, ContentProvenance, CurrencyMeta, EraEconomy, EraRecord, EraTransition,
+    Heritage, HeritageProvenance, MintConstraints, OccupationRecord, OccupationStage,
+    OccupationTarget, PackMeta, Profile, ProfileProvenance, Progression, Rank, ResidencyStatus,
+    SimulationHints, SkillRecord, UNASSIGNED_OCCUPATION,
 };
 
 /// Crate version (workspace).
