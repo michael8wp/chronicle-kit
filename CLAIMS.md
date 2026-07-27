@@ -27,6 +27,9 @@
 | S11 | Unassigned mint (`MintConstraints.unassigned`) yields empty skill sheet; `learn_skill` / tech-path mentors add skills when prereqs (and optional mentor) allow |
 | S12 | `practice_skill` promotes ranks Basic→Intermediate→Advanced; atrophy demotes/drops idle skills |
 | S13 | Occupation **career stages**: enter apprentice on core skill subset (+ optional context tech); advance to Qualified when full job package is held |
+| S14 | Resource catalog + `Stockpile` / `CurrencyLedger` (default currency in pack meta); era baseline abundance hints |
+| S15 | Craft recipes: `can_craft` / `craft` / `find_crafters`; common availability via context tech + recipe `common_via_tech` |
+| S16 | `economy_health` and `era_transition_readiness` use **pop + occupation mix + context tech** (+ optional resource floors)—not tech alone |
 
 ## X — Forbidden product claims
 

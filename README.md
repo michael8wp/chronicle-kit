@@ -44,7 +44,7 @@ tick(n)                      → passive rates + ongoing effects (same in “fig
 |-------|------|
 | `era_skills` | Content pack, deterministic `mint` / `mint_with_heritage`, lineage helpers |
 | `vital_graph` | Channels + continuous `apply` / `tick` + ongoing effects |
-| `chronicle_join` | Spawn, food resolve, context packs, `can_use` |
+| `chronicle_join` | Spawn, food, context/`can_use`, **resources/currency**, **craft**, **labor/era readiness** |
 
 ## Build
 
@@ -56,11 +56,14 @@ cargo fmt --check
 cargo run -p validate_content -- data
 ```
 
-### Vertical slice
+Host integration: [`docs/host-integration.md`](./docs/host-integration.md).
+
+### Vertical slices
 
 ```bash
 cargo run -p mint_and_tick              # compare to golden
 cargo run -p mint_and_tick -- --write-golden
+cargo run -p economy_slice              # labor + craft + era gate demo
 ```
 
 ```text

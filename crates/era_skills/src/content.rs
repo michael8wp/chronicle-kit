@@ -100,6 +100,16 @@ impl ContentPack {
         &self.meta.content_version
     }
 
+    /// Full pack meta (currency default, version).
+    pub fn meta(&self) -> &PackMeta {
+        &self.meta
+    }
+
+    /// Default currency id if authored (`currency_*`).
+    pub fn default_currency_id(&self) -> Option<&str> {
+        self.meta.default_currency.as_ref().map(|c| c.id.as_str())
+    }
+
     /// All era ids (sorted).
     pub fn era_ids(&self) -> impl Iterator<Item = &str> {
         self.eras.keys().map(|s| s.as_str())
@@ -320,7 +330,7 @@ mod tests {
     fn load_workspace_data() {
         let dir = workspace_data_dir();
         let pack = ContentPack::load_dir(&dir).expect("load data");
-        assert_eq!(pack.content_version(), "0.2.1");
+        assert_eq!(pack.content_version(), "0.3.0");
         assert!(pack.get_era("NEO").is_some());
         assert!(pack.get_era("BRZ").is_some());
         // NEO 15 + BRZ 20 skills; NEO 8 + BRZ 16 jobs (geometric era growth ×2)

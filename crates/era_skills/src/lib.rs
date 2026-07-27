@@ -46,9 +46,10 @@ pub use learn::{
 };
 pub use mint::{mint, mint_with_heritage};
 pub use types::{
-    ContentProvenance, EraRecord, Heritage, HeritageProvenance, MintConstraints, OccupationRecord,
-    OccupationStage, PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints,
-    SkillRecord, UNASSIGNED_OCCUPATION,
+    ContentProvenance, CurrencyMeta, EraEconomy, EraRecord, EraTransition, Heritage,
+    HeritageProvenance, MintConstraints, OccupationRecord, OccupationStage, OccupationTarget,
+    PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints, SkillRecord,
+    UNASSIGNED_OCCUPATION,
 };
 
 /// Crate version (workspace).

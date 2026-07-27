@@ -53,6 +53,8 @@ fn run(data_root: &Path) -> Result<()> {
     let food_schema = load_validator(&schema_dir.join("food.schema.json"))?;
     let context_schema = load_validator(&schema_dir.join("context.schema.json"))?;
     let golden_schema = load_validator(&schema_dir.join("golden.schema.json"))?;
+    let resource_schema = load_validator(&schema_dir.join("resource.schema.json"))?;
+    let recipe_schema = load_validator(&schema_dir.join("recipe.schema.json"))?;
 
     // pack.json
     let pack_path = data_root.join("pack.json");
@@ -87,6 +89,44 @@ fn run(data_root: &Path) -> Result<()> {
             .map(|s| s.to_string())
             .ok_or_else(|| Error::Msg("food missing id".into()))
     })?;
+
+    // resources (optional)
+    let resources_dir = data_root.join("resources");
+    let resources = if resources_dir.is_dir() {
+        load_array_files(resources_dir, &resource_schema, "id")?
+    } else {
+        HashMap::new()
+    };
+
+    // recipes (optional) — skill refs closed-world
+    let recipes_dir = data_root.join("recipes");
+    let recipes = if recipes_dir.is_dir() {
+        load_array_files(recipes_dir, &recipe_schema, "id")?
+    } else {
+        HashMap::new()
+    };
+    for (rid, recipe) in &recipes {
+        if let Some(arr) = recipe.get("required_skills").and_then(|v| v.as_array()) {
+            for req in arr {
+                if let Some(sid) = req.get("skill_id").and_then(|x| x.as_str()) {
+                    if !skills.contains_key(sid) {
+                        return Err(Error::Msg(format!(
+                            "recipe `{rid}` unknown skill `{sid}`"
+                        )));
+                    }
+                }
+            }
+        }
+        if let Some(obj) = recipe.get("inputs").and_then(|v| v.as_object()) {
+            for key in obj.keys() {
+                if !resources.is_empty() && !resources.contains_key(key) {
+                    return Err(Error::Msg(format!(
+                        "recipe `{rid}` unknown resource input `{key}`"
+                    )));
+                }
+            }
+        }
+    }
 
     // world contexts (optional dir; free-string tech flags)
     let contexts_dir = data_root.join("contexts");
@@ -197,13 +237,15 @@ fn run(data_root: &Path) -> Result<()> {
     }
 
     println!(
-        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={}",
+        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={} resources={} recipes={}",
         eras.len(),
         skills.len(),
         occupations.len(),
         templates.len(),
         foods.len(),
-        contexts.len()
+        contexts.len(),
+        resources.len(),
+        recipes.len()
     );
     Ok(())
 }

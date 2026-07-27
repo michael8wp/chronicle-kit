@@ -2,5 +2,31 @@
   "id": "BRZ",
   "name": "Bronze Age",
   "description": "First post-Neolithic pack: copper/bronze metallurgy, plow agriculture, wheeled transport, and denser settlements. Builds on NEO skill roots via prerequisites.",
-  "default_body_template": "humanoid_default"
+  "default_body_template": "humanoid_default",
+  "economy": {
+    "min_population": 12,
+    "recommended_population": 32,
+    "occupation_targets": [
+      { "tag": "food", "min_count": 3, "min_stage": "apprentice" },
+      { "tag": "craft", "min_count": 2, "min_stage": "apprentice" },
+      { "occupation_id": "job_bronze_smith", "min_count": 1, "min_stage": "apprentice" }
+    ],
+    "transition": {
+      "next_era": "PRE",
+      "min_population": 24,
+      "required_occupations": [
+        { "occupation_id": "job_bronze_smith", "min_count": 1, "min_stage": "qualified" },
+        { "tag": "food", "min_count": 4, "min_stage": "apprentice" }
+      ],
+      "required_context_tech": [
+        "tech_bronze",
+        "tech_plow",
+        "tech_wheel"
+      ],
+      "min_resources": {
+        "res_bronze_ingot": 4,
+        "res_copper_ore": 8
+      }
+    }
+  }
 }

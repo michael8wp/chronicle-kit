@@ -2,5 +2,29 @@
   "id": "NEO",
   "name": "Neolithic",
   "description": "Shift toward settled farming and early animal husbandry. v0 closed-world seed era for chronicle-kit.",
-  "default_body_template": "humanoid_default"
+  "default_body_template": "humanoid_default",
+  "economy": {
+    "min_population": 6,
+    "recommended_population": 16,
+    "occupation_targets": [
+      { "tag": "food", "min_count": 2, "min_stage": "apprentice" },
+      { "tag": "craft", "min_count": 1, "min_stage": "apprentice" }
+    ],
+    "transition": {
+      "next_era": "BRZ",
+      "min_population": 10,
+      "required_occupations": [
+        { "tag": "food", "min_count": 2, "min_stage": "qualified" },
+        { "tag": "craft", "min_count": 1, "min_stage": "apprentice" }
+      ],
+      "required_context_tech": [
+        "tech_early_agriculture",
+        "tech_open_firing_pottery"
+      ],
+      "min_resources": {
+        "res_grain": 5,
+        "res_clay": 3
+      }
+    }
+  }
 }

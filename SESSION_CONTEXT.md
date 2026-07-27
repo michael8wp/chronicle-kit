@@ -77,7 +77,7 @@
 - NEO: **8** jobs, **15** skills.
 - BRZ: **16** jobs, **20** skills.
 - Next era target: **32** jobs.
-- Pack `content_version`: **0.2.1** (check `data/pack.json`).
+- Pack `content_version`: **0.3.0** (check `data/pack.json`).
 
 ---
 
@@ -94,8 +94,10 @@
 | Unassigned mint + learn/mentor path | **Implemented** |
 | Occupation stages (apprentice → qualified) | **Implemented** (`enter_apprentice`, `advance_occupation`) |
 | Context-gated jobs | Partial: `requires_context_tech` on occupations + career APIs |
-| Resources / currency / craft / era transition | **Plan Phase 2–4** — next library work |
-| Player push tech → NPCs unlock advanced jobs | Learn + career stages; economy health next |
+| Resources / currency / craft / commission | **Implemented** |
+| Economy health + era transition readiness | **Implemented** |
+| Host integration doc + economy_slice example | **Implemented** |
+| Pre-industrial content expansion | After polish; logic DoD largely met |
 
 ---
 
@@ -111,13 +113,9 @@ User preference (latest):
 
 **Suggested implement order when coding resumes:**
 
-1. ~~Skill growth / unassigned learn / career stages~~ **done**.  
-2. **Phase 2:** resources + default currency.  
-3. **Phase 3:** craft recipes / commission.  
-4. **Phase 4:** economy_health + era_transition_readiness (pop + jobs + tech).  
-5. Host integration docs + goldens.  
-6. Content to pre-industrial only after logic DoD.  
-7. Combat / FFI deferred.
+1. ~~Phases 1–5 logic DoD~~ **done** (careers, resources, craft, labor/era gates, host doc).  
+2. Optional: more climate/economy goldens; denser pre-industrial content.  
+3. Combat / FFI deferred.
 
 ---
 

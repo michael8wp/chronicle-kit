@@ -225,6 +225,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "economy_slice"
+version = "0.1.0"
+dependencies = [
+ "chronicle_join",
+ "era_skills",
+ "vital_graph",
+]
+
+[[package]]
 name = "either"
 version = "1.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

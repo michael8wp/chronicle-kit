@@ -8,7 +8,7 @@
     "food_id": "",
     "take_damage_amount": 10.0,
     "tick_count": 10,
-    "content_version": "0.2.1"
+    "content_version": "0.3.0"
   },
   "expected": {
     "profile": {
@@ -37,11 +37,11 @@
         "laborer"
       ],
       "seed": 42,
-      "content_version": "0.2.1",
+      "content_version": "0.3.0",
       "provenance": {
         "kind": "mint",
         "minted_at": null,
-        "content_version": "0.2.1"
+        "content_version": "0.3.0"
       }
     },
     "body_after": {

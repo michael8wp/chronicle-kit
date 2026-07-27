@@ -1,15 +1,18 @@
-//! Thin join between identity mint and body runtime.
+//! Thin join between identity mint and body runtime + economy surface.
 //!
-//! Food resolve (Model A), [`spawn`] Profile → BodyState + allow-list, and
-//! **context vs profile** use gates ([`can_use`]; design Appendix B).
-//! See workspace design: mint → spawn → apply → tick.
+//! Food resolve, [`spawn`], context/`can_use`, **resources/currency**, **craft**,
+//! and **labor health / era transition** readiness.
+//! See workspace design: mint → spawn → apply → tick → economy loops.
 
 #![deny(missing_docs)]
 
 mod compare;
 mod context;
+mod craft;
 mod error;
 mod food;
+mod labor;
+mod resources;
 mod spawn;
 mod template;
 
@@ -19,8 +22,18 @@ pub use context::{
     ContextDeriveConfig, ContextPack, ContextState, DenyReason, SkillReq, TechAccess, UseOutcome,
     UseRequirement, DEFAULT_CONTEXT_MIN_FRACTION, DEFAULT_FRONTIER_EFFECTIVENESS_BONUS,
 };
+pub use craft::{
+    can_craft, can_craft_skills, can_craft_stocks, craft, derive_common_item_classes, find_crafters,
+    is_commonly_available, missing_craft_skills, RecipeDef, RecipePack, RecipeSkillReq,
+};
 pub use error::JoinError;
 pub use food::{resolve_food, FoodDef, FoodEffects, FoodPack};
+pub use labor::{
+    count_matching, economy_health, era_transition_readiness, EconomyGap, EconomyReport,
+};
+pub use resources::{
+    era_resource_baselines, CurrencyLedger, ResourceDef, ResourcePack, Stockpile,
+};
 pub use spawn::{spawn, ActionAllowList, SpawnConfig, Spawned, FOOD_SKILLS};
 pub use template::{BodyTemplate, BodyTemplatePack, MinMax, RateMultipliers, StartingRanges};
 

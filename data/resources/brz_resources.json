@@ -1,0 +1,42 @@
+[
+  {
+    "id": "res_copper_ore",
+    "name": "Copper Ore",
+    "era_introduced": "BRZ",
+    "tags": ["metal", "ore"],
+    "baseline_abundance": 0.6,
+    "description": "Copper-bearing rock for smelting."
+  },
+  {
+    "id": "res_tin_ore",
+    "name": "Tin Ore",
+    "era_introduced": "BRZ",
+    "tags": ["metal", "ore", "trade"],
+    "baseline_abundance": 0.25,
+    "description": "Scarcer tin source for bronze alloy."
+  },
+  {
+    "id": "res_copper_ingot",
+    "name": "Copper Ingot",
+    "era_introduced": "BRZ",
+    "tags": ["metal", "refined"],
+    "baseline_abundance": 0.4,
+    "description": "Smelted copper metal ready for working."
+  },
+  {
+    "id": "res_bronze_ingot",
+    "name": "Bronze Ingot",
+    "era_introduced": "BRZ",
+    "tags": ["metal", "refined"],
+    "baseline_abundance": 0.35,
+    "description": "Alloyed bronze stock for tools and weapons."
+  },
+  {
+    "id": "res_charcoal",
+    "name": "Charcoal",
+    "era_introduced": "BRZ",
+    "tags": ["fuel"],
+    "baseline_abundance": 0.7,
+    "description": "Hot fuel for furnaces and forges."
+  }
+]

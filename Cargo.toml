@@ -7,6 +7,7 @@ members = [
     "tools/validate_content",
     "tools/chronicle_devui",
     "examples/mint_and_tick",
+    "examples/economy_slice",
 ]
 
 [workspace.package]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "res_grain",
+    "name": "Grain",
+    "era_introduced": "NEO",
+    "tags": ["food", "crop"],
+    "baseline_abundance": 1.2,
+    "description": "Stored cereal or wild seed bulk for food and seed."
+  },
+  {
+    "id": "res_timber",
+    "name": "Timber",
+    "era_introduced": "NEO",
+    "tags": ["wood", "building"],
+    "baseline_abundance": 1.0,
+    "description": "Worked wood and poles for frames and fuel."
+  },
+  {
+    "id": "res_clay",
+    "name": "Clay",
+    "era_introduced": "NEO",
+    "tags": ["earth", "craft"],
+    "baseline_abundance": 1.1,
+    "description": "Plastic earth for vessels, daub, and hearths."
+  },
+  {
+    "id": "res_fiber",
+    "name": "Plant Fiber",
+    "era_introduced": "NEO",
+    "tags": ["textile"],
+    "baseline_abundance": 0.9,
+    "description": "Bast and grass fiber for cordage and early cloth."
+  },
+  {
+    "id": "res_hide",
+    "name": "Hide",
+    "era_introduced": "NEO",
+    "tags": ["animal"],
+    "baseline_abundance": 0.8,
+    "description": "Skins for leather and warm coverings."
+  },
+  {
+    "id": "res_stone",
+    "name": "Workable Stone",
+    "era_introduced": "NEO",
+    "tags": ["lithic"],
+    "baseline_abundance": 1.0,
+    "description": "Flint and ground stone stock."
+  }
+]

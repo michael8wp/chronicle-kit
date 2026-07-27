@@ -44,6 +44,46 @@ pub enum JoinError {
         /// Id.
         id: String,
     },
+    /// Unknown resource id.
+    #[error("unknown resource `{id}`")]
+    UnknownResource {
+        /// Resource id.
+        id: String,
+    },
+    /// Unknown recipe id.
+    #[error("unknown recipe `{id}`")]
+    UnknownRecipe {
+        /// Recipe id.
+        id: String,
+    },
+    /// Not enough resource stock.
+    #[error("insufficient `{id}`: need {need}, have {have}")]
+    InsufficientResource {
+        /// Resource id.
+        id: String,
+        /// Required amount.
+        need: u64,
+        /// Available amount.
+        have: u64,
+    },
+    /// Not enough currency.
+    #[error("insufficient currency `{id}`: need {need}, have {have}")]
+    InsufficientCurrency {
+        /// Currency id.
+        id: String,
+        /// Required amount.
+        need: u64,
+        /// Available amount.
+        have: u64,
+    },
+    /// Craft skill / rank gate failed.
+    #[error("craft skills unmet for recipe `{recipe}`: missing {missing:?}")]
+    CraftSkillsUnmet {
+        /// Recipe id.
+        recipe: String,
+        /// Missing skill ids.
+        missing: Vec<String>,
+    },
     /// Other.
     #[error("{0}")]
     Other(String),

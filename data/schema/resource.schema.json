@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/resource.schema.json",
+  "title": "Resource definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "era_introduced"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^res_[a-z0-9_]+$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "era_introduced": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "baseline_abundance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Relative abundance weight for host world-gen (era-scaled)"
+    },
+    "description": { "type": "string" }
+  }
+}

@@ -1,3 +1,8 @@
 {
-  "content_version": "0.2.1"
+  "content_version": "0.3.0",
+  "default_currency": {
+    "id": "currency_token",
+    "name": "Token",
+    "description": "Default abstract exchange unit. Hosts may skin, rename, or ignore and use their own currency SoR."
+  }
 }

@@ -149,6 +149,65 @@ pub struct EraRecord {
     pub description: String,
     /// Default body template id for spawn (join crate).
     pub default_body_template: String,
+    /// Labor / population ideals and era-transition gates.
+    #[serde(default)]
+    pub economy: Option<EraEconomy>,
+}
+
+/// Per-era healthy-economy ideals and optional transition requirements.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct EraEconomy {
+    /// Soft minimum population for a “viable” settlement sample.
+    #[serde(default)]
+    pub min_population: u32,
+    /// Comfortable population target (host guidance).
+    #[serde(default)]
+    pub recommended_population: u32,
+    /// Desired filled roles (by occupation id and/or tag).
+    #[serde(default)]
+    pub occupation_targets: Vec<OccupationTarget>,
+    /// Gates to leave this era toward `transition.next_era`.
+    #[serde(default)]
+    pub transition: Option<EraTransition>,
+}
+
+/// Count of profiles matching an occupation id and/or tag at a min stage.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OccupationTarget {
+    /// Exact job id (`job_*`), optional if `tag` is set.
+    #[serde(default)]
+    pub occupation_id: Option<String>,
+    /// Match any profile whose tags contain this string.
+    #[serde(default)]
+    pub tag: Option<String>,
+    /// How many matching profiles are required.
+    pub min_count: u32,
+    /// Minimum career stage (default apprentice).
+    #[serde(default = "default_min_stage")]
+    pub min_stage: OccupationStage,
+}
+
+fn default_min_stage() -> OccupationStage {
+    OccupationStage::Apprentice
+}
+
+/// Requirements to treat a society as ready for the next era.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct EraTransition {
+    /// Next era id (content may not exist yet — still a gate label).
+    pub next_era: String,
+    /// Minimum sample population.
+    #[serde(default)]
+    pub min_population: u32,
+    /// Required filled roles.
+    #[serde(default)]
+    pub required_occupations: Vec<OccupationTarget>,
+    /// Majority-floor tech flags that must already be in context.
+    #[serde(default)]
+    pub required_context_tech: Vec<String>,
+    /// Optional resource stock floors (`res_*` → count).
+    #[serde(default)]
+    pub min_resources: BTreeMap<String, u64>,
 }
 
 /// Pack-level metadata from `pack.json`.
@@ -156,6 +215,21 @@ pub struct EraRecord {
 pub struct PackMeta {
     /// Semver content version.
     pub content_version: String,
+    /// Default abstract currency (hosts may ignore or re-skin).
+    #[serde(default)]
+    pub default_currency: Option<CurrencyMeta>,
+}
+
+/// Default currency unit metadata.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CurrencyMeta {
+    /// Stable id (`currency_*`).
+    pub id: String,
+    /// Display name.
+    pub name: String,
+    /// Optional prose.
+    #[serde(default)]
+    pub description: Option<String>,
 }
 
 /// Skill rank on a minted profile (mint rolls basic / intermediate / advanced).

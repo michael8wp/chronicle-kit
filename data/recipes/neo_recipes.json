@@ -1,0 +1,42 @@
+[
+  {
+    "id": "recipe_pottery_vessel",
+    "name": "Hand-built Pottery Vessel",
+    "output_item_class": "pottery_vessel",
+    "output_count": 1,
+    "inputs": {
+      "res_clay": 2
+    },
+    "required_skills": [
+      { "skill_id": "skill_hand_building_pottery", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_open_firing_pottery"]
+  },
+  {
+    "id": "recipe_earthen_shelter_kit",
+    "name": "Earthen Shelter Kit",
+    "output_item_class": "earthen_shelter",
+    "output_count": 1,
+    "inputs": {
+      "res_timber": 3,
+      "res_clay": 2
+    },
+    "required_skills": [
+      { "skill_id": "skill_earthen_shelter_building", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_earthen_shelter"]
+  },
+  {
+    "id": "recipe_grain_ration",
+    "name": "Grain Ration Bundle",
+    "output_item_class": "grain",
+    "output_count": 1,
+    "inputs": {
+      "res_grain": 1
+    },
+    "required_skills": [
+      { "skill_id": "skill_early_plant_cultivation", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_early_agriculture"]
+  }
+]

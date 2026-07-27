@@ -1,0 +1,58 @@
+[
+  {
+    "id": "recipe_copper_ingot",
+    "name": "Smelt Copper Ingot",
+    "output_item_class": "copper_ingot",
+    "output_count": 1,
+    "inputs": {
+      "res_copper_ore": 3,
+      "res_charcoal": 2
+    },
+    "required_skills": [
+      { "skill_id": "skill_copper_smelting", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_copper_smelting"]
+  },
+  {
+    "id": "recipe_bronze_ingot",
+    "name": "Alloy Bronze Ingot",
+    "output_item_class": "bronze_ingot",
+    "output_count": 1,
+    "inputs": {
+      "res_copper_ingot": 2,
+      "res_tin_ore": 1,
+      "res_charcoal": 1
+    },
+    "required_skills": [
+      { "skill_id": "skill_bronze_alloying", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_bronze"]
+  },
+  {
+    "id": "recipe_bronze_spear",
+    "name": "Cast Bronze Spear",
+    "output_item_class": "bronze_spear",
+    "output_count": 1,
+    "inputs": {
+      "res_bronze_ingot": 2,
+      "res_timber": 1
+    },
+    "required_skills": [
+      { "skill_id": "skill_bronze_weapon_smithing", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_bronze"]
+  },
+  {
+    "id": "recipe_plow",
+    "name": "Wooden Plow",
+    "output_item_class": "plow",
+    "output_count": 1,
+    "inputs": {
+      "res_timber": 4
+    },
+    "required_skills": [
+      { "skill_id": "skill_plow_agriculture", "min_rank": "basic" }
+    ],
+    "common_via_tech": ["tech_plow"]
+  }
+]

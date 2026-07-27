@@ -1,0 +1,15 @@
+[package]
+name = "economy_slice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "economy_slice"
+path = "src/main.rs"
+
+[dependencies]
+era_skills = { path = "../../crates/era_skills" }
+vital_graph = { path = "../../crates/vital_graph" }
+chronicle_join = { path = "../../crates/chronicle_join" }

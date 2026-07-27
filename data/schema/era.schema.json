@@ -15,6 +15,64 @@
     "default_body_template": {
       "type": "string",
       "minLength": 1
+    },
+    "economy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_population": { "type": "integer", "minimum": 0 },
+        "recommended_population": { "type": "integer", "minimum": 0 },
+        "occupation_targets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/occupationTarget" }
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["next_era"],
+          "properties": {
+            "next_era": {
+              "type": "string",
+              "pattern": "^[A-Z]{2,4}$"
+            },
+            "min_population": { "type": "integer", "minimum": 0 },
+            "required_occupations": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/occupationTarget" }
+            },
+            "required_context_tech": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "min_resources": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "occupationTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_count"],
+      "properties": {
+        "occupation_id": {
+          "type": "string",
+          "pattern": "^job_[a-z0-9_]+$"
+        },
+        "tag": { "type": "string" },
+        "min_count": { "type": "integer", "minimum": 1 },
+        "min_stage": {
+          "type": "string",
+          "enum": ["unassigned", "apprentice", "qualified"]
+        }
+      }
     }
   }
 }
