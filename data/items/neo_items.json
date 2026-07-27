@@ -311,7 +311,10 @@
     "related_occupations": [
       "job_small_game_hunter",
       "job_herd_follower",
-      "job_bone_tool_carver"
+      "job_bone_tool_carver",
+      "job_tanner",
+      "job_butcher",
+      "job_leatherworker"
     ],
     "occupation_tags": [
       "hunter",
@@ -320,5 +323,276 @@
     "domain": "historical",
     "family": "material.hide.leather",
     "supersedes": []
+  },
+  {
+    "id": "raw_meat",
+    "name": "Raw meat portion",
+    "kind": "food",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "food.fresh.meat",
+    "tags": [
+      "animal"
+    ],
+    "description": "Fresh cut for cooking or drying.",
+    "common_via_tech": [
+      "tech_animal_products"
+    ],
+    "related_occupations": [
+      "job_butcher",
+      "job_small_game_hunter"
+    ],
+    "occupation_tags": [
+      "hunter",
+      "food"
+    ],
+    "supersedes": [],
+    "consume": {
+      "hunger_relief": 14.0,
+      "thirst_relief": 0.0,
+      "stamina_gain": 2.0
+    }
+  },
+  {
+    "id": "sinew_cord",
+    "name": "Sinew cord",
+    "kind": "material",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "material.cord.sinew",
+    "tags": [
+      "animal",
+      "binding"
+    ],
+    "description": "Twisted sinew binding for tools and packs.",
+    "common_via_tech": [
+      "tech_animal_products"
+    ],
+    "related_occupations": [
+      "job_cord_maker",
+      "job_butcher"
+    ],
+    "occupation_tags": [
+      "craft",
+      "hunter"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_sinew_cordage",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "wooden_beam",
+    "name": "Wooden beam",
+    "kind": "material",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "material.timber.beam",
+    "tags": [
+      "wood",
+      "building"
+    ],
+    "description": "Hewn pole or beam for frames.",
+    "common_via_tech": [
+      "tech_timber_work"
+    ],
+    "related_occupations": [
+      "job_timber_feller",
+      "job_framer_joiner",
+      "job_shelter_builder"
+    ],
+    "occupation_tags": [
+      "craft",
+      "laborer"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_simple_joinery",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "thatch_bundle",
+    "name": "Thatch bundle",
+    "kind": "material",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "material.roof.thatch",
+    "tags": [
+      "plant",
+      "building"
+    ],
+    "description": "Bound reeds or straw for roofing.",
+    "common_via_tech": [
+      "tech_earthen_shelter"
+    ],
+    "related_occupations": [
+      "job_thatcher"
+    ],
+    "occupation_tags": [
+      "craft",
+      "laborer"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_reed_thatching",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "milk_ration",
+    "name": "Milk ration",
+    "kind": "drink",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "drink.dairy.milk",
+    "tags": [
+      "animal",
+      "staple"
+    ],
+    "description": "Fresh milk for drinking or further dairy work.",
+    "common_via_tech": [
+      "tech_animal_products"
+    ],
+    "related_occupations": [
+      "job_dairy_hand",
+      "job_herd_follower"
+    ],
+    "occupation_tags": [
+      "food"
+    ],
+    "supersedes": [],
+    "consume": {
+      "hunger_relief": 4.0,
+      "thirst_relief": 12.0,
+      "stamina_gain": 3.0
+    }
+  },
+  {
+    "id": "soft_curd",
+    "name": "Soft curd",
+    "kind": "food",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "food.dairy.curd",
+    "tags": [
+      "animal"
+    ],
+    "description": "Soft dairy food from early milk processing.",
+    "common_via_tech": [
+      "tech_animal_products"
+    ],
+    "related_occupations": [
+      "job_dairy_hand"
+    ],
+    "occupation_tags": [
+      "food"
+    ],
+    "supersedes": [],
+    "consume": {
+      "hunger_relief": 10.0,
+      "thirst_relief": 2.0,
+      "stamina_gain": 2.0
+    }
+  },
+  {
+    "id": "dried_fish",
+    "name": "Dried fish",
+    "kind": "food",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "food.trail.fish",
+    "tags": [
+      "animal"
+    ],
+    "description": "Shore-dried fish for storage and travel.",
+    "common_via_tech": [
+      "tech_shore_fishing"
+    ],
+    "related_occupations": [
+      "job_shore_fisher"
+    ],
+    "occupation_tags": [
+      "food",
+      "hunter"
+    ],
+    "supersedes": [],
+    "consume": {
+      "hunger_relief": 12.0,
+      "thirst_relief": 0.0,
+      "stamina_gain": 3.0
+    }
+  },
+  {
+    "id": "frame_rack",
+    "name": "Frame rack",
+    "kind": "tool",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "tool.building.frame",
+    "tags": [
+      "wood"
+    ],
+    "description": "Lashed frame for drying meat, hides, or thatch.",
+    "common_via_tech": [
+      "tech_timber_work"
+    ],
+    "related_occupations": [
+      "job_framer_joiner",
+      "job_butcher",
+      "job_tanner"
+    ],
+    "occupation_tags": [
+      "craft"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_simple_joinery",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "stone_axe",
+    "name": "Ground stone axe",
+    "kind": "tool",
+    "domain": "historical",
+    "era_introduced": "NEO",
+    "family": "tool.timber.axe",
+    "tags": [
+      "lithic",
+      "wood"
+    ],
+    "description": "Ground-edge axe for felling and hewing.",
+    "common_via_tech": [
+      "tech_ground_stone",
+      "tech_timber_work"
+    ],
+    "related_occupations": [
+      "job_timber_feller",
+      "job_ground_stone_worker"
+    ],
+    "occupation_tags": [
+      "craft",
+      "laborer"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_timber_felling",
+        "min_rank": "basic"
+      }
+    ],
+    "required_tech": [
+      "tech_ground_stone"
+    ]
   }
 ]

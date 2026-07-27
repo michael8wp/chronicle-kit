@@ -33,7 +33,11 @@
     "skill_ids": [
       "skill_copper_smelting"
     ],
-    "typical_item_classes": ["copper_ingot", "pottery_vessel", "water"],
+    "typical_item_classes": [
+      "copper_ingot",
+      "pottery_vessel",
+      "water"
+    ],
     "historical": "Furnace worker who smelts copper from ore using skilled fire and clay practice inherited from earlier hearth craft.",
     "tags": [
       "craft",
@@ -49,7 +53,13 @@
     "skill_ids": [
       "skill_plow_agriculture"
     ],
-    "typical_item_classes": ["plow", "grain", "water", "beer"],
+    "typical_item_classes": [
+      "plow",
+      "grain",
+      "water",
+      "beer",
+      "leather_harness"
+    ],
     "historical": "Field worker who drives draft animals and early plows to open soils for surplus grain beyond garden plots.",
     "tags": [
       "food",
@@ -65,7 +75,12 @@
     "skill_ids": [
       "skill_wheel_transport"
     ],
-    "typical_item_classes": ["cart", "grain", "pottery_vessel", "water"],
+    "typical_item_classes": [
+      "cart",
+      "grain",
+      "pottery_vessel",
+      "water"
+    ],
     "historical": "Driver of wheeled carts moving grain, metal, and pottery between fields, workshops, and markets.",
     "tags": [
       "laborer",
@@ -81,7 +96,14 @@
     "skill_ids": [
       "skill_walled_settlement"
     ],
-    "typical_item_classes": ["earthen_shelter", "digging_stick", "bronze_axe", "water"],
+    "typical_item_classes": [
+      "earthen_shelter",
+      "digging_stick",
+      "bronze_axe",
+      "water",
+      "mudbrick_wall",
+      "wooden_beam"
+    ],
     "historical": "Builder of denser walled settlements, gates, and communal storage extending earthen shelter traditions.",
     "tags": [
       "craft",
@@ -97,7 +119,12 @@
     "skill_ids": [
       "skill_early_record_keeping"
     ],
-    "typical_item_classes": ["clay_tablet", "granary_token", "grain", "pottery_vessel"],
+    "typical_item_classes": [
+      "clay_tablet",
+      "granary_token",
+      "grain",
+      "pottery_vessel"
+    ],
     "historical": "Keeper of tallies, seals, and early records for grain and metal in administrative or temple storehouses.",
     "tags": [
       "scholar",
@@ -113,7 +140,12 @@
     "skill_ids": [
       "skill_ore_mining"
     ],
-    "typical_item_classes": ["copper_ingot", "bronze_axe", "water", "stone_knife"],
+    "typical_item_classes": [
+      "copper_ingot",
+      "bronze_axe",
+      "water",
+      "stone_knife"
+    ],
     "historical": "Pit and shallow-shaft worker extracting copper and related ores for smelting yards.",
     "tags": [
       "laborer",
@@ -129,7 +161,12 @@
     "skill_ids": [
       "skill_tin_prospecting"
     ],
-    "typical_item_classes": ["tin_ingot", "water", "stone_knife", "dried_meat"],
+    "typical_item_classes": [
+      "tin_ingot",
+      "water",
+      "stone_knife",
+      "dried_meat"
+    ],
     "historical": "Searcher for tin sources that enable true bronze alloys beyond pure copper work.",
     "tags": [
       "craft",
@@ -145,7 +182,12 @@
     "skill_ids": [
       "skill_bronze_tool_finishing"
     ],
-    "typical_item_classes": ["bronze_axe", "bronze_ingot", "plow", "digging_stick"],
+    "typical_item_classes": [
+      "bronze_axe",
+      "bronze_ingot",
+      "plow",
+      "digging_stick"
+    ],
     "historical": "Craftsperson who grinds and hafts cast bronze into farm and workshop tools.",
     "tags": [
       "craft",
@@ -161,7 +203,12 @@
     "skill_ids": [
       "skill_irrigation_canals"
     ],
-    "typical_item_classes": ["digging_stick", "water", "grain", "bronze_axe"],
+    "typical_item_classes": [
+      "digging_stick",
+      "water",
+      "grain",
+      "bronze_axe"
+    ],
     "historical": "Laborer and planner of irrigation ditches that extend plow agriculture.",
     "tags": [
       "food",
@@ -177,7 +224,13 @@
     "skill_ids": [
       "skill_granary_management"
     ],
-    "typical_item_classes": ["granary_token", "grain", "pottery_vessel", "clay_tablet"],
+    "typical_item_classes": [
+      "granary_token",
+      "grain",
+      "pottery_vessel",
+      "clay_tablet",
+      "cured_meat"
+    ],
     "historical": "Manager of communal or palace grain stores with tallies against famine and levy.",
     "tags": [
       "food",
@@ -193,7 +246,11 @@
     "skill_ids": [
       "skill_loom_weaving"
     ],
-    "typical_item_classes": ["woven_cloth", "leather_bundle", "water"],
+    "typical_item_classes": [
+      "woven_cloth",
+      "leather_bundle",
+      "water"
+    ],
     "historical": "Weaver of wool or plant-fiber cloth on frame looms for household and trade.",
     "tags": [
       "craft",
@@ -209,7 +266,12 @@
     "skill_ids": [
       "skill_chariot_driving"
     ],
-    "typical_item_classes": ["chariot", "bronze_spear", "leather_shield", "water"],
+    "typical_item_classes": [
+      "chariot",
+      "bronze_spear",
+      "leather_shield",
+      "water"
+    ],
     "historical": "Driver and keeper of light chariots for elite travel and martial display.",
     "tags": [
       "laborer",
@@ -225,7 +287,13 @@
     "skill_ids": [
       "skill_river_boat_haulage"
     ],
-    "typical_item_classes": ["river_boat", "grain", "pottery_vessel", "water", "beer"],
+    "typical_item_classes": [
+      "river_boat",
+      "grain",
+      "pottery_vessel",
+      "water",
+      "beer"
+    ],
     "historical": "Skipper moving bulk goods by river craft between fields, mines, and towns.",
     "tags": [
       "laborer",
@@ -241,7 +309,15 @@
     "skill_ids": [
       "skill_long_distance_trade"
     ],
-    "typical_item_classes": ["cart", "tin_ingot", "woven_cloth", "granary_token", "water"],
+    "typical_item_classes": [
+      "cart",
+      "tin_ingot",
+      "woven_cloth",
+      "granary_token",
+      "water",
+      "leather_bag",
+      "cured_meat"
+    ],
     "historical": "Organizer of regional exchange in metal, cloth, and grain with partners and tallies.",
     "tags": [
       "generalist",
@@ -257,7 +333,12 @@
     "skill_ids": [
       "skill_temple_administration"
     ],
-    "typical_item_classes": ["clay_tablet", "granary_token", "pottery_vessel", "beer"],
+    "typical_item_classes": [
+      "clay_tablet",
+      "granary_token",
+      "pottery_vessel",
+      "beer"
+    ],
     "historical": "Administrator of temple or palace stores, labor lists, and ritual calendars.",
     "tags": [
       "scholar"
@@ -285,7 +366,7 @@
       "bronze_ingot",
       "bronze_spear"
     ],
-    "historical": "Fitter of bronze plates, helmets, and harness for guards and chariot crews—martial craft adjacent to weapon smithing.",
+    "historical": "Fitter of bronze plates, helmets, and harness for guards and chariot crews\u2014martial craft adjacent to weapon smithing.",
     "tags": [
       "craft",
       "hunter"
@@ -307,7 +388,7 @@
       "water",
       "dried_meat"
     ],
-    "historical": "Gate and wall watch who keeps order with spear and axe—uses hunting-honed tracking and weapons skill rather than workshop craft. Hosts treat as primary combat role.",
+    "historical": "Gate and wall watch who keeps order with spear and axe\u2014uses hunting-honed tracking and weapons skill rather than workshop craft. Hosts treat as primary combat role.",
     "tags": [
       "hunter",
       "laborer"
@@ -334,7 +415,7 @@
       "water",
       "tin_ingot"
     ],
-    "historical": "Armed escort for traders on long routes—combines trail craft with knowledge of caravan goods and threats.",
+    "historical": "Armed escort for traders on long routes\u2014combines trail craft with knowledge of caravan goods and threats.",
     "tags": [
       "hunter",
       "generalist",
@@ -361,7 +442,7 @@
       "water",
       "dried_meat"
     ],
-    "historical": "Boat crew tasked with watching for raiders and toll-dodgers along busy river corridors—adventure-leaning haulage with arms.",
+    "historical": "Boat crew tasked with watching for raiders and toll-dodgers along busy river corridors\u2014adventure-leaning haulage with arms.",
     "tags": [
       "hunter",
       "laborer",
@@ -388,7 +469,7 @@
       "leather_shield",
       "water"
     ],
-    "historical": "Elite vehicle crew trained both to drive and to fight from the car—more martial than a pure driver role.",
+    "historical": "Elite vehicle crew trained both to drive and to fight from the car\u2014more martial than a pure driver role.",
     "tags": [
       "hunter",
       "laborer"
@@ -417,5 +498,82 @@
     ],
     "category_code": "33",
     "subcategory_code": "05"
+  },
+  {
+    "id": "job_leatherworker",
+    "era": "BRZ",
+    "name": "Leatherworker",
+    "skill_ids": [
+      "skill_leather_working"
+    ],
+    "typical_item_classes": [
+      "leather_bag",
+      "leather_harness",
+      "leather_shield",
+      "leather_bundle",
+      "water"
+    ],
+    "historical": "Town craftsperson stitching tanned leather into bags, harness, and light protective gear.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "31",
+    "subcategory_code": "20",
+    "apprentice_skill_ids": [
+      "skill_hide_tanning"
+    ],
+    "requires_context_tech": [
+      "tech_tanning"
+    ]
+  },
+  {
+    "id": "job_mudbrick_mason",
+    "era": "BRZ",
+    "name": "Mudbrick Mason",
+    "skill_ids": [
+      "skill_mudbrick_building"
+    ],
+    "typical_item_classes": [
+      "mudbrick_wall",
+      "wooden_beam",
+      "digging_stick",
+      "water"
+    ],
+    "historical": "Builder raising denser sun-dried brick walls for compounds and storehouses.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "23",
+    "subcategory_code": "30",
+    "apprentice_skill_ids": [
+      "skill_earthen_shelter_building"
+    ]
+  },
+  {
+    "id": "job_curing_hand",
+    "era": "BRZ",
+    "name": "Curing Hand",
+    "skill_ids": [
+      "skill_salt_curing"
+    ],
+    "typical_item_classes": [
+      "cured_meat",
+      "dried_meat",
+      "dried_fish",
+      "pottery_vessel",
+      "granary_token"
+    ],
+    "historical": "Preserver of meat and fish with salt for storehouses and long caravans.",
+    "tags": [
+      "food",
+      "laborer"
+    ],
+    "category_code": "11",
+    "subcategory_code": "40",
+    "apprentice_skill_ids": [
+      "skill_butchery"
+    ]
   }
 ]

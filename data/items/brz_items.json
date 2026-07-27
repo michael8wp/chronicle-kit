@@ -459,5 +459,128 @@
     "domain": "historical",
     "family": "armor.shield",
     "supersedes": []
+  },
+  {
+    "id": "leather_bag",
+    "name": "Leather bag",
+    "kind": "container",
+    "domain": "historical",
+    "era_introduced": "BRZ",
+    "family": "container.leather.bag",
+    "tags": [
+      "hide"
+    ],
+    "description": "Stitched leather bag for grain, salt, or trade goods.",
+    "common_via_tech": [
+      "tech_tanning"
+    ],
+    "related_occupations": [
+      "job_leatherworker",
+      "job_caravan_trader"
+    ],
+    "occupation_tags": [
+      "craft",
+      "generalist"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_leather_working",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "leather_harness",
+    "name": "Leather harness",
+    "kind": "tool",
+    "domain": "historical",
+    "era_introduced": "BRZ",
+    "family": "tool.animal.harness",
+    "tags": [
+      "hide",
+      "animal"
+    ],
+    "description": "Harness fittings for plow teams and pack animals.",
+    "common_via_tech": [
+      "tech_tanning",
+      "tech_plow"
+    ],
+    "related_occupations": [
+      "job_leatherworker",
+      "job_plow_team_driver"
+    ],
+    "occupation_tags": [
+      "craft",
+      "food"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_leather_working",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "mudbrick_wall",
+    "name": "Mudbrick wall section",
+    "kind": "material",
+    "domain": "historical",
+    "era_introduced": "BRZ",
+    "family": "material.building.brick",
+    "tags": [
+      "earth",
+      "building"
+    ],
+    "description": "Laid mudbrick walling for denser compounds.",
+    "common_via_tech": [
+      "tech_mudbrick"
+    ],
+    "related_occupations": [
+      "job_mudbrick_mason",
+      "job_town_wall_builder"
+    ],
+    "occupation_tags": [
+      "craft",
+      "laborer"
+    ],
+    "supersedes": [],
+    "use_skills": [
+      {
+        "skill_id": "skill_mudbrick_building",
+        "min_rank": "basic"
+      }
+    ]
+  },
+  {
+    "id": "cured_meat",
+    "name": "Salt-cured meat",
+    "kind": "food",
+    "domain": "historical",
+    "era_introduced": "BRZ",
+    "family": "food.preserved.meat",
+    "tags": [
+      "animal",
+      "trade"
+    ],
+    "description": "Salted and dried meat for storehouses and caravans.",
+    "common_via_tech": [
+      "tech_animal_products"
+    ],
+    "related_occupations": [
+      "job_curing_hand",
+      "job_granary_keeper",
+      "job_caravan_trader"
+    ],
+    "occupation_tags": [
+      "food"
+    ],
+    "supersedes": [],
+    "consume": {
+      "hunger_relief": 16.0,
+      "thirst_relief": 0.0,
+      "stamina_gain": 4.0
+    }
   }
 ]

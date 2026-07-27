@@ -330,27 +330,31 @@ mod tests {
     fn load_workspace_data() {
         let dir = workspace_data_dir();
         let pack = ContentPack::load_dir(&dir).expect("load data");
-        assert_eq!(pack.content_version(), "0.3.2");
+        assert_eq!(pack.content_version(), "0.4.0");
         assert!(pack.get_era("NEO").is_some());
         assert!(pack.get_era("BRZ").is_some());
-        // NEO 15 + BRZ 20 skills; NEO 13 + BRZ 22 jobs (adventure/combat lean added)
-        assert_eq!(pack.skill_count(), 35);
-        assert_eq!(pack.occupation_count(), 35);
+        // NEO + BRZ reference packs (economy loops + adventure lean)
+        assert_eq!(pack.skill_count(), 46);
+        assert_eq!(pack.occupation_count(), 46);
         assert!(pack.get_skill("skill_early_plant_cultivation").is_some());
         assert!(pack.get_skill("skill_open_firing_pottery").is_some());
         assert!(pack.get_skill("skill_earthen_shelter_building").is_some());
         assert!(pack.get_skill("skill_bronze_alloying").is_some());
         assert!(pack.get_skill("skill_long_distance_trade").is_some());
+        assert!(pack.get_skill("skill_butchery").is_some());
+        assert!(pack.get_skill("skill_timber_felling").is_some());
         assert!(pack.get_occupation("job_land_steward_generalist").is_some());
         assert!(pack.get_occupation("job_clay_hearth_generalist").is_some());
         assert!(pack.get_occupation("job_bronze_smith").is_some());
         assert!(pack.get_occupation("job_caravan_trader").is_some());
         assert!(pack.get_occupation("job_small_game_hunter").is_some());
         assert!(pack.get_occupation("job_town_guard").is_some());
+        assert!(pack.get_occupation("job_butcher").is_some());
+        assert!(pack.get_occupation("job_framer_joiner").is_some());
         let neo_jobs: Vec<_> = pack.occupation_ids_for_era("NEO").collect();
-        assert_eq!(neo_jobs.len(), 13);
+        assert_eq!(neo_jobs.len(), 21);
         let brz_jobs: Vec<_> = pack.occupation_ids_for_era("BRZ").collect();
-        assert_eq!(brz_jobs.len(), 22);
+        assert_eq!(brz_jobs.len(), 25);
         // sorted
         let mut sorted = neo_jobs.clone();
         sorted.sort();

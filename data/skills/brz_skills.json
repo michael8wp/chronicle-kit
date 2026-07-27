@@ -667,5 +667,104 @@
     "provenance": {
       "source": "chronicle-kit BRZ expansion"
     }
+  },
+  {
+    "id": "skill_leather_working",
+    "name": "Leather Working",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Cutting and stitching tanned leather into bags, harness, and light armor.",
+    "prerequisites": [
+      "skill_hide_tanning"
+    ],
+    "interlinks": [
+      "skill_bronze_armor_fitting",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Sew a simple bag or strap.",
+      "intermediate": "Fit harness and light leather armor pieces.",
+      "advanced": "Outfit a caravan or guard post with leather gear."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_tanning"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_mudbrick_building",
+    "name": "Mudbrick Building",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Forming and laying sun-dried bricks for denser walls.",
+    "prerequisites": [
+      "skill_earthen_shelter_building",
+      "skill_clay_and_earth_working"
+    ],
+    "interlinks": [
+      "skill_walled_settlement",
+      "skill_simple_joinery"
+    ],
+    "progression": {
+      "basic": "Mold and dry bricks for a household wall.",
+      "intermediate": "Raise a multi-course wall with bonding mud.",
+      "advanced": "Coordinate brickwork for storehouses or compound walls."
+    },
+    "biome_tags": [
+      "arid_plain",
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_mudbrick",
+        "tech_walled_settlement"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_salt_curing",
+    "name": "Salt Curing",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Preserving meat and fish with salt and drying for storehouse and trade.",
+    "prerequisites": [
+      "skill_butchery"
+    ],
+    "interlinks": [
+      "skill_granary_management",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Cure a small portion for personal travel.",
+      "intermediate": "Prepare storehouse packs of cured protein.",
+      "advanced": "Supply caravans with consistent cured stores."
+    },
+    "biome_tags": [
+      "general",
+      "coastal"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": [
+        "tech_animal_products"
+      ],
+      "food_yield_bonus": 0.08
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
   }
 ]

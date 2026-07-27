@@ -481,5 +481,264 @@
         "early sedentary villages"
       ]
     }
+  },
+  {
+    "id": "skill_butchery",
+    "name": "Butchery",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Breaking down small game carcasses into meat, hide, bone, and sinew.",
+    "prerequisites": [
+      "skill_hunting_small_game"
+    ],
+    "interlinks": [
+      "skill_hide_tanning",
+      "skill_sinew_cordage",
+      "skill_bone_antler_carving"
+    ],
+    "progression": {
+      "basic": "Separate usable meat from a small carcass without waste.",
+      "intermediate": "Sort hide, sinew, and bone for further craft.",
+      "advanced": "Teach safe butchery and preserve surplus portions."
+    },
+    "biome_tags": [
+      "general",
+      "woodland",
+      "grassy_plain"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.2,
+      "unlocks_tech": [
+        "tech_animal_products"
+      ],
+      "food_yield_bonus": 0.15
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_hide_tanning",
+    "name": "Hide Tanning",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Cleaning and working raw hides into flexible leather.",
+    "prerequisites": [
+      "skill_butchery"
+    ],
+    "interlinks": [
+      "skill_sinew_cordage",
+      "skill_bone_tool_polishing"
+    ],
+    "progression": {
+      "basic": "Smoke and scrape a small hide for household use.",
+      "intermediate": "Produce serviceable leather for garments and bags.",
+      "advanced": "Supply a band with consistent leather goods."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_tanning"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_sinew_cordage",
+    "name": "Sinew Cordage",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Twisting animal sinew into strong cord for bindings and hafts.",
+    "prerequisites": [
+      "skill_butchery"
+    ],
+    "interlinks": [
+      "skill_hide_tanning",
+      "skill_knapping_stone_tools"
+    ],
+    "progression": {
+      "basic": "Make short bindings for a haft.",
+      "intermediate": "Produce reliable cord for packs and traps.",
+      "advanced": "Standardize cordage for the settlement toolkit."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_animal_products"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_timber_felling",
+    "name": "Timber Felling",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Selecting and felling trees for posts, fuel, and frames.",
+    "prerequisites": [
+      "skill_ground_stone_tools"
+    ],
+    "interlinks": [
+      "skill_simple_joinery",
+      "skill_hearth_and_fire_tending"
+    ],
+    "progression": {
+      "basic": "Drop a small tree safely for household timber.",
+      "intermediate": "Select straight poles for frames.",
+      "advanced": "Organize communal timber harvests."
+    },
+    "biome_tags": [
+      "woodland",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.18,
+      "unlocks_tech": [
+        "tech_timber_work"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_simple_joinery",
+    "name": "Simple Joinery",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Notching and binding poles into frames without metal nails.",
+    "prerequisites": [
+      "skill_timber_felling"
+    ],
+    "interlinks": [
+      "skill_earthen_shelter_building",
+      "skill_sinew_cordage"
+    ],
+    "progression": {
+      "basic": "Lash a simple rack or post pair.",
+      "intermediate": "Raise a framed wall section with binders.",
+      "advanced": "Coordinate frame work for multi-family shelters."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_timber_work",
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_reed_thatching",
+    "name": "Reed Thatching",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Gathering and laying reeds or straw as weatherproof roofing.",
+    "prerequisites": [
+      "skill_gathering_edible_plants"
+    ],
+    "interlinks": [
+      "skill_earthen_shelter_building",
+      "skill_simple_joinery"
+    ],
+    "progression": {
+      "basic": "Patch a small roof section.",
+      "intermediate": "Thatch a household roof.",
+      "advanced": "Lead seasonal re-thatching of a hamlet."
+    },
+    "biome_tags": [
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_dairy_processing",
+    "name": "Dairy Processing",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Turning milk from early domestic herds into drinkable and soft stored foods.",
+    "prerequisites": [
+      "skill_animal_domestication"
+    ],
+    "interlinks": [
+      "skill_butchery"
+    ],
+    "progression": {
+      "basic": "Keep milk clean for immediate use.",
+      "intermediate": "Make soft curds for household stores.",
+      "advanced": "Manage surplus dairy for a small flock community."
+    },
+    "biome_tags": [
+      "grassy_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_animal_products"
+      ],
+      "food_yield_bonus": 0.1
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
+  },
+  {
+    "id": "skill_shore_fishing",
+    "name": "Shore Fishing",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Taking fish from shallows with traps, spears, or lines.",
+    "prerequisites": [
+      "skill_gathering_edible_plants"
+    ],
+    "interlinks": [
+      "skill_hunting_small_game",
+      "skill_butchery"
+    ],
+    "progression": {
+      "basic": "Trap or spear occasional fish near camp.",
+      "intermediate": "Regular fish contribution to a household.",
+      "advanced": "Maintain weirs or communal fishing spots."
+    },
+    "biome_tags": [
+      "river_valley",
+      "coastal",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_shore_fishing"
+      ],
+      "food_yield_bonus": 0.12
+    },
+    "provenance": {
+      "source": "chronicle-kit economy loop expansion"
+    }
   }
 ]

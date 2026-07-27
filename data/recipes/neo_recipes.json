@@ -8,9 +8,14 @@
       "res_clay": 2
     },
     "required_skills": [
-      { "skill_id": "skill_hand_building_pottery", "min_rank": "basic" }
+      {
+        "skill_id": "skill_hand_building_pottery",
+        "min_rank": "basic"
+      }
     ],
-    "common_via_tech": ["tech_open_firing_pottery"]
+    "common_via_tech": [
+      "tech_open_firing_pottery"
+    ]
   },
   {
     "id": "recipe_earthen_shelter_kit",
@@ -22,9 +27,14 @@
       "res_clay": 2
     },
     "required_skills": [
-      { "skill_id": "skill_earthen_shelter_building", "min_rank": "basic" }
+      {
+        "skill_id": "skill_earthen_shelter_building",
+        "min_rank": "basic"
+      }
     ],
-    "common_via_tech": ["tech_earthen_shelter"]
+    "common_via_tech": [
+      "tech_earthen_shelter"
+    ]
   },
   {
     "id": "recipe_grain_ration",
@@ -35,8 +45,230 @@
       "res_grain": 1
     },
     "required_skills": [
-      { "skill_id": "skill_early_plant_cultivation", "min_rank": "basic" }
+      {
+        "skill_id": "skill_early_plant_cultivation",
+        "min_rank": "basic"
+      }
     ],
-    "common_via_tech": ["tech_early_agriculture"]
+    "common_via_tech": [
+      "tech_early_agriculture"
+    ]
+  },
+  {
+    "id": "recipe_butcher_small_game",
+    "name": "Butcher small game",
+    "output_item_class": "raw_meat",
+    "output_count": 2,
+    "inputs": {
+      "res_carcass_small": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_butchery",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
+  },
+  {
+    "id": "recipe_dry_meat",
+    "name": "Dry meat strips",
+    "output_item_class": "dried_meat",
+    "output_count": 1,
+    "inputs": {
+      "res_raw_meat": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_butchery",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
+  },
+  {
+    "id": "recipe_tan_hide",
+    "name": "Tan hide to leather",
+    "output_item_class": "leather_bundle",
+    "output_count": 1,
+    "inputs": {
+      "res_hide": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_hide_tanning",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_tanning"
+    ]
+  },
+  {
+    "id": "recipe_sinew_cord",
+    "name": "Twist sinew cord",
+    "output_item_class": "sinew_cord",
+    "output_count": 1,
+    "inputs": {
+      "res_sinew": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_sinew_cordage",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
+  },
+  {
+    "id": "recipe_bone_point_from_raw",
+    "name": "Carve bone point",
+    "output_item_class": "bone_point",
+    "output_count": 1,
+    "inputs": {
+      "res_bone_raw": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_bone_antler_carving",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": []
+  },
+  {
+    "id": "recipe_wooden_beam",
+    "name": "Hew wooden beam",
+    "output_item_class": "wooden_beam",
+    "output_count": 1,
+    "inputs": {
+      "res_timber": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_timber_felling",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_timber_work"
+    ]
+  },
+  {
+    "id": "recipe_frame_rack",
+    "name": "Lash frame rack",
+    "output_item_class": "frame_rack",
+    "output_count": 1,
+    "inputs": {
+      "res_timber": 2,
+      "res_sinew": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_simple_joinery",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_timber_work"
+    ]
+  },
+  {
+    "id": "recipe_thatch_bundle",
+    "name": "Bind thatch bundle",
+    "output_item_class": "thatch_bundle",
+    "output_count": 1,
+    "inputs": {
+      "res_reed": 3
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_reed_thatching",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_earthen_shelter"
+    ]
+  },
+  {
+    "id": "recipe_soft_curd",
+    "name": "Make soft curd",
+    "output_item_class": "soft_curd",
+    "output_count": 1,
+    "inputs": {
+      "res_milk": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_dairy_processing",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
+  },
+  {
+    "id": "recipe_milk_ration",
+    "name": "Set milk ration",
+    "output_item_class": "milk_ration",
+    "output_count": 1,
+    "inputs": {
+      "res_milk": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_dairy_processing",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
+  },
+  {
+    "id": "recipe_dried_fish",
+    "name": "Dry shore fish",
+    "output_item_class": "dried_fish",
+    "output_count": 1,
+    "inputs": {
+      "res_fish": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_shore_fishing",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_shore_fishing"
+    ]
+  },
+  {
+    "id": "recipe_stone_axe",
+    "name": "Haft ground stone axe",
+    "output_item_class": "stone_axe",
+    "output_count": 1,
+    "inputs": {
+      "res_stone": 1,
+      "res_timber": 1,
+      "res_sinew": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_ground_stone_tools",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_ground_stone"
+    ]
   }
 ]

@@ -78,11 +78,10 @@
 
 ### Content growth rule
 - **Occupation counts grow geometrically era→era (×2 default).**
-- NEO: **13** jobs (hunter/knapper/forager adventure lean), **15** skills.
-- BRZ: **22** jobs (guard/armorer/patrol adventure lean), **20** skills.
-- Next era target: keep growing toward pre-industrial.
-- Pack `content_version`: **0.3.2** (check `data/pack.json`).
-- **Item classes** (`data/items/`): food, drink, weapon, tool, container, material — support occupations + craft outputs.
+- NEO: **21** jobs, **23** skills — animal processing + timber/building loops closed.
+- BRZ: **25** jobs, **23** skills — leather, mudbrick, salt-curing.
+- Pack `content_version`: **0.4.0**.
+- Economy loop: hunt/herd/fish → butchery/dairy → hide/sinew/meat items; timber → beams/frames/thatch → builders.
 
 ---
 
