@@ -1,0 +1,35 @@
+[
+  {
+    "item_class_id": "leather_shield",
+    "name": "Leather shield (XR feel)",
+    "slot": "offhand",
+    "is_shield": true,
+    "mitigation": 0.15,
+    "block_absorb": 0.7,
+    "stamina_on_block": 6.0,
+    "stamina_on_hit": 2.0,
+    "notes": "Host detects block via offhand collider facing the strike"
+  },
+  {
+    "item_class_id": "bronze_helmet",
+    "name": "Bronze helmet (XR feel)",
+    "slot": "head",
+    "is_shield": false,
+    "mitigation": 0.2,
+    "block_absorb": 0.0,
+    "stamina_on_block": 0.0,
+    "stamina_on_hit": 1.0,
+    "notes": "Mitigates head hits when host classifies impact zone"
+  },
+  {
+    "item_class_id": "bronze_scale",
+    "name": "Bronze scale (XR feel)",
+    "slot": "body",
+    "is_shield": false,
+    "mitigation": 0.35,
+    "block_absorb": 0.0,
+    "stamina_on_block": 0.0,
+    "stamina_on_hit": 1.5,
+    "notes": "Body mitigation; not a full invuln"
+  }
+]

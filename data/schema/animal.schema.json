@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/animal.schema.json",
+  "title": "Animal species definition (PVE / ecosystem)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "era_introduced", "biome_tags", "base_density"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^animal_[a-z0-9_]+$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["prey_small", "prey_large", "predator", "livestock"]
+    },
+    "era_introduced": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "biome_tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "base_density": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Relative abundance when biome matches (before climate/hunt pressure)"
+    },
+    "prey_preference": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^animal_[a-z0-9_]+$" },
+      "description": "For predators: preferred prey species ids"
+    },
+    "predator_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Max predators as fraction of total preferred-prey density"
+    },
+    "danger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "threat": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Relative PVE threat (host scales to damage)"
+        },
+        "min_hunt_rank": {
+          "type": "string",
+          "enum": ["basic", "intermediate", "advanced"],
+          "description": "Recommended rank only — never a hard gate on engagement"
+        },
+        "hunt_skill_id": {
+          "type": "string",
+          "pattern": "^skill_[a-z0-9_]+$",
+          "description": "Recommended skill for safer/more effective hunts — advisory only; engagement is never blocked"
+        }
+      }
+    },
+    "yields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "description": "resource_id → count on successful harvest"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "description": { "type": "string" }
+  }
+}

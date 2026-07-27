@@ -325,6 +325,39 @@
     "supersedes": []
   },
   {
+    "id": "skill_scroll",
+    "name": "Skill scroll",
+    "kind": "other",
+    "era_introduced": "NEO",
+    "tags": [
+      "record",
+      "media",
+      "scroll"
+    ],
+    "description": "Marked hide or bark recording one skill for later relearning. NEO has personal/camp scrolls — not libraries.",
+    "common_via_tech": [
+      "tech_simple_mark_making"
+    ],
+    "related_occupations": [
+      "job_tanner",
+      "job_butcher",
+      "job_land_steward_generalist"
+    ],
+    "occupation_tags": [
+      "craft",
+      "scholar"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_simple_mark_making",
+        "min_rank": "basic"
+      }
+    ],
+    "domain": "historical",
+    "family": "other.record.scroll",
+    "supersedes": []
+  },
+  {
     "id": "raw_meat",
     "name": "Raw meat portion",
     "kind": "food",

@@ -3,7 +3,7 @@
 //! Hosts call these when a PC/NPC arrives, settles, or leaves. Density and
 //! context derive (join crate) default to **residents only**.
 
-use crate::types::{CommunityMembership, Profile, ResidencyStatus};
+use crate::types::{Profile, ResidencyStatus};
 
 /// Filter profiles that are **residents** of `community_id`.
 pub fn residents_of<'a>(community_id: &str, profiles: &[&'a Profile]) -> Vec<&'a Profile> {

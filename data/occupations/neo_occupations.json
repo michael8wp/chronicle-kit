@@ -476,5 +476,102 @@
     ],
     "category_code": "12",
     "subcategory_code": "21"
+  },
+  {
+    "id": "job_big_game_hunter",
+    "era": "NEO",
+    "name": "Big Game Hunter",
+    "skill_ids": [
+      "skill_big_game_hunting"
+    ],
+    "apprentice_skill_ids": [
+      "skill_hunting_small_game"
+    ],
+    "typical_item_classes": [
+      "stone_knife",
+      "bone_point",
+      "raw_meat",
+      "dried_meat",
+      "leather_bundle",
+      "water"
+    ],
+    "historical": "Specialist in large prey \u2014 deer, boar, aurochs \u2014 supplying meat and hide while taking higher PVE risk.",
+    "tags": [
+      "hunter",
+      "food",
+      "laborer"
+    ],
+    "category_code": "12",
+    "subcategory_code": "30"
+  },
+  {
+    "id": "job_predator_warden",
+    "era": "NEO",
+    "name": "Predator Warden",
+    "skill_ids": [
+      "skill_predator_hunting"
+    ],
+    "apprentice_skill_ids": [
+      "skill_big_game_hunting"
+    ],
+    "typical_item_classes": [
+      "stone_knife",
+      "bone_point",
+      "leather_bundle",
+      "herding_staff",
+      "water"
+    ],
+    "historical": "Hunter tasked with driving off or taking predators that threaten herds and camps \u2014 PVE defense specialist.",
+    "tags": [
+      "hunter",
+      "laborer"
+    ],
+    "category_code": "12",
+    "subcategory_code": "31"
+  },
+  {
+    "id": "job_camp_elder",
+    "era": "NEO",
+    "name": "Camp Elder",
+    "skill_ids": [
+      "skill_camp_coordination"
+    ],
+    "apprentice_skill_ids": [],
+    "typical_item_classes": [
+      "herding_staff",
+      "pottery_vessel",
+      "grain",
+      "water"
+    ],
+    "historical": "Informal leader of a household cluster: mediation, shared labor, and camp voice without a palace. Seeds later steward and council offices.",
+    "tags": [
+      "scholar",
+      "generalist"
+    ],
+    "category_code": "43",
+    "subcategory_code": "10"
+  },
+  {
+    "id": "job_council_speaker",
+    "era": "NEO",
+    "name": "Council Speaker",
+    "skill_ids": [
+      "skill_camp_coordination"
+    ],
+    "apprentice_skill_ids": [
+      "skill_simple_mark_making"
+    ],
+    "typical_item_classes": [
+      "skill_scroll",
+      "pottery_vessel",
+      "water"
+    ],
+    "historical": "Voice of an ad-hoc council among camps or village wards. Not a state office; still multi-community standing can make them influential across places.",
+    "tags": [
+      "scholar",
+      "generalist"
+    ],
+    "category_code": "43",
+    "subcategory_code": "11"
   }
 ]

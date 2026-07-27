@@ -740,5 +740,124 @@
     "provenance": {
       "source": "chronicle-kit economy loop expansion"
     }
+  },
+  {
+    "id": "skill_big_game_hunting",
+    "name": "Big Game Hunting",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Tracking and taking large prey such as deer, boar, and aurochs with coordinated effort and better weapons skill.",
+    "prerequisites": [
+      "skill_hunting_small_game"
+    ],
+    "interlinks": [
+      "skill_butchery",
+      "skill_predator_hunting"
+    ],
+    "progression": {
+      "basic": "Participate in a successful large-prey drive.",
+      "intermediate": "Lead a small party against deer or boar.",
+      "advanced": "Plan seasonal big-game hunts for the settlement."
+    },
+    "biome_tags": [
+      "woodland",
+      "grassy_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "food_yield_bonus": 0.18,
+      "unlocks_tech": [
+        "tech_big_game_hunting"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit PVE ecosystem"
+    }
+  },
+  {
+    "id": "skill_predator_hunting",
+    "name": "Predator Hunting",
+    "era": "NEO",
+    "category": "resource_procurement",
+    "description": "Confronting or driving off wolves, lynx, and larger predators that threaten herds and people.",
+    "prerequisites": [
+      "skill_big_game_hunting"
+    ],
+    "interlinks": [
+      "skill_butchery",
+      "skill_animal_domestication"
+    ],
+    "progression": {
+      "basic": "Help drive a wolf from livestock.",
+      "intermediate": "Take a solitary predator with a prepared party.",
+      "advanced": "Organize defense of herds and camps against apex predators."
+    },
+    "biome_tags": [
+      "woodland",
+      "grassy_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": [
+        "tech_predator_control"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit PVE ecosystem"
+    }
+  },
+  {
+    "id": "skill_simple_mark_making",
+    "name": "Simple Mark Making",
+    "era": "NEO",
+    "category": "social_knowledge",
+    "description": "Painted, scratched, or knotted marks on hide, wood, or bone to preserve a memory of a skill or tally. Not full writing; enough to encode a scroll for later relearning when living teachers are gone.",
+    "prerequisites": [],
+    "interlinks": [
+      "skill_hide_tanning",
+      "skill_sinew_cordage"
+    ],
+    "progression": {
+      "basic": "Mark a hide with simple skill cues others can re-read with help.",
+      "intermediate": "Encode a clear procedure on a scroll for one craft or hunt skill.",
+      "advanced": "Teach mark conventions so a camp can keep several skill scrolls."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.08,
+      "unlocks_tech": [
+        "tech_simple_mark_making"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit knowledge media"
+    }
+  },
+  {
+    "id": "skill_camp_coordination",
+    "name": "Camp Coordination",
+    "era": "NEO",
+    "category": "social_knowledge",
+    "description": "Informal leadership: settling disputes, organizing shared labor, and speaking for a camp without a palace. Seeds later councils and steward offices.",
+    "prerequisites": [],
+    "interlinks": [
+      "skill_simple_mark_making",
+      "skill_early_plant_cultivation"
+    ],
+    "progression": {
+      "basic": "Help a small group agree on a work order.",
+      "intermediate": "Mediate a dispute over land or herds.",
+      "advanced": "Hold informal council for several households."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.08,
+      "unlocks_tech": ["tech_camp_coordination"]
+    },
+    "provenance": { "source": "chronicle-kit governance" }
   }
 ]

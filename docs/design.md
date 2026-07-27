@@ -1398,29 +1398,42 @@ Do not:
 
 ---
 
-## Appendix A — Combat resolve (post-v0)
+## Appendix A — Combat resolve (post-v0 / host-led)
 
-**Status:** Design intent only. **Not in v0 PR plan.** Does not change mint, spawn, apply, or tick for the vertical slice.
+**Status:** Kit stays presentation-free. **Primary combat target is continuous VR/AR** (example: `examples/xr_combat_host`). Discrete multipass is optional, not the design center.
 
-### Why this appendix exists
+### Platform choice (product)
+
+| Priority | Platform | Combat model |
+|----------|----------|--------------|
+| **1 — primary** | VR / AR (OpenXR, WebXR, …) | Continuous: hand/controller **velocity + colliders** → contact reports → pure body `Action`s |
+| **2** | Flat mouse/keyboard | Same resolve API; `examples/desktop_combat_host` maps MKB → contacts |
+| **optional** | Discrete multipass | Offer / counter / resolve tables for board-like or net-tick games |
+
+**Rules that apply on all platforms:**
+
+- No separate “battle mode” on `vital_graph` (same `apply` / `tick` as travel).  
+- **Engagement is never skill-gated** — skill soft-modulates effectiveness only.  
+- Kit owns class ids + body math; **host owns feel** (mass, reach, meshes, haptics).
+
+### Why multipass vocabulary still exists
 
 A natural reading of the old TSTN “forward / reverse / crystallize” multipass is a **game combat handshake**, not spacetime physics:
 
-| Old physics label | Combat meaning (this product) |
-|-------------------|-------------------------------|
+| Old physics label | Optional discrete meaning |
+|-------------------|---------------------------|
 | Forward pass | **Offer** — intents declared by actors |
 | Reverse pass | **Counter** — defenses / reactions |
 | Crystallize | **Resolve** — table-driven net effects → pure vitals actions |
 
-v0 **does not** implement multipass combat. It only needs single-body channels (health, stamina, hunger, thirst, fatigue) and host-ordered `apply` then `tick`. This appendix freezes vocabulary so a later combat layer does not re-import physics branding or rewrite `vital_graph` into a wave equation.
+v0 **does not** require multipass. Single-body channels + host-ordered `apply` / `tick` are enough. Continuous XR hosts emit many contact samples per second instead of turns.
 
 ### Priority order (product)
 
-1. **Era-skills first** — content graph + deterministic `mint` (who can exist / what skills exist).  
-2. **Vitals next** — body channels + passive survival sim (eat, rest, hunger, fatigue, simple `TakeDamage`).  
-3. **Combat resolve later** — offer / counter / resolve when identity + vitals are solid.
-
-Combat is **not** required for the educational historical identity substrate. Survival/vitals alone already exercise the runtime half.
+1. **Era-skills first** — content graph + deterministic `mint`.  
+2. **Vitals** — body channels + survival sim.  
+3. **Host combat feel** — XR bindings + continuous strike → `Action` (example crate).  
+4. **Optional multipass tables** — only if a host needs discrete rounds.
 
 ### PvE vs PvP
 

@@ -1,0 +1,25 @@
+[package]
+name = "kit_sandbox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Integrated example host: chronicle-kit + desktop combat controls for ongoing development"
+
+[lib]
+name = "kit_sandbox"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kit_sandbox"
+path = "src/main.rs"
+
+[dependencies]
+era_skills = { path = "../../crates/era_skills" }
+vital_graph = { path = "../../crates/vital_graph" }
+chronicle_join = { path = "../../crates/chronicle_join" }
+desktop_combat_host = { path = "../desktop_combat_host" }
+xr_combat_host = { path = "../xr_combat_host" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

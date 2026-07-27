@@ -669,6 +669,32 @@
     }
   },
   {
+    "id": "skill_treasury_accounting",
+    "name": "Treasury Accounting",
+    "era": "BRZ",
+    "category": "social_knowledge",
+    "description": "Tallies of public grain, metal, and tokens for a palace, temple, or town storehouse. More concrete than camp coordination; supports levies and multi-settlement tribute.",
+    "prerequisites": [
+      "skill_early_record_keeping"
+    ],
+    "interlinks": [
+      "skill_temple_administration",
+      "skill_granary_management",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Keep a sealed count of one storehouse chamber.",
+      "intermediate": "Balance inflows, rations, and craft issues.",
+      "advanced": "Manage tribute ledgers across linked settlements."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_treasury_accounting"]
+    },
+    "provenance": { "source": "chronicle-kit governance" }
+  },
+  {
     "id": "skill_leather_working",
     "name": "Leather Working",
     "era": "BRZ",

@@ -1,0 +1,483 @@
+[
+  {
+    "id": "skill_iron_ore_mining",
+    "name": "Iron Ore Mining",
+    "era": "IRN",
+    "category": "resource_procurement",
+    "description": "Extracting bog iron and hard-rock iron ores for bloomery work. Extends bronze-age ore mining into bulk ferrous supply.",
+    "prerequisites": ["skill_ore_mining"],
+    "interlinks": ["skill_bloomery_smelting", "skill_road_building"],
+    "progression": {
+      "basic": "Gather bog iron and shallow pit ore.",
+      "intermediate": "Open a productive iron pit for a smithing yard.",
+      "advanced": "Supply multiple bloomeries with graded ore."
+    },
+    "biome_tags": ["mountain", "river_valley", "woodland", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": ["tech_iron_ore_mining"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_bloomery_smelting",
+    "name": "Bloomery Smelting",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Reducing iron ore in charcoal bloomeries to produce workable bloom iron—not cast iron.",
+    "prerequisites": ["skill_iron_ore_mining", "skill_hearth_and_fire_tending"],
+    "interlinks": ["skill_iron_forging", "skill_copper_smelting"],
+    "progression": {
+      "basic": "Run a small bloomery for a few blooms a season.",
+      "intermediate": "Control slag and charcoal for reliable blooms.",
+      "advanced": "Coordinate ore, charcoal, and bloom output for a town forge."
+    },
+    "biome_tags": ["woodland", "mountain", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.16,
+      "unlocks_tech": ["tech_bloomery", "tech_iron_working"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_forging",
+    "name": "Iron Forging",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Consolidating blooms and forging bars, plates, and blanks on an anvil with hammer and tongs.",
+    "prerequisites": ["skill_bloomery_smelting"],
+    "interlinks": ["skill_iron_tool_smithing", "skill_iron_weapon_smithing", "skill_bronze_weapon_smithing"],
+    "progression": {
+      "basic": "Consolidate a bloom into a rough bar.",
+      "intermediate": "Forge consistent bars and simple plates.",
+      "advanced": "Supply specialist smiths with graded stock."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.18,
+      "unlocks_tech": ["tech_iron_forging", "tech_iron_working"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_tool_smithing",
+    "name": "Iron Tool Smithing",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Finishing iron axes, plowshares, knives, and farm tools that outlast bronze for bulk labor.",
+    "prerequisites": ["skill_iron_forging"],
+    "interlinks": ["skill_iron_plow_agriculture", "skill_iron_weapon_smithing"],
+    "progression": {
+      "basic": "Make serviceable knives and adzes.",
+      "intermediate": "Outfit farms with shares and axes.",
+      "advanced": "Standardize tool sets for a district."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": ["tech_iron_tools"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_weapon_smithing",
+    "name": "Iron Weapon Smithing",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Spears, swords, and points in iron for levy and professional fighters.",
+    "prerequisites": ["skill_iron_forging"],
+    "interlinks": ["skill_iron_armor_smithing", "skill_infantry_drill", "skill_bronze_weapon_smithing"],
+    "progression": {
+      "basic": "Forge simple spearheads and knives.",
+      "intermediate": "Produce serviceable swords and sockets.",
+      "advanced": "Arm a levy company with matched weapons."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": ["tech_iron_weapons"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_armor_smithing",
+    "name": "Iron Armor Smithing",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Helmets, scale, and fittings in iron for guards and officers—lighter state kit than full plate.",
+    "prerequisites": ["skill_iron_weapon_smithing"],
+    "interlinks": ["skill_bronze_armor_fitting", "skill_infantry_drill"],
+    "progression": {
+      "basic": "Boss a helmet and simple plates.",
+      "intermediate": "Fit scale or lamellar for a watch.",
+      "advanced": "Outfit officers and elite infantry."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_iron_armor"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_weight_money",
+    "name": "Weight Money",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Weighed silver and copper as commodity money alongside abstract ledger tokens—balances scales, cuts, and seals.",
+    "prerequisites": ["skill_early_record_keeping"],
+    "interlinks": ["skill_coin_striking", "skill_market_weights", "skill_treasury_accounting"],
+    "progression": {
+      "basic": "Weigh copper and silver for small payments.",
+      "intermediate": "Keep sealed weights for a market bench.",
+      "advanced": "Coordinate weight standards across linked towns."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": ["tech_weight_money"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_coin_striking",
+    "name": "Coin Striking",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Striking stamped metal pieces under authority marks—still dual with commodity weight money.",
+    "prerequisites": ["skill_weight_money", "skill_iron_forging"],
+    "interlinks": ["skill_market_weights", "skill_treasury_accounting"],
+    "progression": {
+      "basic": "Strike crude marked blanks.",
+      "intermediate": "Hold a weight standard for a minting bench.",
+      "advanced": "Supply a town with recognized coin issues."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_coinage", "tech_weight_money"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_market_weights",
+    "name": "Market Weights",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Policing scales, sealed weights, and fair exchange in denser markets.",
+    "prerequisites": ["skill_weight_money"],
+    "interlinks": ["skill_long_distance_trade", "skill_coin_striking"],
+    "progression": {
+      "basic": "Check a stall scale against a seal.",
+      "intermediate": "Settle weight disputes for a market day.",
+      "advanced": "Enforce standards across several markets."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_market_regulation"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_alphabetic_literacy",
+    "name": "Alphabetic Literacy",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Broader reading and writing beyond clay tallies—lists, letters, laws, and library labels.",
+    "prerequisites": ["skill_early_record_keeping"],
+    "interlinks": ["skill_library_keeping", "skill_codex_copying", "skill_cadaster_survey"],
+    "progression": {
+      "basic": "Read and write simple lists and letters.",
+      "intermediate": "Copy administrative notices and contracts.",
+      "advanced": "Draft multi-page records for a chancery."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": ["tech_alphabetic_literacy"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_library_keeping",
+    "name": "Library Keeping",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Organizing collections of tablets, scrolls, and books for shared access—true libraries, not only storehouse archives.",
+    "prerequisites": ["skill_alphabetic_literacy"],
+    "interlinks": ["skill_codex_copying", "skill_temple_administration"],
+    "progression": {
+      "basic": "Shelf and label a small collection.",
+      "intermediate": "Track loans and copies for a town library.",
+      "advanced": "Curate multi-room collections for a state center."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_library"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_codex_copying",
+    "name": "Codex Copying",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Copying multi-leaf books and long scrolls for libraries and training—feeds later document-truth rules.",
+    "prerequisites": ["skill_alphabetic_literacy"],
+    "interlinks": ["skill_library_keeping", "skill_simple_mark_making"],
+    "progression": {
+      "basic": "Copy short tracts without major gaps.",
+      "intermediate": "Produce reliable multi-section copies.",
+      "advanced": "Run a copy desk for a library or chancery."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.09,
+      "unlocks_tech": ["tech_codex_copying"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_plow_agriculture",
+    "name": "Iron Plow Agriculture",
+    "era": "IRN",
+    "category": "resource_procurement",
+    "description": "Field systems worked with iron shares and denser rotation—more food surplus for states and armies.",
+    "prerequisites": ["skill_plow_agriculture", "skill_iron_tool_smithing"],
+    "interlinks": ["skill_field_systems", "skill_granary_management"],
+    "progression": {
+      "basic": "Work a household field with an iron share.",
+      "intermediate": "Manage multi-field rotation for a village.",
+      "advanced": "Coordinate surplus for levy and market."
+    },
+    "biome_tags": ["grassy_plain", "river_valley", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.16,
+      "food_yield_bonus": 0.2,
+      "unlocks_tech": ["tech_iron_plow", "tech_field_systems"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_field_systems",
+    "name": "Field Systems",
+    "era": "IRN",
+    "category": "resource_procurement",
+    "description": "Open-field or strip systems, fallow, and boundary awareness tied to denser settlement.",
+    "prerequisites": ["skill_plow_agriculture"],
+    "interlinks": ["skill_iron_plow_agriculture", "skill_cadaster_survey"],
+    "progression": {
+      "basic": "Keep strips and fallow without dispute.",
+      "intermediate": "Reallocate strips after flood or war.",
+      "advanced": "Survey and record field rights for a district."
+    },
+    "biome_tags": ["grassy_plain", "river_valley", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": ["tech_field_systems"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_road_building",
+    "name": "Road Building",
+    "era": "IRN",
+    "category": "shelter_protection",
+    "description": "Packed earth and early paved stretches linking towns for levy, trade, and post.",
+    "prerequisites": ["skill_walled_settlement"],
+    "interlinks": ["skill_bridge_building", "skill_long_distance_trade"],
+    "progression": {
+      "basic": "Maintain a local packed track.",
+      "intermediate": "Build a drained road segment between villages.",
+      "advanced": "Plan a multi-town road for levy and trade."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.11,
+      "unlocks_tech": ["tech_roads"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_bridge_building",
+    "name": "Bridge Building",
+    "era": "IRN",
+    "category": "shelter_protection",
+    "description": "Timber and early iron-fastened bridges for permanent crossings.",
+    "prerequisites": ["skill_road_building", "skill_timber_felling"],
+    "interlinks": ["skill_iron_tool_smithing", "skill_simple_joinery"],
+    "progression": {
+      "basic": "Repair a simple timber span.",
+      "intermediate": "Raise a seasonal bridge that survives flood.",
+      "advanced": "Build a permanent multi-pier crossing."
+    },
+    "biome_tags": ["river_valley", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.09,
+      "unlocks_tech": ["tech_bridges"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_infantry_drill",
+    "name": "Infantry Drill",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Close-order practice for levy and professional foot—not multipass combat rules; competence for defense and war host.",
+    "prerequisites": ["skill_hunting_small_game"],
+    "interlinks": ["skill_iron_weapon_smithing", "skill_state_levy_admin", "skill_predator_hunting"],
+    "progression": {
+      "basic": "Hold formation in drill.",
+      "intermediate": "Lead a file in march and watch.",
+      "advanced": "Train a company for campaign season."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": ["tech_infantry_drill"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_state_levy_admin",
+    "name": "State Levy Administration",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Mustering, rationing, and dismissing levy forces with tallies—denser than bronze-age ad hoc calls.",
+    "prerequisites": ["skill_treasury_accounting"],
+    "interlinks": ["skill_infantry_drill", "skill_alphabetic_literacy"],
+    "progression": {
+      "basic": "Call a village levy list.",
+      "intermediate": "Issue rations and arms tallies.",
+      "advanced": "Coordinate multi-town musters."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_state_levy"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_cadaster_survey",
+    "name": "Cadaster Survey",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Measuring and recording land rights for tax and inheritance—state density beyond village memory.",
+    "prerequisites": ["skill_alphabetic_literacy"],
+    "interlinks": ["skill_field_systems", "skill_state_levy_admin"],
+    "progression": {
+      "basic": "Pace and note a field boundary.",
+      "intermediate": "Produce a sealed survey for disputes.",
+      "advanced": "Maintain a district cadaster."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.09,
+      "unlocks_tech": ["tech_cadaster"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_diplomatic_envoyship",
+    "name": "Diplomatic Envoyship",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Carrying gifts, treaties, and standing between communities—supports multi-settlement empire fiction without netcode.",
+    "prerequisites": ["skill_long_distance_trade"],
+    "interlinks": ["skill_alphabetic_literacy", "skill_weight_money"],
+    "progression": {
+      "basic": "Deliver sealed messages between towns.",
+      "intermediate": "Negotiate a tribute or marriage gift.",
+      "advanced": "Hold multi-party standing talks."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.08,
+      "unlocks_tech": ["tech_diplomacy"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_quartermaster_stores",
+    "name": "Quartermaster Stores",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Issuing iron arms, rations, and coin or weight-money to levy and work gangs.",
+    "prerequisites": ["skill_treasury_accounting"],
+    "interlinks": ["skill_state_levy_admin", "skill_iron_weapon_smithing"],
+    "progression": {
+      "basic": "Issue and reclaim spears from a rack.",
+      "intermediate": "Balance seasonal arms and grain issues.",
+      "advanced": "Run stores for multi-town campaigns."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.09,
+      "unlocks_tech": ["tech_quartermaster"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_charcoal_industrial",
+    "name": "Industrial Charcoal",
+    "era": "IRN",
+    "category": "resource_procurement",
+    "description": "Bulk charcoal for bloomeries and forges—forest pressure rises with iron.",
+    "prerequisites": ["skill_timber_felling", "skill_hearth_and_fire_tending"],
+    "interlinks": ["skill_bloomery_smelting", "skill_iron_forging"],
+    "progression": {
+      "basic": "Burn a charcoal clamp for a forge.",
+      "intermediate": "Supply a bloomery season.",
+      "advanced": "Manage woodland cuts for continuous ironwork."
+    },
+    "biome_tags": ["woodland", "mountain", "general"],
+    "simulation": {
+      "assign_weight_hint": 0.11,
+      "unlocks_tech": ["tech_industrial_charcoal"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_iron_slag_reuse",
+    "name": "Slag and Bloom Economy",
+    "era": "IRN",
+    "category": "tool_processing",
+    "description": "Sorting slag, recycling scrap iron, and reducing waste in denser metal economies.",
+    "prerequisites": ["skill_bloomery_smelting"],
+    "interlinks": ["skill_iron_forging", "skill_weight_money"],
+    "progression": {
+      "basic": "Sort scrap for the forge.",
+      "intermediate": "Re-smelt useful returns.",
+      "advanced": "Run a scrap circuit for several smiths."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.07,
+      "unlocks_tech": ["tech_scrap_iron"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  },
+  {
+    "id": "skill_town_watch_command",
+    "name": "Town Watch Command",
+    "era": "IRN",
+    "category": "social_knowledge",
+    "description": "Organizing night watch, gates, and iron-armed patrols in denser towns.",
+    "prerequisites": ["skill_infantry_drill"],
+    "interlinks": ["skill_walled_settlement", "skill_state_levy_admin"],
+    "progression": {
+      "basic": "Post a gate watch.",
+      "intermediate": "Coordinate multi-gate rotation.",
+      "advanced": "Hold a town through raid season."
+    },
+    "biome_tags": ["general"],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": ["tech_town_watch"]
+    },
+    "provenance": { "source": "chronicle-kit IRN pack" }
+  }
+]

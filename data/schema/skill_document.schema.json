@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/skill_document.schema.json",
+  "title": "Skill document (scroll / tablet / book inscription)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "medium", "skill_id", "recorded_rank"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Host-stable instance id"
+    },
+    "medium": {
+      "type": "string",
+      "enum": ["scroll", "tablet", "book"]
+    },
+    "skill_id": {
+      "type": "string",
+      "pattern": "^skill_[a-z0-9_]+$"
+    },
+    "recorded_rank": {
+      "type": "string",
+      "enum": ["basic", "intermediate", "advanced"]
+    },
+    "item_class_id": {
+      "type": "string",
+      "description": "Portable goods class (skill_scroll, clay_tablet, skill_book)"
+    },
+    "writer_skill_id": { "type": "string" },
+    "source_seed": { "type": "integer" },
+    "inscribed_tick": { "type": "integer", "minimum": 0 },
+    "content_version": { "type": "string" },
+    "description": { "type": "string" }
+  }
+}

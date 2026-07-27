@@ -1,0 +1,11 @@
+{
+  "id": "food_water",
+  "name": "Water",
+  "item_class": "water",
+  "effects": {
+    "hunger_relief": 0.0,
+    "thirst_relief": 30.0,
+    "stamina_gain": 2.0
+  },
+  "required_action_kind": "eat"
+}

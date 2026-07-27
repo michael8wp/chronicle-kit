@@ -330,12 +330,13 @@ mod tests {
     fn load_workspace_data() {
         let dir = workspace_data_dir();
         let pack = ContentPack::load_dir(&dir).expect("load data");
-        assert_eq!(pack.content_version(), "0.4.0");
+        assert_eq!(pack.content_version(), "0.5.0");
         assert!(pack.get_era("NEO").is_some());
         assert!(pack.get_era("BRZ").is_some());
-        // NEO + BRZ reference packs (economy loops + adventure lean)
-        assert_eq!(pack.skill_count(), 46);
-        assert_eq!(pack.occupation_count(), 46);
+        assert!(pack.get_era("IRN").is_some());
+        // NEO + BRZ + IRN (iron age denser states)
+        assert_eq!(pack.skill_count(), 75);
+        assert_eq!(pack.occupation_count(), 78);
         assert!(pack.get_skill("skill_early_plant_cultivation").is_some());
         assert!(pack.get_skill("skill_open_firing_pottery").is_some());
         assert!(pack.get_skill("skill_earthen_shelter_building").is_some());
@@ -343,6 +344,10 @@ mod tests {
         assert!(pack.get_skill("skill_long_distance_trade").is_some());
         assert!(pack.get_skill("skill_butchery").is_some());
         assert!(pack.get_skill("skill_timber_felling").is_some());
+        assert!(pack.get_skill("skill_big_game_hunting").is_some());
+        assert!(pack.get_skill("skill_predator_hunting").is_some());
+        assert!(pack.get_skill("skill_simple_mark_making").is_some());
+        assert!(pack.get_skill("skill_early_record_keeping").is_some());
         assert!(pack.get_occupation("job_land_steward_generalist").is_some());
         assert!(pack.get_occupation("job_clay_hearth_generalist").is_some());
         assert!(pack.get_occupation("job_bronze_smith").is_some());
@@ -351,10 +356,21 @@ mod tests {
         assert!(pack.get_occupation("job_town_guard").is_some());
         assert!(pack.get_occupation("job_butcher").is_some());
         assert!(pack.get_occupation("job_framer_joiner").is_some());
+        assert!(pack.get_occupation("job_big_game_hunter").is_some());
+        assert!(pack.get_occupation("job_predator_warden").is_some());
+        assert!(pack.get_occupation("job_camp_elder").is_some());
+        assert!(pack.get_occupation("job_treasury_keeper").is_some());
+        assert!(pack.get_skill("skill_camp_coordination").is_some());
+        assert!(pack.get_skill("skill_treasury_accounting").is_some());
         let neo_jobs: Vec<_> = pack.occupation_ids_for_era("NEO").collect();
-        assert_eq!(neo_jobs.len(), 21);
+        assert_eq!(neo_jobs.len(), 25);
         let brz_jobs: Vec<_> = pack.occupation_ids_for_era("BRZ").collect();
-        assert_eq!(brz_jobs.len(), 25);
+        assert_eq!(brz_jobs.len(), 28);
+        let irn_jobs: Vec<_> = pack.occupation_ids_for_era("IRN").collect();
+        assert_eq!(irn_jobs.len(), 25);
+        assert!(pack.get_skill("skill_bloomery_smelting").is_some());
+        assert!(pack.get_occupation("job_iron_smith").is_some());
+        assert!(pack.get_occupation("job_librarian").is_some());
         // sorted
         let mut sorted = neo_jobs.clone();
         sorted.sort();

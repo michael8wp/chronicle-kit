@@ -5,50 +5,53 @@
     "seed": 42,
     "constraints": {},
     "template_id": "humanoid_default",
-    "food_id": "food_grain",
+    "food_id": "",
     "take_damage_amount": 10.0,
     "tick_count": 10,
-    "content_version": "0.4.0"
+    "content_version": "0.5.1"
   },
   "expected": {
     "profile": {
       "era_id": "NEO",
-      "occupation_id": "job_shore_fisher",
+      "occupation_id": "job_shelter_builder",
       "occupation_stage": "qualified",
       "skill_ids": [
-        "skill_butchery",
-        "skill_gathering_edible_plants",
-        "skill_hunting_small_game",
-        "skill_shore_fishing"
+        "skill_clay_and_earth_working",
+        "skill_earthen_shelter_building",
+        "skill_hand_building_pottery",
+        "skill_hearth_and_fire_tending",
+        "skill_open_firing_pottery",
+        "skill_wattle_and_daub"
       ],
       "skill_ranks": {
-        "skill_butchery": "basic",
-        "skill_gathering_edible_plants": "intermediate",
-        "skill_hunting_small_game": "intermediate",
-        "skill_shore_fishing": "basic"
+        "skill_clay_and_earth_working": "basic",
+        "skill_earthen_shelter_building": "basic",
+        "skill_hand_building_pottery": "basic",
+        "skill_hearth_and_fire_tending": "intermediate",
+        "skill_open_firing_pottery": "intermediate",
+        "skill_wattle_and_daub": "basic"
       },
       "skill_last_used": {},
       "skill_practice": {},
       "tags": [
-        "food",
-        "hunter",
+        "craft",
         "laborer"
       ],
       "community_memberships": {},
       "active_community_id": null,
       "seed": 42,
-      "content_version": "0.4.0",
+      "content_version": "0.5.1",
       "provenance": {
         "kind": "mint",
         "minted_at": null,
-        "content_version": "0.4.0"
+        "content_version": "0.5.1"
       }
     },
     "body_after": {
       "channels": {
         "health": 90.0,
-        "stamina": 105.0,
-        "hunger": 18.050328057130386,
+        "stamina": 100.0,
+        "hunger": 38.55032805713039,
         "thirst": 27.547210423946808,
         "fatigue": 5.635938791411828
       },

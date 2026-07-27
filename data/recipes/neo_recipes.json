@@ -270,5 +270,24 @@
     "common_via_tech": [
       "tech_ground_stone"
     ]
+  },
+  {
+    "id": "recipe_blank_scroll",
+    "name": "Prepare blank skill scroll",
+    "output_item_class": "skill_scroll",
+    "output_count": 1,
+    "inputs": {
+      "res_hide": 1,
+      "res_sinew": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_hide_tanning",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_animal_products"
+    ]
   }
 ]

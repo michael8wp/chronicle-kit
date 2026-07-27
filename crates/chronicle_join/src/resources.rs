@@ -21,6 +21,9 @@ pub struct ResourceDef {
     /// Relative abundance weight for host world-gen.
     #[serde(default = "default_abundance")]
     pub baseline_abundance: f64,
+    /// Biomes where this resource is naturally common (`general` = any).
+    #[serde(default)]
+    pub biome_tags: Vec<String>,
     /// Optional prose.
     #[serde(default)]
     pub description: Option<String>,
@@ -103,6 +106,11 @@ impl ResourcePack {
     /// Empty?
     pub fn is_empty(&self) -> bool {
         self.by_id.is_empty()
+    }
+
+    /// Iterate all resource defs (id order).
+    pub fn iter(&self) -> impl Iterator<Item = &ResourceDef> {
+        self.by_id.values()
     }
 }
 

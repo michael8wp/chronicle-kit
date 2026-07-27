@@ -56,6 +56,7 @@ fn run(data_root: &Path) -> Result<()> {
     let resource_schema = load_validator(&schema_dir.join("resource.schema.json"))?;
     let recipe_schema = load_validator(&schema_dir.join("recipe.schema.json"))?;
     let item_schema = load_validator(&schema_dir.join("item_class.schema.json"))?;
+    let animal_schema = load_validator(&schema_dir.join("animal.schema.json"))?;
     // Ensure passport schema file is valid JSON Schema (interop standard)
     let _passport_schema = load_validator(&schema_dir.join("passport.schema.json"))?;
 
@@ -100,6 +101,47 @@ fn run(data_root: &Path) -> Result<()> {
     } else {
         HashMap::new()
     };
+
+    // animals (optional PVE / ecosystem)
+    let animals_dir = data_root.join("animals");
+    let animals = if animals_dir.is_dir() {
+        load_array_files(animals_dir, &animal_schema, "id")?
+    } else {
+        HashMap::new()
+    };
+    for (aid, animal) in &animals {
+        if let Some(y) = animal.get("yields").and_then(|v| v.as_object()) {
+            for rid in y.keys() {
+                if !resources.is_empty() && !resources.contains_key(rid) {
+                    return Err(Error::Msg(format!(
+                        "animal `{aid}` unknown yield resource `{rid}`"
+                    )));
+                }
+            }
+        }
+        if let Some(skill) = animal
+            .get("danger")
+            .and_then(|d| d.get("hunt_skill_id"))
+            .and_then(|x| x.as_str())
+        {
+            if !skills.contains_key(skill) {
+                return Err(Error::Msg(format!(
+                    "animal `{aid}` unknown hunt skill `{skill}`"
+                )));
+            }
+        }
+        if let Some(prefs) = animal.get("prey_preference").and_then(|v| v.as_array()) {
+            for p in prefs {
+                if let Some(pid) = p.as_str() {
+                    if !animals.contains_key(pid) {
+                        return Err(Error::Msg(format!(
+                            "animal `{aid}` unknown prey `{pid}`"
+                        )));
+                    }
+                }
+            }
+        }
+    }
 
     // item classes (optional)
     let items_dir = data_root.join("items");
@@ -318,7 +360,7 @@ fn run(data_root: &Path) -> Result<()> {
     }
 
     println!(
-        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={} resources={} recipes={} items={}",
+        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={} resources={} recipes={} items={} animals={}",
         eras.len(),
         skills.len(),
         occupations.len(),
@@ -327,7 +369,8 @@ fn run(data_root: &Path) -> Result<()> {
         contexts.len(),
         resources.len(),
         recipes.len(),
-        items.len()
+        items.len(),
+        animals.len()
     );
     Ok(())
 }

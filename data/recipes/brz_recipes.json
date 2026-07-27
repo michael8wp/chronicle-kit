@@ -169,5 +169,43 @@
     "common_via_tech": [
       "tech_tanning"
     ]
+  },
+  {
+    "id": "recipe_blank_tablet",
+    "name": "Form blank clay tablet",
+    "output_item_class": "clay_tablet",
+    "output_count": 1,
+    "inputs": {
+      "res_clay": 2
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_early_record_keeping",
+        "min_rank": "basic"
+      }
+    ],
+    "common_via_tech": [
+      "tech_early_record_keeping"
+    ]
+  },
+  {
+    "id": "recipe_skill_book_blank",
+    "name": "Bind blank skill book",
+    "output_item_class": "skill_book",
+    "output_count": 1,
+    "inputs": {
+      "res_hide": 2,
+      "res_sinew": 2,
+      "res_clay": 1
+    },
+    "required_skills": [
+      {
+        "skill_id": "skill_early_record_keeping",
+        "min_rank": "intermediate"
+      }
+    ],
+    "common_via_tech": [
+      "tech_early_record_keeping"
+    ]
   }
 ]

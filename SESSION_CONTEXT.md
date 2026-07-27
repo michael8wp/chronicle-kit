@@ -1,22 +1,17 @@
-# chronicle-kit — session handoff
+# chronicle-kit — session handoff (compact)
 
-**Purpose:** Resume work in this repo without importing the full multi-project chat history.  
-**Canonical path:** `C:\Projects\chronicle-kit`  
-**Note:** Much design/impl was done while the agent workspace was still `greenline-plants`; product code lives **here**.
-
-**Last updated:** 2026-07-26 (approx; continue from git status if unsure)
+**Canonical:** `C:\Projects\chronicle-kit`  
+**Updated:** 2026-07-27 · pack **`0.5.1`** (IRN Iron Age + platform modules through §7)
 
 ---
 
-## Product (locked intent)
+## Product (locked)
 
-- **Non-visual continuous sim core** for open-world / **MMO-able** hosts (VR/AR/mobile/desktop/server).
-- **Not** a renderer, **not** the multiplayer service (no accounts/sockets in this repo).
-- **Not** turn-based RPG framework; active + passive effects share one `apply` / `tick` timeline (**no battle mode**).
-- Host owns: art, UI, dialogue, netcode, prices/shops presentation.
-- Library owns: identity, skills, heritage bias, context majority floor, body channels, practice/atrophy, use gates.
+Non-visual **continuous sim core** / interop middleware for open-world & **MMO-able** hosts.  
+**Not** renderer, accounts, netcode, dialogue, or battle-mode combat.  
+Host owns art/UI/presentation; library owns identity, skills, local climate, body channels, economy competence.
 
-**One-liner:** historical identity mint + world context + continuous body math; embeddable; community tech climate is **not** assumed stable.
+**One-liner:** mint + local majority tech floor + continuous body + portable goods/passport; embeddable.
 
 ---
 
@@ -24,64 +19,125 @@
 
 | Crate | Role |
 |-------|------|
-| `era_skills` | Content pack, `mint` / `mint_with_heritage`, heritage lineage, **atrophy**, skill→tech unlocks |
-| `vital_graph` | Channels, instant actions, **ongoing effects**, `tick` |
-| `chronicle_join` | Spawn, food resolve, **context** / `can_use` / `derive_tech_flags` |
-| `tools/validate_content` | Schema + closed-world validate |
-| `tools/chronicle_devui` | **Dev-only** full GB-color TUI (party, talk stubs, growth, can_use) — does **not** ship |
-| `examples/mint_and_tick` | Golden vertical slice |
-| `docs/standard/` | **Interop standard**: Passport + Community Climate (Core/Economy/Body modules) |
+| `era_skills` | Content, mint/arrival/background, heritage, atrophy/growth, learn/mentors, career stages, residency, passport |
+| `vital_graph` | Channels, apply/tick, ongoing effects (no combat split) |
+| `chronicle_join` | Spawn, context, community, items/craft/economy, ecosystem, defense, social, governance, balance, snapshot, inventory, calendar, place, contracts, conflict, knowledge (§7) |
+| `validate_content` | Schema + closed-world |
+| `chronicle_devui` | Dev TUI only |
+| `examples/xr_combat_host` | **VR/AR continuous combat** host lib (feel bindings → strikes) |
+| `examples/desktop_combat_host` | **Mouse/keyboard** host — maps MKB → same `ContactReport` / resolve |
+| `examples/kit_sandbox` | **Integrated host** — full kit session + desktop combat commands (dev vehicle) |
+| `docs/standard/` | Passport + Community Climate interop surface |
 
 ---
 
-## Key mechanics (do not re-litigate lightly)
+## Mechanics (stable — don’t re-litigate)
 
-### Mint
-- ChaCha8Rng seed-only; occupation uniform (or heritage tag bias).
-- Core = job skills + prereq closure; **interlink extras** weighted; **ranks** rolled by band.
-- `mint` = orphan; `mint_with_heritage` optional submerged bias.
-- **`unassigned: true`** / **`mint_arrival`** → no occupation, empty skill sheet (PC default).
-- **`mint_background`** → occupational NPCs for local economy fill.
-- **Residency:** `enter_as_traveler` / `become_resident` / `leave_community`; display `"Resident · {id}"`.
-- **Local context:** `derive_community_context` with density (`min_sample_size`, fraction, min_holders); residents-only by default — not global tech.
+| Area | Behavior |
+|------|----------|
+| **Mint** | Seed RNG; `mint` / `mint_with_heritage`; **`mint_arrival`** = unemployed PC; **`mint_background`** = job NPC |
+| **Residency** | traveler ↔ resident; density defaults to **residents only** |
+| **Context** | ≥**80%** sample unlocks tech floor; local community, not global ladder |
+| **Learn** | prereq path + mentors; re-derive climate after unlocks |
+| **Atrophy / growth** | idle demote/drop; `practice_skill` promote |
+| **Careers** | apprentice → qualified; optional context-gated jobs |
+| **Economy** | resources, currency, recipes, labor health, multi-factor era readiness |
+| **Items** | class ids mandatory for portable goods; domain/family/supersedes |
+| **Body** | one timeline for instant + ongoing |
+| **Animals / PVE** | `data/animals/` + `AnimalPack`; `balance_ecosystem(…)` densities; **engagement never skill-gated** (certain death is player choice); recommended hunt skill is advisory only; host runs encounters |
+| **Knowledge media** | Scrolls (NEO+), tablets/books (BRZ+): inscribe needs **source + writer + materials**; study relearns after atrophy; **quality + forge/inspect (§7)**; NEO no library; BRZ storehouse; IRN+ libraries |
+| **Community defense** | NPC roster scored (warden/guard/hunter); predator pressure from ecosystem; `defend resolve` held/broken → density/stock/stamina |
+| **Social (optional)** | Standing + cohesion; **Off by default**. PC **and** NPC: multi-community standing → dual residencies → soft **empire influence**; not alignment |
+| **Governance** | Per-community climate + treasury; tax/tribute; executive seats era-progressive; `seatseek` AI |
+| **Biome balance** | Resource abundance × biomes × richness; scaled floors/levies; `balance audit/seed/tax` |
 
-### Learn / tech path mentorship
-- `tech_skill_path`, `rank_mentors_for_path`, `learn_skill` / `learn_from_mentor_pass`.
-- Blank arrivals learn prereq-ready skills from closest mentor on a path the majority still lacks.
-- Re-derive context after learners unlock tech → floor can **rise** (inverse of atrophy forget).
+### Content snapshot `0.5.1`
 
-### Heritage (Appendix C)
-- Compact bias: affinity, rank floors, tag bias, strength — **not** full skill clone.
-- `derive_heritage`, `blend_heritage`, `simulate_lineage`.
-- Opacity: no player “jealousy meter”; uneven outcomes are intentional.
+- **NEO** 25 jobs / 27 skills · **BRZ** 28 / 24 · **IRN** 25 / 24 · totals **75** skills, **78** jobs  
+- **IRN (Iron Age):** bloomery/iron forge, dual money, literacy/library, iron plow/roads, light infantry/levy  
+- **0.5.1 polish:** IRN animals (horse, pig, fox, wild ass); foods water/meat/milk; golden content_version bump  
+- BRZ → **IRN** · golden seed **42** → `job_shelter_builder`  
+- **Snapshot extensions v1:** stocks, ledger, places, treasuries, calendar, contracts, conflicts, archive, social, dens
 
-### Context (Appendix B) — majority floor, not bleeding edge
-- Skills declare `simulation.unlocks_tech`.
-- `derive_tech_flags(pack, profiles, min_fraction=0.80)`: tech in context iff ≥80% of sample unlock it.
-- Elite minority does **not** set world floor.
-- `TechAccess::RequireContext` vs `ContextOrPersonalUnlock` (frontier → `Allowed.frontier`, default ×1.15 eff).
-- Hand JSON under `data/contexts/` = offline samples; live hosts should re-derive.
+### Interview locks (IRN + platform path)
 
-### Atrophy / unstable community
-- `record_skill_use` / `atrophy_unused_skills` (Advanced→…→Basic→drop).
-- Idle default 1000 host ticks; missing last_used = 0.
-- Re-derive context after population atrophy → foundations can **leave** majority floor while practiced modern skills remain (frontier specialists).
+1. Era id **IRN**; BRZ→IRN; min pack ≈ BRZ density; tone = working metal + denser states  
+2. Dual money (ledger + silver/copper weight + coin)  
+3. Tools + levy + light war crafts  
+4. Literacy path + libraries in IRN  
+5. Sequence: IRN content first, then platform gaps through §7 — **landed**  
+6. §7: document quality + archive access + **forgery resolve** (forge/inspect; not courts)  
 
-### Growth from practice
-- `practice_skill` / `apply_skill_growth` (Basic→Intermediate→Advanced cap).
-- Default `uses_per_promotion = 5`; `skill_practice` resets on promote/demote/drop.
-- Prefer `practice_skill` when host actions both train and prevent atrophy.
+### Interview locks (World Snapshot v1)
 
-### Continuous body
-- Instant: Eat, TakeDamage, Heal, SpendStamina, Rest, StartEffect, CancelEffect.
-- Tick: base metabolism then ongoing effects; no in/out combat split.
+1. Goal: **multiplayer authority dump**  
+2. Versioning (agent choice): **schema v1 + content_version** (strict match on import when host asks)  
+3. Actor key: **seed + content_version**  
+4. Core fields: profiles + bodies + active community (+ clocks)  
+5. Implemented: `chronicle_join::snapshot` + sandbox `snapshot export|import|roundtrip`
 
-### Content growth rule
-- **Occupation counts grow geometrically era→era (×2 default).**
-- NEO: **21** jobs, **23** skills — animal processing + timber/building loops closed.
-- BRZ: **25** jobs, **23** skills — leather, mudbrick, salt-curing.
-- Pack `content_version`: **0.4.0**.
-- Economy loop: hunt/herd/fish → butchery/dairy → hide/sinew/meat items; timber → beams/frames/thatch → builders.
+### Interview locks (Inventory bag v1)
+
+1. Portable **instance bag** (item classes), not shop UI  
+2. Line = **class_id + qty + provenance**; stack by class only (first provenance wins)  
+3. Owners: **actor bag** + **community treasury bag**  
+4. Transfer **all-or-nothing**; craft outputs → bag; item levy → treasury bag  
+5. Snapshot **v1.1** additive `inventory` on actors (treasury bags still host/extensions until v2)  
+6. Implemented: `chronicle_join::inventory` + sandbox `bag` / `give` / `bag tax` + craft deposit  
+
+### Interview locks (Calendar v1)
+
+1. **Full seasonal sim** — crop / hunt / campaign / forage factors, lean seasons, festival windows  
+2. **`world_tick` authority** — pure projection; snapshot still tick-based  
+3. Granularity: **year + season + day_of_season**  
+4. Config: **defaults + host override**; **no era-specific calendars** (mixed-era multi-community)  
+5. Implemented: `chronicle_join::calendar` + sandbox `date` / season jumps; seed & hunt & levy use factors  
+
+### Interview locks (Place × authority / deployment)
+
+1. **Logical place ids** (A) — `port_ash`, not `s7_port_ash`; host directory maps place → `server_id`  
+2. **Dual residency / empire = same server only** — in-game multi-settlement, not cross-server empire  
+3. **Cross-server** = host **transfer** for events/tournaments (instanced authority), not seamless open-world walk or permanent dual residency  
+4. **Spawn pool** of place_ids; host picks `(server_id, place_id)` for new PCs  
+5. **Multiplayer snapshot import requires `authority.server_id`** (`AuthorityImportPolicy::RequireServerId`); sandbox lenient  
+6. Doc: `docs/standard/place-authority-v1.md`; API: `import_world_snapshot_with`  
+
+### Interview locks (Place graph v1)
+
+1. **`place_id` ≡ `community_id`** — climate/residency/treasury unchanged keys  
+2. Graph is **authority-local**; edges = travel_ticks (road/trail/…); Dijkstra path  
+3. Biomes **on nodes**; host caches active place biomes  
+4. **`parent_id` optional** — host grouping only, no kit hierarchy rules  
+5. `spawn: true` marks spawn-pool members; kit does not move actors  
+6. Implemented: `chronicle_join::place` + sandbox `places` / `path` / `go`  
+
+### Interview locks (Contracts v1)
+
+1. Obligations + settlement: **open → fulfilled | breached | cancelled**  
+2. Parties: **actor** or **community**; kinds **delivery / debt / tribute**  
+3. Settle **on fulfill** (no escrow); `due_tick` + host **breach** (no auto-crime)  
+4. Terms: currency / resource / item; optional `recipe_id` on delivery  
+5. Implemented: `chronicle_join::contracts` + sandbox `contract *`  
+
+### Interview locks (People-conflict v1)
+
+1. **Incident hooks + social fallout** — not multipass PvP, not crime courts  
+2. Host reports **after** combat/theft/breach; kit does **not** roll people damage  
+3. Kinds: **harm / theft / breach / insult**; fallout: **standing + cohesion + feud**  
+4. Authority-local `ConflictBook`; parties actor or community  
+5. Implemented: `chronicle_join::conflict` + sandbox `conflict *`; contract breach → incident  
+
+### Interview locks (§7 information / truth v1)
+
+1. **Document quality + archive access + forgery resolve** (not courts/propaganda)  
+2. Quality from **writer rank + medium**; study needs legibility (q ≥ 0.25)  
+3. Archive: era institution + **standing gate** when social On; deposit/consult/withdraw  
+4. **Forgery**: forge without source skill; inspect → Genuine / Undetected / Detected  
+5. Implemented: extended `knowledge` + sandbox `forge` / `inspect` / `archive deposit|withdraw`  
+
+### Platform path
+
+Platform gap chain through §7 is **landed**. Content polish **0.5.1** + **Snapshot extensions v1** shipped. Further work is optional content/docs or a thin MVP host.
 
 ---
 
@@ -89,70 +145,65 @@
 
 | Item | Status |
 |------|--------|
-| Multipass combat offer/counter/resolve | Design Appendix A only — **keep deferred** while economy/labor climate is priority |
-| FFI / Unity package | Deferred until library more mature (user choice) |
-| MMO hosting, accounts, netcode | Host forever |
-| Dialogue | Host forever |
-| Full market prices/inventory sim | Host (or later); library = competence + tech climate |
-| Skill **growth** / rank-up from use | **Implemented** (`practice_skill`, `GrowthConfig`) |
-| Unassigned mint + learn/mentor path | **Implemented** |
-| Occupation stages (apprentice → qualified) | **Implemented** (`enter_apprentice`, `advance_occupation`) |
-| Context-gated jobs | Partial: `requires_context_tech` on occupations + career APIs |
-| Resources / currency / craft / commission | **Implemented** |
-| Economy health + era transition readiness | **Implemented** |
-| Host integration doc + economy_slice example | **Implemented** |
-| Pre-industrial content expansion | After polish; logic DoD largely met |
+| Full multipass combat tables | Optional; **not** primary |
+| **VR/AR continuous combat** | `examples/xr_combat_host` (weapon feel + strike → Actions) |
+| **Desktop MKB combat** | `examples/desktop_combat_host` (same resolve; mouse/keyboard mapping) |
+| **Integrated sandbox host** | `examples/kit_sandbox` — mint/body/ecosystem/economy/combat/passport REPL |
+| FFI / Unity package | Until library more mature |
+| MMO hosting / dialogue / shop UI | Host forever |
+| Animal encounter presentation | Host (kit: threat + yields + densities; never skill-gates engage) |
 
 ---
 
-## Agreed next direction (not combat)
+## Development order (locked)
 
-User preference (latest):
+1. **Finish rounding out chronicle-kit via `kit_sandbox`** — every kit API gets a `HostWorld` method + command + `coverage` line + test.  
+2. Playtest / content polish (biomes, species, feel packs) **in the sandbox**.  
+3. **Only then** a thin MVP presentation host (Godot/etc.) — not before.  
+4. FFI / multipass / full games stay deferred.
 
-1. Combat put off **as long as reasonable**.
-2. Prefer **robust NPC labor / tech climate** for “any RPG-style” host.
-3. Host develops dialogue.
-4. NPCs should **increase skills** and **open advanced skills/occupations** as players push the tech tree and majority context advances.
-5. Community is **not** assumed stable (atrophy + context drop already support this).
-
-**Suggested implement order when coding resumes:**
-
-1. ~~Phases 1–5 logic DoD~~ **done** (careers, resources, craft, labor/era gates, host doc).  
-2. Optional: more climate/economy goldens; denser pre-industrial content.  
-3. Combat / FFI deferred.
+**Do not** turn `kit_sandbox` into a ship game; maximize it as the rules lab.
 
 ---
 
-## How to run
+## Run
 
 ```bash
 cd C:\Projects\chronicle-kit
 cargo test --locked
 cargo run -p validate_content -- data
-cargo run -p mint_and_tick
-cargo run -p chronicle_devui    # full GB playground; SEED village → TALK; Q/Esc quit
+cargo test -p kit_sandbox
+cargo run -p kit_sandbox -- demo
+cargo run -p kit_sandbox -- coverage
+cargo run -p chronicle_devui
 ```
 
 ---
 
 ## Docs map
 
-| Doc | Contents |
-|-----|----------|
-| `docs/design.md` | Canonical design; Appendices A combat, B context, C heritage |
-| `docs/content-port.md` | Slugs, inventories, geometric occupation rule |
-| `CLAIMS.md` | S1–S10 software claims; forbidden physics claims |
-| `README.md` | Product intent + devui note |
-| **This file** | Session resume for agents/humans |
+| Path | Role |
+|------|------|
+| `docs/design.md` | Canonical design (A combat deferred, B context, C heritage) |
+| `docs/standard/*` | Interop modules |
+| `docs/host-integration.md` | Host embedding |
+| `CLAIMS.md` | S1–S22 software claims |
+| **This file** | Compact resume for agents |
+
+### Ecosystem API (hosts)
+
+```text
+AnimalPack::load_dir(data/animals)
+balance_ecosystem(&pack, &EcosystemInput { biome_tags, climate, people, hunt_pressure_scale })
+may_engage_species(...)           // always true — never skill-gate
+has_recommended_hunt_skill(...)   // soft tip / yield hint only
+harvest_yields(animal) / species_threat(animal)
+```
+
+Relative densities only — host multiplies by area/seed for spawns.
 
 ---
 
-## Resume prompt (paste for a new session)
+## Resume prompt
 
-> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: context-gated occupations + NPC retrain; unassigned/learn/mentor path is done; combat stays deferred; devui is enough. Do not re-scaffold FFI unless asked.
-
----
-
-## Greenline-plants
-
-Unrelated workspace (`C:\Users\micha\greenline-plants`). Do not mix product claims. Chronicle work is only under `C:\Projects\chronicle-kit`.
+> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. **Maximize `kit_sandbox`** to finish kit round-out before any thin MVP host. Rule: new kit API → HostWorld + command + coverage + test. No ship-game sandbox; combat continuous; engagement never skill-gated.

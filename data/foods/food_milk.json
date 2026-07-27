@@ -1,0 +1,11 @@
+{
+  "id": "food_milk",
+  "name": "Milk ration",
+  "item_class": "milk_ration",
+  "effects": {
+    "hunger_relief": 12.0,
+    "thirst_relief": 10.0,
+    "stamina_gain": 4.0
+  },
+  "required_action_kind": "eat"
+}

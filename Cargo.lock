@@ -214,6 +214,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "desktop_combat_host"
+version = "0.1.0"
+dependencies = [
+ "chronicle_join",
+ "era_skills",
+ "serde",
+ "vital_graph",
+ "xr_combat_host",
+]
+
+[[package]]
 name = "displaydoc"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -679,6 +690,20 @@ dependencies = [
  "serde",
  "serde_json",
  "uuid-simd",
+]
+
+[[package]]
+name = "kit_sandbox"
+version = "0.1.0"
+dependencies = [
+ "chronicle_join",
+ "desktop_combat_host",
+ "era_skills",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "vital_graph",
+ "xr_combat_host",
 ]
 
 [[package]]
@@ -1724,6 +1749,18 @@ name = "writeable"
 version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4"
+
+[[package]]
+name = "xr_combat_host"
+version = "0.1.0"
+dependencies = [
+ "chronicle_join",
+ "era_skills",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "vital_graph",
+]
 
 [[package]]
 name = "yoke"

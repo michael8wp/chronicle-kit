@@ -1,0 +1,11 @@
+{
+  "id": "food_meat",
+  "name": "Cooked meat",
+  "item_class": "dried_meat",
+  "effects": {
+    "hunger_relief": 28.0,
+    "thirst_relief": 0.0,
+    "stamina_gain": 8.0
+  },
+  "required_action_kind": "eat"
+}

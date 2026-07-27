@@ -1,0 +1,37 @@
+{
+  "id": "IRN",
+  "name": "Iron Age",
+  "description": "Working iron, denser states, weight-money and early coin, broader literacy and libraries. Builds on BRZ metallurgy, records, and settlement tech without classical DLC branding.",
+  "default_body_template": "humanoid_default",
+  "economy": {
+    "min_population": 18,
+    "recommended_population": 40,
+    "occupation_targets": [
+      { "tag": "food", "min_count": 4, "min_stage": "apprentice" },
+      { "tag": "craft", "min_count": 3, "min_stage": "apprentice" },
+      { "tag": "hunter", "min_count": 2, "min_stage": "apprentice" },
+      { "tag": "scholar", "min_count": 2, "min_stage": "apprentice" },
+      { "occupation_id": "job_iron_smith", "min_count": 1, "min_stage": "apprentice" },
+      { "occupation_id": "job_town_guard", "min_count": 1, "min_stage": "apprentice" }
+    ],
+    "transition": {
+      "next_era": "PRE",
+      "min_population": 32,
+      "required_occupations": [
+        { "occupation_id": "job_iron_smith", "min_count": 1, "min_stage": "qualified" },
+        { "tag": "food", "min_count": 5, "min_stage": "apprentice" },
+        { "tag": "scholar", "min_count": 2, "min_stage": "apprentice" }
+      ],
+      "required_context_tech": [
+        "tech_iron_working",
+        "tech_alphabetic_literacy",
+        "tech_weight_money"
+      ],
+      "min_resources": {
+        "res_iron_bar": 6,
+        "res_iron_ore": 10,
+        "res_silver_weight": 2
+      }
+    }
+  }
+}

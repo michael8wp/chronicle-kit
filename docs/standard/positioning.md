@@ -21,8 +21,8 @@ chronicle-kit is a **non-visual rules layer** for open-world and MMO-able hosts:
 | Accounts / login | Platform concern (OIDC, Steam, etc.) |
 | Netcode / anti-cheat | Host authority |
 | Quest graphs / dialogue | Narrative brand |
-| Inventory **instances** | Host slots; kit only **classes** |
-| Combat multipass resolve | Optional later; secondary for kit |
+| Inventory **unique instances** / shop UI | Host slots & presentation; kit has **class stacks** + provenance ([inventory-v1](./inventory-v1.md)) |
+| Combat multipass resolve | Optional; **primary host path is continuous VR/AR** (`examples/xr_combat_host`) |
 | Blockchain / web3 | Host choice only |
 
 ## Relation to industry efforts
@@ -42,5 +42,5 @@ chronicle-kit is a **non-visual rules layer** for open-world and MMO-able hosts:
 
 - Replacing engines (Unity, Unreal, custom)  
 - Shipping an MMO service  
-- Forcing one global content pack forever (reference NEO/BRZ packs are examples)  
+- Forcing one global content pack forever (reference NEO/BRZ/IRN packs are examples)  
 - Competing with Khronos on 3D formats  

@@ -51,7 +51,8 @@ pub struct EconomyReport {
 }
 
 impl EconomyReport {
-    fn from_gaps(gaps: Vec<EconomyGap>) -> Self {
+    /// Build from diagnostic gaps (`ok` iff empty).
+    pub fn from_gaps(gaps: Vec<EconomyGap>) -> Self {
         Self {
             ok: gaps.is_empty(),
             gaps,

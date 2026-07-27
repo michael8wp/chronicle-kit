@@ -1,0 +1,170 @@
+[
+  {
+    "id": "animal_hare",
+    "name": "Hare",
+    "kind": "prey_small",
+    "era_introduced": "NEO",
+    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "base_density": 1.2,
+    "danger": {
+      "threat": 0.1,
+      "min_hunt_rank": "basic",
+      "hunt_skill_id": "skill_hunting_small_game"
+    },
+    "yields": {
+      "res_carcass_small": 1
+    },
+    "tags": ["small_game"],
+    "description": "Common small game; entry PVE hunt for early bands."
+  },
+  {
+    "id": "animal_deer",
+    "name": "Deer",
+    "kind": "prey_large",
+    "era_introduced": "NEO",
+    "biome_tags": ["woodland", "grassy_plain"],
+    "base_density": 0.55,
+    "danger": {
+      "threat": 0.45,
+      "min_hunt_rank": "intermediate",
+      "hunt_skill_id": "skill_big_game_hunting"
+    },
+    "yields": {
+      "res_carcass_large": 1,
+      "res_hide": 1,
+      "res_bone_raw": 2,
+      "res_sinew": 1
+    },
+    "tags": ["big_game"],
+    "description": "Large prey for meat and hide; core big-game PVE target."
+  },
+  {
+    "id": "animal_wild_boar",
+    "name": "Wild boar",
+    "kind": "prey_large",
+    "era_introduced": "NEO",
+    "biome_tags": ["woodland", "river_valley"],
+    "base_density": 0.4,
+    "danger": {
+      "threat": 0.7,
+      "min_hunt_rank": "intermediate",
+      "hunt_skill_id": "skill_big_game_hunting"
+    },
+    "yields": {
+      "res_carcass_large": 1,
+      "res_hide": 1,
+      "res_bone_raw": 1,
+      "res_sinew": 1
+    },
+    "tags": ["big_game", "dangerous_prey"],
+    "description": "Aggressive large prey; higher PVE risk, rich yields."
+  },
+  {
+    "id": "animal_aurochs",
+    "name": "Aurochs",
+    "kind": "prey_large",
+    "era_introduced": "NEO",
+    "biome_tags": ["grassy_plain", "river_valley"],
+    "base_density": 0.25,
+    "danger": {
+      "threat": 0.85,
+      "min_hunt_rank": "advanced",
+      "hunt_skill_id": "skill_big_game_hunting"
+    },
+    "yields": {
+      "res_carcass_large": 2,
+      "res_hide": 2,
+      "res_bone_raw": 3,
+      "res_sinew": 2
+    },
+    "tags": ["big_game", "apex_prey"],
+    "description": "Massive wild cattle; rare, high-threat big game."
+  },
+  {
+    "id": "animal_wolf",
+    "name": "Wolf",
+    "kind": "predator",
+    "era_introduced": "NEO",
+    "biome_tags": ["woodland", "grassy_plain", "general"],
+    "base_density": 0.2,
+    "prey_preference": ["animal_hare", "animal_deer"],
+    "predator_ratio": 0.15,
+    "danger": {
+      "threat": 0.75,
+      "min_hunt_rank": "intermediate",
+      "hunt_skill_id": "skill_predator_hunting"
+    },
+    "yields": {
+      "res_carcass_small": 1,
+      "res_hide": 1,
+      "res_sinew": 1
+    },
+    "tags": ["predator"],
+    "description": "Pack predator; density capped by local prey."
+  },
+  {
+    "id": "animal_lynx",
+    "name": "Lynx",
+    "kind": "predator",
+    "era_introduced": "NEO",
+    "biome_tags": ["woodland"],
+    "base_density": 0.12,
+    "prey_preference": ["animal_hare"],
+    "predator_ratio": 0.12,
+    "danger": {
+      "threat": 0.55,
+      "min_hunt_rank": "intermediate",
+      "hunt_skill_id": "skill_predator_hunting"
+    },
+    "yields": {
+      "res_carcass_small": 1,
+      "res_hide": 1
+    },
+    "tags": ["predator", "solitary"],
+    "description": "Solitary woodland predator on small game."
+  },
+  {
+    "id": "animal_brown_bear",
+    "name": "Brown bear",
+    "kind": "predator",
+    "era_introduced": "NEO",
+    "biome_tags": ["woodland", "mountain"],
+    "base_density": 0.08,
+    "prey_preference": ["animal_deer", "animal_wild_boar", "animal_hare"],
+    "predator_ratio": 0.08,
+    "danger": {
+      "threat": 1.0,
+      "min_hunt_rank": "advanced",
+      "hunt_skill_id": "skill_predator_hunting"
+    },
+    "yields": {
+      "res_carcass_large": 1,
+      "res_hide": 2,
+      "res_bone_raw": 2,
+      "res_sinew": 2
+    },
+    "tags": ["predator", "apex"],
+    "description": "Apex omnivore predator; rare, maximum PVE threat."
+  },
+  {
+    "id": "animal_sheep",
+    "name": "Sheep",
+    "kind": "livestock",
+    "era_introduced": "NEO",
+    "biome_tags": ["grassy_plain", "general"],
+    "base_density": 0.9,
+    "danger": {
+      "threat": 0.05,
+      "min_hunt_rank": "basic",
+      "hunt_skill_id": "skill_animal_domestication"
+    },
+    "yields": {
+      "res_carcass_small": 1,
+      "res_hide": 1,
+      "res_wool": 1,
+      "res_milk": 1
+    },
+    "tags": ["livestock"],
+    "description": "Early domestic herd animal; density rises with herding tech climate."
+  }
+]

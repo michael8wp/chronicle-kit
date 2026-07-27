@@ -1,0 +1,101 @@
+[
+  {
+    "id": "recipe_iron_bloom",
+    "name": "Smelt iron bloom",
+    "output_item_class": "iron_bloom",
+    "output_count": 1,
+    "inputs": { "res_iron_ore": 3, "res_charcoal": 2 },
+    "required_skills": [{ "skill_id": "skill_bloomery_smelting", "min_rank": "basic" }],
+    "common_via_tech": ["tech_bloomery"]
+  },
+  {
+    "id": "recipe_iron_bar",
+    "name": "Forge iron bar from bloom stock",
+    "output_item_class": "iron_bar",
+    "output_count": 1,
+    "inputs": { "res_iron_bloom": 1, "res_charcoal": 1 },
+    "required_skills": [{ "skill_id": "skill_iron_forging", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_forging"]
+  },
+  {
+    "id": "recipe_iron_bar_direct",
+    "name": "Smelt and forge iron bar",
+    "output_item_class": "iron_bar",
+    "output_count": 1,
+    "inputs": { "res_iron_ore": 4, "res_charcoal": 3 },
+    "required_skills": [{ "skill_id": "skill_iron_forging", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_working"]
+  },
+  {
+    "id": "recipe_iron_knife",
+    "name": "Forge iron knife",
+    "output_item_class": "iron_knife",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 1 },
+    "required_skills": [{ "skill_id": "skill_iron_tool_smithing", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_tools"]
+  },
+  {
+    "id": "recipe_iron_axe",
+    "name": "Forge iron axe",
+    "output_item_class": "iron_axe",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 2, "res_timber": 1 },
+    "required_skills": [{ "skill_id": "skill_iron_tool_smithing", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_tools"]
+  },
+  {
+    "id": "recipe_iron_plowshare",
+    "name": "Forge iron plowshare",
+    "output_item_class": "iron_plowshare",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 2 },
+    "required_skills": [{ "skill_id": "skill_iron_tool_smithing", "min_rank": "intermediate" }],
+    "common_via_tech": ["tech_iron_plow"]
+  },
+  {
+    "id": "recipe_iron_spear",
+    "name": "Forge iron spear",
+    "output_item_class": "iron_spear",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 1, "res_timber": 1 },
+    "required_skills": [{ "skill_id": "skill_iron_weapon_smithing", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_weapons"]
+  },
+  {
+    "id": "recipe_iron_sword",
+    "name": "Forge iron sword",
+    "output_item_class": "iron_sword",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 3 },
+    "required_skills": [{ "skill_id": "skill_iron_weapon_smithing", "min_rank": "intermediate" }],
+    "common_via_tech": ["tech_iron_weapons"]
+  },
+  {
+    "id": "recipe_iron_helmet",
+    "name": "Forge iron helmet",
+    "output_item_class": "iron_helmet",
+    "output_count": 1,
+    "inputs": { "res_iron_bar": 2 },
+    "required_skills": [{ "skill_id": "skill_iron_armor_smithing", "min_rank": "basic" }],
+    "common_via_tech": ["tech_iron_armor"]
+  },
+  {
+    "id": "recipe_stamped_coin",
+    "name": "Strike stamped coin",
+    "output_item_class": "stamped_coin",
+    "output_count": 4,
+    "inputs": { "res_silver_weight": 1, "res_copper_weight": 1 },
+    "required_skills": [{ "skill_id": "skill_coin_striking", "min_rank": "basic" }],
+    "common_via_tech": ["tech_coinage"]
+  },
+  {
+    "id": "recipe_charcoal_sack",
+    "name": "Burn charcoal sack",
+    "output_item_class": "charcoal_sack",
+    "output_count": 1,
+    "inputs": { "res_timber": 3 },
+    "required_skills": [{ "skill_id": "skill_charcoal_industrial", "min_rank": "basic" }],
+    "common_via_tech": ["tech_industrial_charcoal"]
+  }
+]

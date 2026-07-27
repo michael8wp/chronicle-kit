@@ -24,6 +24,11 @@
       "minimum": 0,
       "description": "Relative abundance weight for host world-gen (era-scaled)"
     },
+    "biome_tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Biomes of natural availability; include general for widespread goods"
+    },
     "description": { "type": "string" }
   }
 }

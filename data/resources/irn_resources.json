@@ -1,0 +1,47 @@
+[
+  {
+    "id": "res_iron_ore",
+    "name": "Iron ore",
+    "era_introduced": "IRN",
+    "tags": ["metal", "ore"],
+    "biome_tags": ["mountain", "river_valley", "woodland"],
+    "baseline_abundance": 0.7,
+    "description": "Bog iron or hard-rock iron ore for bloomeries."
+  },
+  {
+    "id": "res_iron_bloom",
+    "name": "Iron bloom",
+    "era_introduced": "IRN",
+    "tags": ["metal", "raw"],
+    "biome_tags": ["general"],
+    "baseline_abundance": 0.45,
+    "description": "Spongy bloom iron before full consolidation."
+  },
+  {
+    "id": "res_iron_bar",
+    "name": "Iron bar",
+    "era_introduced": "IRN",
+    "tags": ["metal", "refined"],
+    "biome_tags": ["general"],
+    "baseline_abundance": 0.4,
+    "description": "Forged iron stock for tools and weapons."
+  },
+  {
+    "id": "res_copper_weight",
+    "name": "Copper weight-money",
+    "era_introduced": "IRN",
+    "tags": ["metal", "money"],
+    "biome_tags": ["general"],
+    "baseline_abundance": 0.5,
+    "description": "Weighed copper used as commodity money (dual with ledger currency)."
+  },
+  {
+    "id": "res_silver_weight",
+    "name": "Silver weight-money",
+    "era_introduced": "IRN",
+    "tags": ["metal", "money"],
+    "biome_tags": ["mountain", "general"],
+    "baseline_abundance": 0.3,
+    "description": "Weighed silver for larger payments and tribute."
+  }
+]

@@ -14,7 +14,7 @@
       { "occupation_id": "job_town_guard", "min_count": 1, "min_stage": "apprentice" }
     ],
     "transition": {
-      "next_era": "PRE",
+      "next_era": "IRN",
       "min_population": 24,
       "required_occupations": [
         { "occupation_id": "job_bronze_smith", "min_count": 1, "min_stage": "qualified" },

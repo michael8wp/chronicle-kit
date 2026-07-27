@@ -8,6 +8,9 @@ members = [
     "tools/chronicle_devui",
     "examples/mint_and_tick",
     "examples/economy_slice",
+    "examples/xr_combat_host",
+    "examples/desktop_combat_host",
+    "examples/kit_sandbox",
 ]
 
 [workspace.package]

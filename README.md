@@ -28,6 +28,11 @@ Presentation interop (glTF, VRM, OpenXR, OMI assets) stays host/industry — see
 | **Core** | Yes | Passport (`mint_arrival`, residency), Community Climate (`derive_community_context`) |
 | **Economy** | Recommended | Resources, recipes, craft, labor health, era readiness |
 | **Body** | Optional | Continuous vitals (`apply` / `tick`) |
+| **Ecosystem / combat hosts** | Optional | Animals + PVE densities; XR/desktop continuous combat examples |
+| **Social / governance** | Optional | Standing/cohesion; treasuries; seats |
+| **Snapshot / inventory / calendar / places / contracts / conflict / §7** | Optional | See [`docs/standard/`](./docs/standard/) |
+
+Full module table: [`docs/standard/README.md`](./docs/standard/README.md).
 
 ## Crates
 
@@ -35,7 +40,9 @@ Presentation interop (glTF, VRM, OpenXR, OMI assets) stays host/industry — see
 |-------|------|
 | `era_skills` | Content, mint (arrival/background), careers, learn/growth/atrophy, **passport export** |
 | `vital_graph` | Body channels + continuous effects |
-| `chronicle_join` | Spawn, context, community density, items, craft, economy |
+| `chronicle_join` | Spawn, context, community, economy, ecosystem, social, governance, snapshot, inventory, calendar, place, contracts, conflict, knowledge |
+| `examples/kit_sandbox` | Integrated rules lab (commands for most kit APIs) |
+| `examples/xr_combat_host` · `desktop_combat_host` | Continuous combat feel → body actions |
 
 ## Quick start
 
@@ -75,4 +82,4 @@ export_passport(profile)             → lobby / save handoff
 
 ## Content
 
-Reference packs NEO/BRZ under `data/` (not the only legal vocabulary). See [`docs/standard/vocabulary-v1.md`](./docs/standard/vocabulary-v1.md).
+Reference packs **NEO → BRZ → IRN** under `data/` (pack `content_version` in `data/pack.json`). Not the only legal vocabulary. See [`docs/standard/vocabulary-v1.md`](./docs/standard/vocabulary-v1.md).

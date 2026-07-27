@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/world_snapshot.schema.json",
+  "title": "Chronicle World Snapshot v1 (authority-oriented)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "world_snapshot_schema_version",
+    "content_version",
+    "world_tick",
+    "era_id",
+    "active_community_id",
+    "focus",
+    "actors"
+  ],
+  "properties": {
+    "world_snapshot_schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Breaking snapshot shape changes increment this"
+    },
+    "content_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Pack content_version this dump was taken against"
+    },
+    "world_tick": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Host/sim clock for atrophy, residency, authority order"
+    },
+    "era_id": { "type": "string" },
+    "active_community_id": {
+      "type": "string",
+      "description": "Place currently authoritative for density/climate defaults"
+    },
+    "focus": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index into actors for UI/host focus"
+    },
+    "next_seed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Next mint seed counter (authority continuity)"
+    },
+    "next_doc": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Next skill-document id counter"
+    },
+    "biome_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "actors": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/actor" }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Multiplayer authority metadata (host fills)",
+      "properties": {
+        "server_id": { "type": "string" },
+        "snapshot_seq": { "type": "integer", "minimum": 0 },
+        "taken_unix_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Forward-compatible bag. Kit SnapshotExtensionsV1 may include snapshot_extensions_version, stocks, ledger, currency_id, places, treasuries, calendar, contracts, conflicts, archive, social, standings, cohesion, densities — not validated strictly in schema v1",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "is_player", "profile", "body"],
+      "properties": {
+        "label": { "type": "string" },
+        "is_player": { "type": "boolean" },
+        "profile": {
+          "type": "object",
+          "description": "era_skills::Profile (seed is stable actor key with content_version)"
+        },
+        "body": {
+          "type": "object",
+          "description": "vital_graph::BodyState"
+        },
+        "weapon_class_id": { "type": "string" },
+        "shield_class_id": { "type": ["string", "null"] },
+        "armor_class_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "block_held": { "type": "boolean" },
+        "inventory": {
+          "type": "object",
+          "description": "InventoryBag v1 — item_class stacks with provenance",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

@@ -249,20 +249,60 @@
     "era_introduced": "BRZ",
     "tags": [
       "record",
-      "admin"
+      "admin",
+      "media",
+      "tablet"
     ],
-    "description": "Early administrative writing surface.",
+    "description": "Clay surface for tallies and skill inscriptions. May live in a storehouse archive — not a full library (libraries are later eras).",
     "common_via_tech": [
       "tech_early_record_keeping"
     ],
     "related_occupations": [
-      "job_storehouse_scribe"
+      "job_storehouse_scribe",
+      "job_temple_clerk"
     ],
     "occupation_tags": [
       "scholar"
     ],
+    "use_skills": [
+      {
+        "skill_id": "skill_early_record_keeping",
+        "min_rank": "basic"
+      }
+    ],
     "domain": "historical",
     "family": "other.record.tablet",
+    "supersedes": []
+  },
+  {
+    "id": "skill_book",
+    "name": "Skill book",
+    "kind": "other",
+    "era_introduced": "BRZ",
+    "tags": [
+      "record",
+      "media",
+      "book"
+    ],
+    "description": "Bound or sewn multi-leaf skill record. Rare in BRZ; full libraries and common books arrive later. Still requires a writer and materials.",
+    "common_via_tech": [
+      "tech_early_record_keeping"
+    ],
+    "related_occupations": [
+      "job_storehouse_scribe",
+      "job_temple_clerk"
+    ],
+    "occupation_tags": [
+      "scholar"
+    ],
+    "use_skills": [
+      {
+        "skill_id": "skill_early_record_keeping",
+        "min_rank": "intermediate"
+      }
+    ],
+    "domain": "historical",
+    "family": "other.record.book",
     "supersedes": []
   },
   {

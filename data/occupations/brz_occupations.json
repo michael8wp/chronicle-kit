@@ -575,5 +575,78 @@
     "apprentice_skill_ids": [
       "skill_butchery"
     ]
+  },
+  {
+    "id": "job_treasury_keeper",
+    "era": "BRZ",
+    "name": "Treasury Keeper",
+    "skill_ids": [
+      "skill_treasury_accounting"
+    ],
+    "apprentice_skill_ids": [
+      "skill_early_record_keeping"
+    ],
+    "typical_item_classes": [
+      "clay_tablet",
+      "granary_token",
+      "grain",
+      "copper_ingot"
+    ],
+    "historical": "Officer of public tallies for grain, metal, and tokens. More concrete executive seat than a camp elder; supports multi-settlement tribute ledgers.",
+    "tags": [
+      "scholar",
+      "craft"
+    ],
+    "category_code": "43",
+    "subcategory_code": "20"
+  },
+  {
+    "id": "job_levy_officer",
+    "era": "BRZ",
+    "name": "Levy Officer",
+    "skill_ids": [
+      "skill_treasury_accounting"
+    ],
+    "apprentice_skill_ids": [
+      "skill_early_record_keeping"
+    ],
+    "typical_item_classes": [
+      "clay_tablet",
+      "granary_token",
+      "bronze_spear",
+      "grain"
+    ],
+    "historical": "Assesses and collects grain, labor, or metal dues for a town or palace. Host frames fairness or coercion; kit only tracks competence and treasury transfers.",
+    "tags": [
+      "scholar",
+      "hunter"
+    ],
+    "category_code": "43",
+    "subcategory_code": "21"
+  },
+  {
+    "id": "job_palace_steward",
+    "era": "BRZ",
+    "name": "Palace Steward",
+    "skill_ids": [
+      "skill_temple_administration"
+    ],
+    "apprentice_skill_ids": [
+      "skill_early_record_keeping",
+      "skill_treasury_accounting"
+    ],
+    "typical_item_classes": [
+      "clay_tablet",
+      "bronze_helmet",
+      "granary_token",
+      "beer"
+    ],
+    "historical": "Coordinates stores, labor lists, and craft issues for a palace or large town compound. Executive seat for multi-community governors who hold high standing in several places.",
+    "tags": [
+      "scholar",
+      "generalist"
+    ],
+    "category_code": "43",
+    "subcategory_code": "22"
   }
 ]
