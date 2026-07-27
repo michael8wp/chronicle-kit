@@ -1,17 +1,24 @@
 //! Thin join between identity mint and body runtime.
 //!
-//! Food resolve (Model A) and [`spawn`] Profile → BodyState + allow-list.
+//! Food resolve (Model A), [`spawn`] Profile → BodyState + allow-list, and
+//! **context vs profile** use gates ([`can_use`]; design Appendix B).
 //! See workspace design: mint → spawn → apply → tick.
 
 #![deny(missing_docs)]
 
 mod compare;
+mod context;
 mod error;
 mod food;
 mod spawn;
 mod template;
 
 pub use compare::{f64_eq, f64_near, F64_ABS_EPSILON};
+pub use context::{
+    can_use, can_use_with_pack, context_from_population, derive_tech_flags, rank_effectiveness,
+    ContextDeriveConfig, ContextPack, ContextState, DenyReason, SkillReq, TechAccess, UseOutcome,
+    UseRequirement, DEFAULT_CONTEXT_MIN_FRACTION, DEFAULT_FRONTIER_EFFECTIVENESS_BONUS,
+};
 pub use error::JoinError;
 pub use food::{resolve_food, FoodDef, FoodEffects, FoodPack};
 pub use spawn::{spawn, ActionAllowList, SpawnConfig, Spawned, FOOD_SKILLS};
@@ -117,8 +124,11 @@ mod integration {
             },
         )
         .unwrap();
-        let eat = resolve_food(&foods, "food_grain").unwrap();
-        spawned.body.apply(&eat).unwrap();
+        // Match mint_and_tick: eat only when occupation allows it.
+        if spawned.allowed_actions.permits_kind("eat") {
+            let eat = resolve_food(&foods, "food_grain").unwrap();
+            spawned.body.apply(&eat).unwrap();
+        }
         spawned
             .body
             .apply(&Action::TakeDamage { amount: 10.0 })

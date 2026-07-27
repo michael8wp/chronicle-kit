@@ -1,0 +1,24 @@
+{
+  "id": "ctx_pre_internet_industrial",
+  "era_id": "IND",
+  "tech_flags": [
+    "tech_steel_weapons",
+    "tech_steam",
+    "tech_rail",
+    "tech_print",
+    "tech_early_agriculture",
+    "tech_open_firing_pottery",
+    "tech_bronze",
+    "tech_wheel",
+    "tech_plow",
+    "tech_copper_smelting"
+  ],
+  "item_classes": [
+    "steel_sword",
+    "grain",
+    "pottery_vessel",
+    "printed_book",
+    "bronze_axe",
+    "cart"
+  ]
+}

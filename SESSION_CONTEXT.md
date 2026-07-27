@@ -1,0 +1,141 @@
+# chronicle-kit — session handoff
+
+**Purpose:** Resume work in this repo without importing the full multi-project chat history.  
+**Canonical path:** `C:\Projects\chronicle-kit`  
+**Note:** Much design/impl was done while the agent workspace was still `greenline-plants`; product code lives **here**.
+
+**Last updated:** 2026-07-26 (approx; continue from git status if unsure)
+
+---
+
+## Product (locked intent)
+
+- **Non-visual continuous sim core** for open-world / **MMO-able** hosts (VR/AR/mobile/desktop/server).
+- **Not** a renderer, **not** the multiplayer service (no accounts/sockets in this repo).
+- **Not** turn-based RPG framework; active + passive effects share one `apply` / `tick` timeline (**no battle mode**).
+- Host owns: art, UI, dialogue, netcode, prices/shops presentation.
+- Library owns: identity, skills, heritage bias, context majority floor, body channels, practice/atrophy, use gates.
+
+**One-liner:** historical identity mint + world context + continuous body math; embeddable; community tech climate is **not** assumed stable.
+
+---
+
+## Crates
+
+| Crate | Role |
+|-------|------|
+| `era_skills` | Content pack, `mint` / `mint_with_heritage`, heritage lineage, **atrophy**, skill→tech unlocks |
+| `vital_graph` | Channels, instant actions, **ongoing effects**, `tick` |
+| `chronicle_join` | Spawn, food resolve, **context** / `can_use` / `derive_tech_flags` |
+| `tools/validate_content` | Schema + closed-world validate |
+| `tools/chronicle_devui` | **Dev-only** GB-color TUI — does **not** ship |
+| `examples/mint_and_tick` | Golden vertical slice |
+
+---
+
+## Key mechanics (do not re-litigate lightly)
+
+### Mint
+- ChaCha8Rng seed-only; occupation uniform (or heritage tag bias).
+- Core = job skills + prereq closure; **interlink extras** weighted; **ranks** rolled by band.
+- `mint` = orphan; `mint_with_heritage` optional submerged bias.
+
+### Heritage (Appendix C)
+- Compact bias: affinity, rank floors, tag bias, strength — **not** full skill clone.
+- `derive_heritage`, `blend_heritage`, `simulate_lineage`.
+- Opacity: no player “jealousy meter”; uneven outcomes are intentional.
+
+### Context (Appendix B) — majority floor, not bleeding edge
+- Skills declare `simulation.unlocks_tech`.
+- `derive_tech_flags(pack, profiles, min_fraction=0.80)`: tech in context iff ≥80% of sample unlock it.
+- Elite minority does **not** set world floor.
+- `TechAccess::RequireContext` vs `ContextOrPersonalUnlock` (frontier → `Allowed.frontier`, default ×1.15 eff).
+- Hand JSON under `data/contexts/` = offline samples; live hosts should re-derive.
+
+### Atrophy / unstable community
+- `record_skill_use` / `atrophy_unused_skills` (Advanced→…→Basic→drop).
+- Idle default 1000 host ticks; missing last_used = 0.
+- **Growth from practice (rank-up) not implemented** — use only prevents atrophy today.
+- Re-derive context after population atrophy → foundations can **leave** majority floor while practiced modern skills remain (frontier specialists).
+
+### Continuous body
+- Instant: Eat, TakeDamage, Heal, SpendStamina, Rest, StartEffect, CancelEffect.
+- Tick: base metabolism then ongoing effects; no in/out combat split.
+
+### Content growth rule
+- **Occupation counts grow geometrically era→era (×2 default).**
+- NEO: **8** jobs, **15** skills.
+- BRZ: **16** jobs, **20** skills.
+- Next era target: **32** jobs.
+- Pack `content_version`: **0.2.1** (check `data/pack.json`).
+
+---
+
+## Explicitly deferred
+
+| Item | Status |
+|------|--------|
+| Multipass combat offer/counter/resolve | Design Appendix A only — **keep deferred** while economy/labor climate is priority |
+| FFI / Unity package | Deferred until library more mature (user choice) |
+| MMO hosting, accounts, netcode | Host forever |
+| Dialogue | Host forever |
+| Full market prices/inventory sim | Host (or later); library = competence + tech climate |
+| Skill **growth** / rank-up from use | **Next preferred library work** |
+| Context-gated occupations / NPC retrain | **Next preferred** after or with growth |
+| Player push tech → NPCs unlock advanced jobs | Design agreed; needs growth + occupation gates |
+
+---
+
+## Agreed next direction (not combat)
+
+User preference (latest):
+
+1. Combat put off **as long as reasonable**.
+2. Prefer **robust NPC labor / tech climate** for “any RPG-style” host.
+3. Host develops dialogue.
+4. NPCs should **increase skills** and **open advanced skills/occupations** as players push the tech tree and majority context advances.
+5. Community is **not** assumed stable (atrophy + context drop already support this).
+
+**Suggested implement order when coding resumes:**
+
+1. Skill **growth** from practice (mirror atrophy).  
+2. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
+3. NPC **adopt/retrain** occupation when gates + skills allow.  
+4. DevUI hooks for growth + “jobs unlocked by context”.  
+5. Combat resolve — still later.
+
+---
+
+## How to run
+
+```bash
+cd C:\Projects\chronicle-kit
+cargo test --locked
+cargo run -p validate_content -- data
+cargo run -p mint_and_tick
+cargo run -p chronicle_devui    # local GB-style menus; Q/Esc quit
+```
+
+---
+
+## Docs map
+
+| Doc | Contents |
+|-----|----------|
+| `docs/design.md` | Canonical design; Appendices A combat, B context, C heritage |
+| `docs/content-port.md` | Slugs, inventories, geometric occupation rule |
+| `CLAIMS.md` | S1–S10 software claims; forbidden physics claims |
+| `README.md` | Product intent + devui note |
+| **This file** | Session resume for agents/humans |
+
+---
+
+## Resume prompt (paste for a new session)
+
+> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: skill growth + context-gated occupations for NPC economy climate; combat stays deferred. Do not re-scaffold FFI unless asked.
+
+---
+
+## Greenline-plants
+
+Unrelated workspace (`C:\Users\micha\greenline-plants`). Do not mix product claims. Chronicle work is only under `C:\Projects\chronicle-kit`.

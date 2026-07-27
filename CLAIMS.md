@@ -18,6 +18,12 @@
 | S3 | `vital_graph` applies pure-numeric actions and passive ticks to channel balances |
 | S4 | `chronicle_join::spawn` maps Profile → BodyState; host resolves foods to actions |
 | S5 | Golden fixture for seed 42 mint→spawn→eat→damage→tick is deterministic within f64 abs eps 1e-9 |
+| S6 | Context is a **majority tech floor** (default ≥80% of a population unlocks a flag via `unlocks_tech`); `can_use` / `can_use_with_pack` gate world vs frontier access; personal skill still required for competence |
+| S6b | `derive_tech_flags` builds context from profiles; frontier path rewards acting ahead of majority (`Allowed.frontier`) |
+| S10 | `record_skill_use` / `atrophy_unused_skills` demote and drop idle skills; unused foundations can leave majority context while practiced modern skills remain |
+| S7 | `era_skills::mint_with_heritage` applies optional submerged [`Heritage`] bias (affinity, rank floors, tag bias); `derive_heritage` / `simulate_lineage` build bias without cloning full skill lists |
+| S8 | `vital_graph` supports continuous **ongoing effects** on the same `apply`/`tick` path as instant actions (no battle/out-of-battle mode split) |
+| S9 | Content pack includes closed-world **NEO** and first post-NEO era **BRZ** (Bronze) skills/occupations plus matching context samples |
 
 ## X — Forbidden product claims
 
@@ -39,4 +45,4 @@ Honest discussion of renounced prior art may live in **this file** and `docs/**`
 
 ## Preferred one-liner
 
-> **chronicle-kit** — historical skill/occupation identity mint + multi-channel body runtime for games and sims. Local library first; not an MMO host.
+> **chronicle-kit** — non-visual continuous sim core for open-world (MMO-able) games: historical identity mint, world context gates, and active/passive body effects on one timeline. Embeddable library; not a renderer and not the multiplayer service.

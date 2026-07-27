@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronicle-kit.local/schema/context.schema.json",
+  "title": "World context state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ctx_[a-z0-9_]+$"
+    },
+    "era_id": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Z]{2,4}$"
+    },
+    "tech_flags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "item_classes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

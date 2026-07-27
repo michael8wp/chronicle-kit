@@ -5,6 +5,7 @@ members = [
     "crates/vital_graph",
     "crates/chronicle_join",
     "tools/validate_content",
+    "tools/chronicle_devui",
     "examples/mint_and_tick",
 ]
 

@@ -32,6 +32,12 @@ pub enum JoinError {
         /// Food id.
         id: String,
     },
+    /// Unknown context id.
+    #[error("unknown context `{id}`")]
+    UnknownContext {
+        /// Context id.
+        id: String,
+    },
     /// Duplicate id while loading.
     #[error("duplicate id `{id}`")]
     DuplicateId {

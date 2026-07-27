@@ -28,6 +28,8 @@ This project is a **fresh repository** that provides two cooperating libraries a
 
 **Tone (locked):** hard-historical education. Content will grow over time through successive historical eras into modern tech, skills, and occupations. Magic systems may enter `vital_graph` later as a separate pack/feature — **not v0**.
 
+**Product shape (locked):** non-visual **continuous** sim core for open-world / **MMO-able** hosts. Active and passive body effects share one `apply`/`tick` timeline (no battle mode). The library is not a renderer and not the multiplayer service; hosts may embed it in VR/AR/mobile/desktop/server.
+
 **v0 is a local vertical slice**, not an MMO or public hosting platform. Definition of done (from TSTN `SALVAGE.md`, with normative action ordering):
 
 ```text
@@ -117,7 +119,7 @@ v0 does **not** ship a full free “encyclopedia UI”; browse = loadable catalo
 - **No mana / magic systems** in v0 — later pack / feature flag only; default channel set excludes mana
 - **No spatial AoE / world graph** required for v0
 - **No AI LLM integration** for mint (seeded combinatorial mint only)
-- **No multipass combat** (offer / counter / resolve) — pure-numeric Eat / TakeDamage / Rest + passive decay only; combat is post-v0 ([Appendix A](#appendix-a--combat-resolve-post-v0))
+- **No multipass combat tables** (offer / counter / resolve) — continuous pure-numeric actions + ongoing effects + passive rates; tabled combat is post-v0 ([Appendix A](#appendix-a--combat-resolve-post-v0))
 - **No resurrection of `tstn_engine` or `era-skills-engine` packaging** — copy content/patterns, not product identity
 - **No dedicated browse CLI or web UI** in v0 DoD (read APIs on `ContentPack` only)
 
@@ -148,7 +150,8 @@ Public global games-space substrate for NPC/PC generation, powered by expanding 
 | **Seed mixing** | **Seed-only** for mint/spawn RNG (do **not** hash `content_version` into RNG) | Content edits that change eligible sets still change outputs; seed+same content = stable goldens. Profile still *records* `content_version` for audit. |
 | **Tick model** | **Actions outside tick:** `apply` then `tick(n)` passive only | Clear scheduling; matches pure vitals crate. |
 | **Action model (v0)** | **Model A:** `vital_graph::Action` is **pure numerics** only. Host/`chronicle_join`/example resolves `food_id` → Eat fields via `data/foods/*.json` lookup. | Keeps vitals pure; no food catalog inside `vital_graph`. |
-| **Action enum variants** | `Eat { hunger_relief, thirst_relief, stamina_gain }`, `TakeDamage { amount }`, `Rest { fatigue_relief, stamina_gain }` | No `food_id` or `source` on the enum in v0. |
+| **Action enum variants** | Instant: `Eat`, `TakeDamage`, `Heal`, `SpendStamina`, `Rest`. Lifecycle: `StartEffect { OngoingEffect }`, `CancelEffect { id }`. | No `food_id` on the enum. Continuous timeline — no battle mode. |
+| **Ongoing effects** | On `BodyState.effects`; each `tick` applies base rates then each effect’s channel deltas; finite `remaining_ticks` or until cancel. | Same path for DoT, buffs, exhaustion whether host frames combat or travel. |
 | **Allow-list enforcement** | **Host-only advisory** in v0: `ActionAllowList` returned by spawn; `BodyState::apply` does **not** check it. Example may assert allow-list contains `eat` before applying. | Avoids vital_graph depending on identity; join does not wrap apply. |
 | **Graph library** | **No petgraph in v0** | Single-body multi-channel state. |
 | **Skill tree structure** | Flattened records + ID refs | Schema-validatable. |
@@ -270,19 +273,23 @@ C:\Projects\chronicle-kit\
 │   ├── design.md
 │   └── content-port.md
 ├── data/
-│   ├── pack.json              # { "content_version": "0.1.0" }
+│   ├── pack.json              # { "content_version": "0.1.1" }
 │   ├── schema/
 │   │   ├── skill.schema.json
 │   │   ├── occupation.schema.json
 │   │   ├── era.schema.json
 │   │   ├── body_template.schema.json
 │   │   ├── food.schema.json
+│   │   ├── context.schema.json
 │   │   └── golden.schema.json
 │   ├── eras/neo.json
 │   ├── skills/neo_skills.json
 │   ├── occupations/neo_occupations.json
 │   ├── body_templates/humanoid_default.json
 │   ├── foods/food_grain.json
+│   ├── contexts/              # world ContextState (Appendix B)
+│   │   ├── neo_village.json
+│   │   └── pre_internet_industrial.json
 │   └── fixtures/mint_tick_golden.json
 ├── crates/
 │   ├── era_skills/
@@ -367,27 +374,33 @@ Pattern (JSON Schema): `"^skill_[a-z0-9_]+$"` / `"^job_[a-z0-9_]+$"`.
 
 **No** era-level `content_version` in v0.
 
-#### Closed-world NEO seed inventory (PR3 target)
+#### Closed-world NEO inventory
 
-Source reality: ~9 fully written skills in `skill-tree.json`; occupations often name stub skills. v0 ships **only complete records**.
+v0 ships **only complete records**. Food + tool paths came from era-skills-engine seed; **pottery + shelter** are authored as a linked domain (shared clay + hearth roots).
 
-**Skills (minimum set — expand only with full fields):**
+**Skills (expand only with full fields):**
 
-| id | name (source) | notes |
-|----|---------------|-------|
-| `skill_gathering_edible_plants` | Gathering Edible Plants | may need authored record if only referenced as prereq |
+| id | name | notes |
+|----|------|-------|
+| `skill_gathering_edible_plants` | Gathering Edible Plants | plant root |
 | `skill_hunting_small_game` | Hunting Small Game | prereq for domestication |
-| `skill_early_plant_cultivation` | Early Plant Cultivation | fully written in source |
-| `skill_animal_domestication` | Animal Domestication | fully written |
-| `skill_root_digger` | Root Digger | fully written |
-| `skill_ground_stone_tools` | Ground Stone Tools | fully written |
-| `skill_bone_tool_polishing` | Bone Tool Polishing | fully written |
-| `skill_knapping_stone_tools` | Knapping Stone Tools | prereq for ground stone — author if missing |
-| `skill_bone_antler_carving` | Bone/Antler Carving | prereq for polishing — author if missing |
+| `skill_early_plant_cultivation` | Early Plant Cultivation | farming |
+| `skill_animal_domestication` | Animal Domestication | husbandry |
+| `skill_root_digger` | Root Digger | tubers |
+| `skill_knapping_stone_tools` | Knapping Stone Tools | prereq for ground stone |
+| `skill_ground_stone_tools` | Ground Stone Tools | stone craft |
+| `skill_bone_antler_carving` | Bone/Antler Carving | prereq for polishing |
+| `skill_bone_tool_polishing` | Bone Tool Polishing | bone craft |
+| `skill_clay_and_earth_working` | Clay and Earth Working | shared material root (pots + daub) |
+| `skill_hearth_and_fire_tending` | Hearth and Fire Tending | shared fire root (home + open firing) |
+| `skill_hand_building_pottery` | Hand-Building Pottery | prereq: clay |
+| `skill_open_firing_pottery` | Open-Firing Pottery | prereq: hand-building + hearth |
+| `skill_wattle_and_daub` | Wattle and Daub | prereq: clay |
+| `skill_earthen_shelter_building` | Earthen Shelter Building | prereq: wattle/daub + hearth |
 
-*Port rule:* if a prereq is named but not fully written in source, **author a minimal complete skill record** (description + empty interlinks + progression stubs) rather than leaving a dangling id. Do **not** port comment-only skill names (Net Fisher, Berry Harvester, …) until fully written.
+*Port rule:* if a prereq is named but not fully written, **author a minimal complete skill record** rather than leaving a dangling id. Do **not** port comment-only skill names until fully written.
 
-**Occupations (seed — only jobs whose skills ⊆ above set after prereq closure):**
+**Occupations (only jobs whose skills ⊆ set after prereq closure):**
 
 | id | name | skill_ids |
 |----|------|-----------|
@@ -396,8 +409,11 @@ Source reality: ~9 fully written skills in `skill-tree.json`; occupations often 
 | `job_herd_follower` | Herd Follower | animal domestication (+ hunting prereq) |
 | `job_tuber_and_root_specialist` | Tuber and Root Specialist | root digger (+ gathering) |
 | `job_plant_selector` | Plant Selector | early plant cultivation |
+| `job_village_potter` | Village Potter | open-firing pottery (+ clay, hearth, hand-building) |
+| `job_shelter_builder` | Shelter Builder | earthen shelter (+ wattle/daub, clay, hearth) |
+| `job_clay_hearth_generalist` | Clay Hearth Generalist | hand-building, wattle/daub, hearth (+ clay) |
 
-Fewer occupations is correct. **Validator hard-fails** if any `skill_ids` entry is unknown.
+Fewer occupations than skills is correct. **Validator hard-fails** if any `skill_ids` entry is unknown.
 
 #### Public API (`era_skills`)
 
@@ -440,8 +456,8 @@ pub struct MintConstraints {
     pub occupation_id: Option<String>,
     pub required_skill_ids: Vec<String>,
     pub forbidden_skill_ids: Vec<String>,
-    pub biome_tag: Option<String>, // reserved; unused by mint algorithm v0
-    pub max_skills: Option<usize>, // reserved; unused in v0 (no extra sampling)
+    pub biome_tag: Option<String>, // reserved; unused by mint
+    pub max_skills: Option<usize>, // caps interlink-extra attempts (core never trimmed)
 }
 
 impl Default for MintConstraints {
@@ -470,11 +486,13 @@ pub fn mint(
 ) -> Result<Profile, MintError>;
 ```
 
-#### Mint algorithm (v0 — normative, 1:1 with tests)
+#### Mint algorithm (normative, 1:1 with tests) — mint depth
 
 ```text
 INPUT: pack, era_id, seed, constraints
 RNG: ChaCha8Rng::seed_from_u64(seed)   // seed-only; no content_version mix
+CONST: MAX_INTERLINK_EXTRAS = 3
+CONST: DEFAULT_ASSIGN_WEIGHT = 0.1
 
 1. era = pack.get_era(era_id).ok_or(UnknownEra)?
 
@@ -482,64 +500,78 @@ RNG: ChaCha8Rng::seed_from_u64(seed)   // seed-only; no content_version mix
    if constraints.occupation_id is Some(id):
        eligible = eligible.filter(|o| o.id == id)
    if constraints.required_skill_ids non-empty:
-       // v0 NORMATIVE (single rule): eligibility uses DIRECT occupation.skill_ids only.
-       // required ⊆ o.skill_ids  — do NOT expand prereq_closure here.
-       // Requiring a skill that appears only as a prereq of an occupation skill
-       // (not listed on the job) is a caller miss → occupation not eligible
-       // (may yield NoEligibleOccupation). Full prereq closure is step 4 only.
+       // Eligibility uses DIRECT occupation.skill_ids only (not prereq closure).
        eligible = eligible.filter(|o| required ⊆ o.skill_ids)
    if constraints.forbidden_skill_ids non-empty:
-       // Pre-pick: forbid if listed on occupation's direct skill_ids.
-       // Post-pick (step 5): also fail if forbidden appears in full closure.
        eligible = eligible.filter(|o| o.skill_ids is disjoint from forbidden)
    sort eligible by occupation.id ASC
    if eligible.is_empty() → MintError::NoEligibleOccupation
 
-3. pick occupation:
-   // v0: uniform, no weight field
-   idx = rng.gen_range(0..eligible.len())   // using Rng::gen_range on sorted slice
+3. pick occupation (uniform):
+   idx = rng.gen_range(0..eligible.len())
    occ = eligible[idx]
+   direct = set(occ.skill_ids)
 
-4. skill closure (fail-closed):
-   start = occ.skill_ids (as set)
-   queue = start skills
-   while queue:
-       s = pop (deterministic: always pop min id from BTreeSet worklist)
-       for p in skill(s).prerequisites sorted ASC:
-           if p not in pack → MintError::MissingSkill(p)
-           add p to closure and worklist
-   if any skill in start missing → MintError::MissingSkill
-   // no cycle among prereqs: ContentPack::validate already errors on cycles;
-   // mint may re-check and error MintError::Cycle
+4. core = skill_prereq_closure(occ.skill_ids)   // fail-closed; min-id worklist
 
-5. Post-pick constraint checks on full closure:
-   if any forbidden_skill_ids is in closure → MintError::ForbiddenSkill
-   if any required_skill_ids is NOT in closure → MintError::RequiredSkillMissing
-   // Note: with step-2 direct-only filter, required ⊆ occ.skill_ids ⊆ closure,
-   // so RequiredSkillMissing is defensive / future-proof only in v0.
+5. Post-pick on core:
+   if any forbidden in core → ForbiddenSkill
+   if any required not in core → RequiredSkillMissing
 
-6. ranks: for each skill_id in closure sorted ASC: rank = Basic
-   // no RNG rank rolls in v0
+6. Interlink extras (mint depth — skill set diversity):
+   candidates = {}
+   for s in core (any order; insert into BTreeSet):
+     for link in skill(s).interlinks:
+       if link in pack AND skill(link).era == era_id
+          AND link not in core AND link not in forbidden:
+         candidates.insert(link)
+   pool = candidates as list sorted by id ASC
+   weight(id) = skill(id).simulation.assign_weight_hint
+                if finite and > 0, else DEFAULT_ASSIGN_WEIGHT
+   max_extras = min(MAX_INTERLINK_EXTRAS, pool.len())
+   if constraints.max_skills is Some(m):
+     max_extras = min(max_extras, m.saturating_sub(core.len()))
+   if max_extras == 0: extras = []
+   else:
+     n_extra = rng.gen_range(0..=max_extras)
+     extras = []
+     for _ in 0..n_extra:
+       pick weighted index from pool (one gen::<f64>() * sum(weights))
+       remove picked from pool; append to extras
+   skills = core
+   for extra in extras (pick order):
+     expanded = skill_prereq_closure([extra])
+     if any forbidden in expanded → ForbiddenSkill
+     skills = skills ∪ expanded
 
-7. tags = occ.tags sorted unique ASC
+7. ranks (mint depth — mastery diversity); for each sid in skills sorted ASC:
+   band =
+     Direct      if sid in direct
+     CoreSupport if sid in core and not direct   // typical prereqs
+     Extra       otherwise                       // interlink extras + their prereqs
+   u = rng.gen::<f64>()   // [0, 1)
+   rank =
+     Direct:      u < 0.50 → Basic; u < 0.85 → Intermediate; else Advanced
+     CoreSupport: u < 0.70 → Basic; u < 0.95 → Intermediate; else Advanced
+     Extra:       u < 0.60 → Basic; u < 0.90 → Intermediate; else Advanced
 
-8. return Profile {
+8. tags = occ.tags sorted unique ASC
+
+9. return Profile {
      era_id,
      occupation_id: occ.id,
-     skill_ids: closure sorted ASC,
+     skill_ids: skills sorted ASC,
      skill_ranks,
      tags,
      seed,
      content_version: pack.content_version(),
-     provenance: ProfileProvenance {
-       kind: "mint",
-       minted_at: None,  // v0 goldens: always None so wall-clock cannot break fixtures
-       content_version: pack.content_version().into(),
-     }
+     provenance: { kind: "mint", minted_at: None, content_version },
    }
 ```
 
-**Not in v0 mint:** interlink sampling, biome weighting, `max_skills` trimming, occupation `weight` field.
+**RNG draw order (normative):** occupation index → `n_extra` → each weighted extra pick → one `u` per skill rank in skill_id ASC.
+
+**Still not in mint:** biome weighting, occupation-level `weight` field, shared “common floor” skill set independent of occupation.
 
 ---
 
@@ -1045,7 +1077,7 @@ fn main() -> Result<()> {
 
 | Metric | Target |
 |--------|--------|
-| Skills | ~8–15 complete NEO skills (closed world) |
+| Skills | ~15 complete NEO skills (closed world; food + tools + pottery/shelter) |
 | Occupations | ~5–10 jobs whose skills ⊆ set |
 | Mint latency | < 5 ms cold |
 | Tick throughput | ≥ 1e6 body-ticks/sec single-threaded |
@@ -1469,4 +1501,213 @@ Until then, **ignore combat** in implementation priority.
 
 ---
 
-*End of design document (Approved for implementation · v0.0.1 rev 5 — chronicle-kit; Appendix A combat post-v0).*
+## Appendix B — Context vs Profile (majority floor, not bleeding edge)
+
+**Status:** Implemented in `chronicle_join` + skill `unlocks_tech` hints.
+
+### Why this appendix exists
+
+Open-world / MMO-able hosts need a **shared societal baseline** without forcing every character through the full tech tree, and without making context equal “whatever the most advanced player just invented.”
+
+### Two layers
+
+| Layer | Answers | Is **not** |
+|-------|---------|------------|
+| **Context** | What is **common** here? What ≥~80% of the population already unlocks? | The elite frontier / max player tech |
+| **Profile** | What can **this person** do (skills + ranks)? | Automatically equal to the world |
+
+```text
+Context  = majority floor of everyone’s unlockable tech
+Profile  = personal competence (may lag or lead context)
+Resolve  = can_use / can_use_with_pack
+```
+
+### Normative: how context is defined
+
+Context tech is a **population percentile floor**, not a max:
+
+```text
+For each tech flag T known in content (skills’ simulation.unlocks_tech):
+  holders = count of profiles that unlock T (via any skill on their sheet)
+  if holders / N >= min_fraction   // default min_fraction = 0.80
+    then T ∈ context.tech_flags
+```
+
+| Intent | Rule |
+|--------|------|
+| “~80% are at least this far” | Default `min_fraction = 0.80` |
+| Not bleeding edge | Elite 5–20% innovations **stay out** of context until the majority catches up |
+| Reward going beyond | Personal unlock of T while `T ∉ context` is **frontier** — allow via personal path + bonus signal |
+
+API: `derive_tech_flags(pack, profiles, &ContextDeriveConfig)` and `context_from_population(...)`.
+
+Hand-authored `data/contexts/*.json` remain valid **offline samples** (author judgment of “majority for this setting”). Live MMO hosts should recompute from online population on a schedule.
+
+### How context allows actions
+
+Skills declare tech via content:
+
+```json
+"simulation": { "unlocks_tech": ["tech_bronze"], "assign_weight_hint": 0.14 }
+```
+
+| Gate | Meaning | Typical use |
+|------|---------|-------------|
+| **Context tech** (`TechAccess::RequireContext`, default) | Society/majority already has T; item/procedure is ambient | Buy common goods, town services, “the world has bronze tools” |
+| **Item class on context** | Common inventory/economy exposes that class | Shops, loot tables keyed to majority world |
+| **Personal skill + rank** | This body can perform the action well | Wield, craft quality, effectiveness scale |
+| **Frontier path** (`TechAccess::ContextOrPersonalUnlock`) | Context has T **or** profile unlocks T | Innovator crafts bronze before 80% do |
+
+```text
+// Common world access (shop spear in a bronze-majority town)
+tech_access = RequireContext
+required_tech = [tech_bronze]
+required_item_classes = [bronze_spear]
+required_skills = [swordsmanship or equivalent]
+
+// Frontier craft (elite smith, context still Neolithic majority)
+tech_access = ContextOrPersonalUnlock
+required_tech = [tech_bronze]
+required_skills = [bronze_weapon_smithing]
+// → Allowed { frontier: true, effectiveness *= frontier_bonus (default 1.15) }
+```
+
+**Steel / bronze rule:**
+
+- Majority context has metal → metal goods can be **world-available**.  
+- Personal skill still required to use/craft **well**.  
+- Ahead of majority → may still act on **personal unlock** path; host should reward (scarcity, prestige, trade advantage). Library signals `frontier: true`.
+
+### Resolve outcomes
+
+```text
+can_use / can_use_with_pack →
+  Allowed { effectiveness, frontier }
+  | Denied { MissingTech | MissingItemClass | MissingSkill | RankTooLow }
+```
+
+Check order: tech (per `tech_access`) → item classes → skills → ranks → effectiveness  
+(`can_use_with_pack` required for personal unlock verification).
+
+| Rank | base effectiveness |
+|------|--------------------|
+| Basic | 0.50 |
+| Intermediate | 0.75 |
+| Advanced | 1.00 |
+
+Frontier multiplies effectiveness by `frontier_effectiveness_bonus` (default **1.15**), soft-capped at **1.5**. Hosts may ignore the bonus and only use the `frontier` flag for economy/quest rewards.
+
+### What context must not do
+
+- Grant free personal skills (“you live here → free swordsmanship”).  
+- Track the single most advanced player as world standard.  
+- Force era toast UI.  
+- Replace embodied skill checks.
+
+### Heritage
+
+Heritage biases **personal** mint only. It does not add tech to context. Dynasties may produce frontier individuals earlier; context still waits on the majority.
+
+### Skill atrophy and forgetting foundations
+
+Living profiles can **lose** skills that are not practiced. That feeds context: when enough people drop skills that unlocked T, `derive_tech_flags` removes T from the majority floor — the world server can **lose touch with foundations** while still-used modern skills continue.
+
+```text
+record_skill_use(profile, skill_id, tick)   // host: this action practiced the skill
+atrophy_unused_skills(profile, tick, cfg)   // idle >= idle_ticks → demote or drop
+// then periodically:
+context.tech_flags = derive_tech_flags(pack, all_profiles, 0.80)
+```
+
+| Rule | Detail |
+|------|--------|
+| Idle clock | `current_tick - skill_last_used` (missing last_used → 0) |
+| Default idle | `idle_ticks = 1000` (host time units) |
+| Demotion ladder | Advanced → Intermediate → Basic → **dropped** (one step per atrophy call) |
+| Grace after demote | `skill_last_used = current_tick` so another full idle window is required |
+| Used skills | `record_skill_use` refreshes last_used → no demote |
+| Modern without roots | Practicing only a derivative skill keeps **that** skill + its `unlocks_tech`; unused prereq skills can fall off the sheet |
+| Context drop | Same 80% rule in reverse: if &lt;80% still unlock T, T leaves context |
+
+**Global dynamic:** a post-industrial shard can forget early agriculture on the context floor if almost nobody practices it, while a minority of specialists still hold bronze/steel **personally** (frontier). Re-learning foundations is a host/content story; the library only decays and re-derives.
+
+### Non-goals
+
+- Automatic netcode for population sampling (host supplies profile lists).  
+- Closed global ontology of all tech strings (free strings; content declares unlocks).  
+- Item durability / full equipment sim.  
+- Automatic rank-up from use (practice only prevents atrophy; training is host-defined).
+
+---
+
+## Appendix C — Heritage (submerged lineage bias)
+
+**Status:** Implemented in `era_skills` (`Heritage`, `mint_with_heritage`, `derive_heritage`, `simulate_lineage`).
+
+### Intent
+
+Partial inheritance from parent simulation **tilts** mint without cloning parents or shipping a player-facing dynasty meter. Casual players may notice uneven outcomes; only system students should reverse-engineer why. See product notes: meaningful, not obvious, not game-breaking.
+
+### Types
+
+```text
+Heritage {
+  interlink_affinity: BTreeMap<skill_id, f64>,  // boosts extra pick weight
+  rank_floor: BTreeMap<skill_id, Rank>,         // after roll, max(roll, floor)
+  tag_bias: BTreeMap<tag, f64>,                 // soft occupation pick weight
+  inherit_strength: f64,                        // clamped [0, 1] at apply
+  provenance: { parent_seeds, generations_simulated, lineage_id? }
+}
+```
+
+- **Not** a full skill-list copy.  
+- `mint` = orphan path; `mint_with_heritage(..., Some(&h))` applies bias.  
+- Profile `provenance.kind` is `"mint"` or `"mint_heritage"`.
+
+### Apply rules (normative)
+
+Let `strength = clamp(heritage.inherit_strength, 0, 1)`.
+
+1. **Occupation pick**  
+   - No tag bias or strength 0 → uniform (same as orphan).  
+   - Else weight `1 + sum(tag_bias[t] * strength)` for tags on the occupation; weighted pick.
+
+2. **Interlink extras** (after core closure; same candidate pool as mint depth)  
+   - Roll `n_extra` as before.  
+   - `inherited_n = floor(n_extra * strength)`.  
+   - First `inherited_n` picks: weights `base * (1 + affinity * strength)` among candidates with affinity &gt; 0 (else full pool base weights).  
+   - Remaining picks: **base weights only** (headroom so children are not clones).
+
+3. **Ranks**  
+   - Roll as mint depth (Direct / CoreSupport / Extra bands).  
+   - Then `rank = max(rolled, rank_floor[skill])` when a floor exists.
+
+4. **Forbidden / required / max_skills**  
+   - Unchanged; heritage never bypasses constraints or injects unknown skills.
+
+### Derive + lineage sim
+
+| API | Role |
+|-----|------|
+| `derive_heritage(parent, retention_seed, retain_p, strength)` | Retention rolls per parent skill (id ASC); affinity from rank; floor = demoted rank; tag_bias from parent tags |
+| `blend_heritage(a, b)` | Max-merge affinities/floors/tags; average strength |
+| `simulate_lineage(pack, era, root_seed, generations, …)` | Single-parent chain: mint → derive → mint … |
+
+Default `retain_p` = `0.55`. Rank → affinity: Basic 0.5, Intermediate 1.0, Advanced 1.5.
+
+### Opacity / host notes
+
+- Library does **not** expose advantage scores to players.  
+- Hosts may run offline aggregates for author tuning only.  
+- Context (Appendix B) is independent: heritage does not grant world tech.  
+- Early eras: shallow graphs → bias feels like noise. Late specialized eras: same math bites harder.
+
+### Non-goals
+
+- Player-facing “bloodline” UI  
+- Automatic skill grant of full parent set  
+- Two-parent breeding UI (blend exists for hosts to call)
+
+---
+
+*End of design document (Approved for implementation · v0.0.1 rev 7 — chronicle-kit; Appendices A combat, B context, C heritage).*

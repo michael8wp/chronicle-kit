@@ -51,6 +51,7 @@ fn run(data_root: &Path) -> Result<()> {
     let era_schema = load_validator(&schema_dir.join("era.schema.json"))?;
     let body_schema = load_validator(&schema_dir.join("body_template.schema.json"))?;
     let food_schema = load_validator(&schema_dir.join("food.schema.json"))?;
+    let context_schema = load_validator(&schema_dir.join("context.schema.json"))?;
     let golden_schema = load_validator(&schema_dir.join("golden.schema.json"))?;
 
     // pack.json
@@ -86,6 +87,19 @@ fn run(data_root: &Path) -> Result<()> {
             .map(|s| s.to_string())
             .ok_or_else(|| Error::Msg("food missing id".into()))
     })?;
+
+    // world contexts (optional dir; free-string tech flags)
+    let contexts_dir = data_root.join("contexts");
+    let contexts = if contexts_dir.is_dir() {
+        load_object_dir(contexts_dir, &context_schema, |v| {
+            v.get("id")
+                .and_then(|x| x.as_str())
+                .map(|s| s.to_string())
+                .ok_or_else(|| Error::Msg("context missing id".into()))
+        })?
+    } else {
+        HashMap::new()
+    };
 
     // golden fixtures (optional)
     let fixtures_dir = data_root.join("fixtures");
@@ -183,12 +197,13 @@ fn run(data_root: &Path) -> Result<()> {
     }
 
     println!(
-        "  pack OK; eras={} skills={} occupations={} templates={} foods={}",
+        "  pack OK; eras={} skills={} occupations={} templates={} foods={} contexts={}",
         eras.len(),
         skills.len(),
         occupations.len(),
         templates.len(),
-        foods.len()
+        foods.len(),
+        contexts.len()
     );
     Ok(())
 }

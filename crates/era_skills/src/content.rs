@@ -145,6 +145,37 @@ impl ContentPack {
     pub fn occupation_count(&self) -> usize {
         self.occupations.len()
     }
+
+    /// Tech flags unlocked by a skill via `simulation.unlocks_tech`.
+    pub fn techs_for_skill(&self, skill_id: &str) -> &[String] {
+        self.skills
+            .get(skill_id)
+            .and_then(|s| s.simulation.as_ref())
+            .map(|sim| sim.unlocks_tech.as_slice())
+            .unwrap_or(&[])
+    }
+
+    /// Whether a profile has any skill that lists `tech` in `unlocks_tech`.
+    pub fn profile_unlocks_tech(&self, profile: &crate::types::Profile, tech: &str) -> bool {
+        profile.skill_ids.iter().any(|sid| {
+            self.techs_for_skill(sid)
+                .iter()
+                .any(|t| t == tech)
+        })
+    }
+
+    /// All distinct tech flags declared on any skill in the pack (sorted).
+    pub fn all_unlockable_techs(&self) -> Vec<String> {
+        let mut set = std::collections::BTreeSet::new();
+        for skill in self.skills.values() {
+            if let Some(sim) = &skill.simulation {
+                for t in &sim.unlocks_tech {
+                    set.insert(t.clone());
+                }
+            }
+        }
+        set.into_iter().collect()
+    }
 }
 
 fn read_json_object<T: DeserializeOwned>(path: &Path) -> Result<T, ContentError> {
@@ -289,14 +320,26 @@ mod tests {
     fn load_workspace_data() {
         let dir = workspace_data_dir();
         let pack = ContentPack::load_dir(&dir).expect("load data");
-        assert_eq!(pack.content_version(), "0.1.0");
+        assert_eq!(pack.content_version(), "0.2.1");
         assert!(pack.get_era("NEO").is_some());
-        assert_eq!(pack.skill_count(), 9);
-        assert_eq!(pack.occupation_count(), 5);
+        assert!(pack.get_era("BRZ").is_some());
+        // NEO 15 + BRZ 20 skills; NEO 8 + BRZ 16 jobs (geometric era growth ×2)
+        assert_eq!(pack.skill_count(), 35);
+        assert_eq!(pack.occupation_count(), 24);
         assert!(pack.get_skill("skill_early_plant_cultivation").is_some());
+        assert!(pack.get_skill("skill_open_firing_pottery").is_some());
+        assert!(pack.get_skill("skill_earthen_shelter_building").is_some());
+        assert!(pack.get_skill("skill_bronze_alloying").is_some());
+        assert!(pack.get_skill("skill_long_distance_trade").is_some());
         assert!(pack.get_occupation("job_land_steward_generalist").is_some());
+        assert!(pack.get_occupation("job_clay_hearth_generalist").is_some());
+        assert!(pack.get_occupation("job_bronze_smith").is_some());
+        assert!(pack.get_occupation("job_caravan_trader").is_some());
         let neo_jobs: Vec<_> = pack.occupation_ids_for_era("NEO").collect();
-        assert_eq!(neo_jobs.len(), 5);
+        assert_eq!(neo_jobs.len(), 8);
+        let brz_jobs: Vec<_> = pack.occupation_ids_for_era("BRZ").collect();
+        assert_eq!(brz_jobs.len(), 16);
+        assert_eq!(brz_jobs.len(), neo_jobs.len() * 2);
         // sorted
         let mut sorted = neo_jobs.clone();
         sorted.sort();

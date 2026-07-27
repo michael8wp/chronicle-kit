@@ -1,0 +1,16 @@
+{
+  "id": "ctx_neo_village",
+  "era_id": "NEO",
+  "tech_flags": [
+    "tech_ground_stone",
+    "tech_earthen_shelter",
+    "tech_open_firing_pottery",
+    "tech_early_agriculture"
+  ],
+  "item_classes": [
+    "stone_axe",
+    "pottery_vessel",
+    "grain",
+    "digging_stick"
+  ]
+}

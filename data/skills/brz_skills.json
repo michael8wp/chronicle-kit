@@ -1,0 +1,671 @@
+[
+  {
+    "id": "skill_copper_smelting",
+    "name": "Copper Smelting",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Reducing copper ores in charcoal-fired furnaces and hearths to produce workable metal. Extends Neolithic fire and clay practice into extractive metallurgy.",
+    "prerequisites": [
+      "skill_hearth_and_fire_tending",
+      "skill_clay_and_earth_working"
+    ],
+    "interlinks": [
+      "skill_bronze_alloying",
+      "skill_open_firing_pottery",
+      "skill_ore_mining"
+    ],
+    "progression": {
+      "basic": "Melt small copper scraps or rich ore for beads and awls.",
+      "intermediate": "Run a household furnace for tools and ornaments.",
+      "advanced": "Supply a workshop with consistent copper stock."
+    },
+    "biome_tags": [
+      "mountain",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.2,
+      "unlocks_tech": [
+        "tech_copper_smelting"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack",
+      "historical_sites": [
+        "early copper-working villages"
+      ]
+    }
+  },
+  {
+    "id": "skill_bronze_alloying",
+    "name": "Bronze Alloying",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Combining copper with tin or arsenic to produce harder bronze. Marks a specialized metallurgical step beyond pure copper work.",
+    "prerequisites": [
+      "skill_copper_smelting"
+    ],
+    "interlinks": [
+      "skill_metal_casting",
+      "skill_bronze_weapon_smithing"
+    ],
+    "progression": {
+      "basic": "Produce small bronze pieces with uneven mix.",
+      "intermediate": "Reliable alloy for tools and fittings.",
+      "advanced": "Control recipes for weapons, trade bars, and workshop standards."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.18,
+      "unlocks_tech": [
+        "tech_bronze"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_metal_casting",
+    "name": "Metal Casting",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Pouring molten copper or bronze into clay or stone molds for axes, sickles, and ornaments. Shares mold-making craft with pottery clay knowledge.",
+    "prerequisites": [
+      "skill_bronze_alloying"
+    ],
+    "interlinks": [
+      "skill_bronze_weapon_smithing",
+      "skill_hand_building_pottery"
+    ],
+    "progression": {
+      "basic": "Cast simple open-face blanks.",
+      "intermediate": "Two-part molds for common tools.",
+      "advanced": "Fine castings and mold reuse for workshop output."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.16,
+      "unlocks_tech": [
+        "tech_bronze"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_bronze_weapon_smithing",
+    "name": "Bronze Weapon Smithing",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Finishing cast bronze into spears, daggers, and sword-like blades by hammering, grinding, and hafting. Personal skill still required to use weapons well in any context.",
+    "prerequisites": [
+      "skill_metal_casting"
+    ],
+    "interlinks": [
+      "skill_bronze_alloying",
+      "skill_bronze_tool_finishing",
+      "skill_bronze_armor_fitting"
+    ],
+    "progression": {
+      "basic": "Haft a simple spearhead.",
+      "intermediate": "Produce serviceable blades for a household or guard.",
+      "advanced": "Specialize weapons and fittings for elite exchange."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_bronze"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_plow_agriculture",
+    "name": "Plow Agriculture",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Using ard or early plow traction to open heavier soils and expand field systems beyond Neolithic plot gardening.",
+    "prerequisites": [
+      "skill_early_plant_cultivation",
+      "skill_animal_domestication"
+    ],
+    "interlinks": [
+      "skill_wheel_transport",
+      "skill_irrigation_canals",
+      "skill_granary_management"
+    ],
+    "progression": {
+      "basic": "Follow a simple ard furrow on light soil.",
+      "intermediate": "Manage draft animals and seasonal field rotation.",
+      "advanced": "Organize multi-field systems for surplus and tax or trade."
+    },
+    "biome_tags": [
+      "river_valley",
+      "grassy_plain",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.25,
+      "assign_weight_hint": 0.22,
+      "unlocks_tech": [
+        "tech_plow",
+        "tech_early_agriculture"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_wheel_transport",
+    "name": "Wheel Transport",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Building and using wheeled carts or wagons with draft animals for bulk goods and people. Couples woodworking, animal handling, and path knowledge.",
+    "prerequisites": [
+      "skill_animal_domestication",
+      "skill_ground_stone_tools"
+    ],
+    "interlinks": [
+      "skill_plow_agriculture",
+      "skill_walled_settlement",
+      "skill_chariot_driving",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Repair a simple cart axle or wheel.",
+      "intermediate": "Drive loaded carts on known tracks.",
+      "advanced": "Organize cart trains for regional exchange."
+    },
+    "biome_tags": [
+      "grassy_plain",
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_wheel"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_walled_settlement",
+    "name": "Walled Settlement",
+    "era": "BRZ",
+    "category": "shelter_protection",
+    "description": "Raising denser settlements with walls, gates, and planned storage beyond earthen village houses. Extends Neolithic shelter craft into communal defense and administration.",
+    "prerequisites": [
+      "skill_earthen_shelter_building"
+    ],
+    "interlinks": [
+      "skill_early_record_keeping",
+      "skill_wheel_transport"
+    ],
+    "progression": {
+      "basic": "Work on wall repairs and gate watch posts.",
+      "intermediate": "Lay out house blocks and storage near defenses.",
+      "advanced": "Plan fortification and public works for a town."
+    },
+    "biome_tags": [
+      "river_valley",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_walled_settlement"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack"
+    }
+  },
+  {
+    "id": "skill_early_record_keeping",
+    "name": "Early Record Keeping",
+    "era": "BRZ",
+    "category": "social_knowledge",
+    "description": "Tallies, seals, and early writing or token systems for grain, metal, and labor. Supports administration in denser Bronze Age settlements without granting modern literacy.",
+    "prerequisites": [],
+    "interlinks": [
+      "skill_walled_settlement",
+      "skill_plow_agriculture",
+      "skill_temple_administration",
+      "skill_long_distance_trade",
+      "skill_workshop_supervision"
+    ],
+    "progression": {
+      "basic": "Keep clay tallies for household stores.",
+      "intermediate": "Use seals and lists for workshop or temple goods.",
+      "advanced": "Maintain ledgers for tribute, trade, or craft quotas."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_early_record_keeping"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ pack",
+      "historical_sites": [
+        "early administrative centers"
+      ]
+    }
+  },
+  {
+    "id": "skill_ore_mining",
+    "name": "Ore Mining",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Locating and extracting copper and tin ores from pits and shallow shafts for smelting workshops.",
+    "prerequisites": [
+      "skill_ground_stone_tools"
+    ],
+    "interlinks": [
+      "skill_copper_smelting",
+      "skill_tin_prospecting"
+    ],
+    "progression": {
+      "basic": "Dig surface ore from known outcrops.",
+      "intermediate": "Timber shallow shafts and sort ore grades.",
+      "advanced": "Organize mine gangs and supply multiple furnaces."
+    },
+    "biome_tags": [
+      "mountain",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.16,
+      "unlocks_tech": [
+        "tech_copper_smelting",
+        "tech_ore_mining"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_tin_prospecting",
+    "name": "Tin Prospecting",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Finding and evaluating tin sources needed for true bronze alloys beyond local copper alone.",
+    "prerequisites": [
+      "skill_ore_mining"
+    ],
+    "interlinks": [
+      "skill_bronze_alloying",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Recognize tin-bearing sands or stones.",
+      "intermediate": "Map seasonal tin sources for a workshop.",
+      "advanced": "Secure trade or extraction rights for alloy supply."
+    },
+    "biome_tags": [
+      "mountain",
+      "coastal",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_bronze",
+        "tech_tin_trade"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_bronze_tool_finishing",
+    "name": "Bronze Tool Finishing",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Grinding, hafting, and hardening cast bronze into sickles, axes, and craft tools for farm and workshop.",
+    "prerequisites": [
+      "skill_metal_casting"
+    ],
+    "interlinks": [
+      "skill_bronze_weapon_smithing",
+      "skill_plow_agriculture"
+    ],
+    "progression": {
+      "basic": "Haft a cast axe blank.",
+      "intermediate": "Finish reliable farm and craft tools.",
+      "advanced": "Standardize tool kits for estate or palace issue."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_bronze"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_bronze_armor_fitting",
+    "name": "Bronze Armor Fitting",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Shaping and assembling bronze plates, helmets, and fittings for elite guards and chariot crews.",
+    "prerequisites": [
+      "skill_bronze_weapon_smithing"
+    ],
+    "interlinks": [
+      "skill_chariot_driving"
+    ],
+    "progression": {
+      "basic": "Repair simple bronze fittings.",
+      "intermediate": "Fit a usable helmet or scale set.",
+      "advanced": "Outfit a guard unit with matched armor."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.1,
+      "unlocks_tech": [
+        "tech_bronze"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_irrigation_canals",
+    "name": "Irrigation Canals",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Cutting and maintaining canals and ditches to water plow fields and gardens from rivers or springs.",
+    "prerequisites": [
+      "skill_plow_agriculture"
+    ],
+    "interlinks": [
+      "skill_granary_management",
+      "skill_walled_settlement"
+    ],
+    "progression": {
+      "basic": "Clear a household ditch.",
+      "intermediate": "Lay out field canals for a hamlet.",
+      "advanced": "Coordinate multi-channel irrigation for a district."
+    },
+    "biome_tags": [
+      "river_valley",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.15,
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_plow",
+        "tech_irrigation"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_granary_management",
+    "name": "Granary Management",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Storing, rotating, and allocating surplus grain in communal or palace granaries against lean seasons and levy.",
+    "prerequisites": [
+      "skill_plow_agriculture",
+      "skill_early_record_keeping"
+    ],
+    "interlinks": [
+      "skill_irrigation_canals",
+      "skill_temple_administration"
+    ],
+    "progression": {
+      "basic": "Stack and air household grain stores.",
+      "intermediate": "Run a village granary with tallies.",
+      "advanced": "Balance levy, seed corn, and famine reserve for a town."
+    },
+    "biome_tags": [
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.1,
+      "assign_weight_hint": 0.13,
+      "unlocks_tech": [
+        "tech_early_agriculture",
+        "tech_early_record_keeping"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_loom_weaving",
+    "name": "Loom Weaving",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Weaving cloth on frame or warp-weighted looms from wool or plant fiber for clothing, sails, and trade.",
+    "prerequisites": [
+      "skill_animal_domestication",
+      "skill_bone_tool_polishing"
+    ],
+    "interlinks": [
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Weave simple household cloth.",
+      "intermediate": "Produce surplus lengths for exchange.",
+      "advanced": "Direct a weaving household for elite or export cloth."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_textile_loom"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_chariot_driving",
+    "name": "Chariot Driving",
+    "era": "BRZ",
+    "category": "tool_processing",
+    "description": "Building, maintaining, and driving light wheeled chariots with trained horses or onagers for elite transport and war.",
+    "prerequisites": [
+      "skill_wheel_transport"
+    ],
+    "interlinks": [
+      "skill_bronze_armor_fitting",
+      "skill_long_distance_trade"
+    ],
+    "progression": {
+      "basic": "Maintain a cart-like light vehicle.",
+      "intermediate": "Drive a chariot on known roads and drill grounds.",
+      "advanced": "Train teams and crews for parade or battle use."
+    },
+    "biome_tags": [
+      "grassy_plain",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.11,
+      "unlocks_tech": [
+        "tech_wheel",
+        "tech_chariot"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_river_boat_haulage",
+    "name": "River Boat Haulage",
+    "era": "BRZ",
+    "category": "resource_procurement",
+    "description": "Building and working river craft to move grain, ore, and pottery along waterways linking fields and towns.",
+    "prerequisites": [
+      "skill_ground_stone_tools",
+      "skill_animal_domestication"
+    ],
+    "interlinks": [
+      "skill_long_distance_trade",
+      "skill_wheel_transport"
+    ],
+    "progression": {
+      "basic": "Pole a small cargo raft.",
+      "intermediate": "Skipper a loaded river boat on known routes.",
+      "advanced": "Organize seasonal haulage fleets for a market town."
+    },
+    "biome_tags": [
+      "river_valley",
+      "coastal",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.13,
+      "unlocks_tech": [
+        "tech_river_boat"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_long_distance_trade",
+    "name": "Long-Distance Trade",
+    "era": "BRZ",
+    "category": "social_knowledge",
+    "description": "Organizing exchange of metal, cloth, and grain across regions using carts, boats, and trusted partners.",
+    "prerequisites": [
+      "skill_early_record_keeping"
+    ],
+    "interlinks": [
+      "skill_tin_prospecting",
+      "skill_wheel_transport",
+      "skill_river_boat_haulage"
+    ],
+    "progression": {
+      "basic": "Barter surplus at a neighboring market.",
+      "intermediate": "Run a regular route with tallies and partners.",
+      "advanced": "Coordinate multi-leg trade in tin, cloth, and prestige goods."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.14,
+      "unlocks_tech": [
+        "tech_tin_trade",
+        "tech_early_record_keeping"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_temple_administration",
+    "name": "Temple Administration",
+    "era": "BRZ",
+    "category": "social_knowledge",
+    "description": "Managing temple or palace stores, labor rosters, and ritual calendars with seals and lists.",
+    "prerequisites": [
+      "skill_early_record_keeping"
+    ],
+    "interlinks": [
+      "skill_granary_management",
+      "skill_walled_settlement"
+    ],
+    "progression": {
+      "basic": "Copy simple offering lists.",
+      "intermediate": "Track labor and stores for a shrine household.",
+      "advanced": "Administer multi-workshop temple estates."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_early_record_keeping",
+        "tech_temple_admin"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  },
+  {
+    "id": "skill_workshop_supervision",
+    "name": "Workshop Supervision",
+    "era": "BRZ",
+    "category": "social_knowledge",
+    "description": "Directing metal, pottery, or textile workshops for quota output under palace or merchant patrons.",
+    "prerequisites": [
+      "skill_early_record_keeping",
+      "skill_metal_casting"
+    ],
+    "interlinks": [
+      "skill_temple_administration",
+      "skill_bronze_tool_finishing"
+    ],
+    "progression": {
+      "basic": "Assign tasks in a small craft yard.",
+      "intermediate": "Meet seasonal tool or vessel quotas.",
+      "advanced": "Run multi-craft compounds for elite demand."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.11,
+      "unlocks_tech": [
+        "tech_bronze",
+        "tech_early_record_keeping"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit BRZ expansion"
+    }
+  }
+]

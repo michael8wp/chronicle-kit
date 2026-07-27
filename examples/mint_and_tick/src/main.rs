@@ -96,12 +96,14 @@ fn run(write_golden: bool) -> Result<(), String> {
     )
     .map_err(|e| e.to_string())?;
 
-    if !allowed_actions.permits_kind("eat") {
-        return Err("expected eat on allow-list for default NEO mint".into());
-    }
-
-    let eat = resolve_food(&foods, FOOD).map_err(|e| e.to_string())?;
-    body.apply(&eat).map_err(|e| e.to_string())?;
+    // Food allow-list depends on occupation tags/skills; craft/shelter mints may omit eat.
+    let applied_eat = if allowed_actions.permits_kind("eat") {
+        let eat = resolve_food(&foods, FOOD).map_err(|e| e.to_string())?;
+        body.apply(&eat).map_err(|e| e.to_string())?;
+        true
+    } else {
+        false
+    };
     body.apply(&Action::TakeDamage { amount: DAMAGE })
         .map_err(|e| e.to_string())?;
     body.tick(TICKS).map_err(|e| e.to_string())?;
@@ -109,8 +111,14 @@ fn run(write_golden: bool) -> Result<(), String> {
     let fixture_path = data.join("fixtures/mint_tick_golden.json");
 
     if write_golden {
-        write_golden_file(&fixture_path, &profile, &body, pack.content_version())?;
-        println!("wrote {}", fixture_path.display());
+        write_golden_file(
+            &fixture_path,
+            &profile,
+            &body,
+            pack.content_version(),
+            applied_eat,
+        )?;
+        println!("wrote {} (eat_applied={applied_eat})", fixture_path.display());
         print_summary(&profile, &body);
         return Ok(());
     }
@@ -137,6 +145,7 @@ fn write_golden_file(
     profile: &Profile,
     body: &BodyState,
     content_version: &str,
+    applied_eat: bool,
 ) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -148,7 +157,11 @@ fn write_golden_file(
             seed: SEED,
             constraints: serde_json::json!({}),
             template_id: TEMPLATE.into(),
-            food_id: FOOD.into(),
+            food_id: if applied_eat {
+                FOOD.into()
+            } else {
+                String::new()
+            },
             take_damage_amount: DAMAGE,
             tick_count: TICKS,
             content_version: content_version.into(),

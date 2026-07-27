@@ -1,35 +1,50 @@
 # chronicle-kit
 
-Historical **era → skills → occupations** identity mint + multi-channel **body vitals** runtime for games and simulations.
+**Non-visual game rules layer** for continuous open-world games (including MMO-hosted): historical identity, world context, and body status math — not rendering, not accounts, not the network stack.
 
 | | |
 |--|--|
-| **Status** | Scaffold (PR1) |
+| **Status** | Active library (vertical slice + continuous effects + NEO/BRZ content) |
 | **Language** | Rust workspace |
-| **Design** | [`../designs/era-skills-vitals-design.md`](../designs/era-skills-vitals-design.md) |
+| **Design** | [`docs/design.md`](./docs/design.md) |
 | **Claims** | [`CLAIMS.md`](./CLAIMS.md) |
 
+## Product intent
+
 ```text
-mint(era, seed) → Profile
-spawn(Profile)  → BodyState + ActionAllowList
-apply actions   → pure numeric channel changes
-tick(n)         → passive hunger/fatigue/… rates
+Host (VR / AR / mobile / desktop / dedicated server)
+  visuals, input, world space, optional multiplayer netcode
+        │
+        ▼
+chronicle-kit
+  who someone is · what the world allows · active + passive body effects
+  on one continuous timeline (no separate “battle mode”)
+```
+
+| This library | Host owns |
+|--------------|-----------|
+| Mint profiles, skills, heritage bias | Rendering, audio, UI |
+| Context tech / item gates | Maps, movement, net replication |
+| `apply` + `tick` (instant + ongoing effects) | Clock rate, authority, accounts |
+
+**MMO-able / open-world:** many profiles + shared `ContextState`; pure deterministic rules for server or client.  
+**Not:** an MMO product you log into, a turn-based RPG framework, or a full engine.
+
+```text
+mint(era, seed) [+ heritage] → Profile
+spawn(Profile)               → BodyState + ActionAllowList
+can_use(Profile, Context, …) → allow + effectiveness
+apply(Action)                → instant channel changes and/or start/cancel effects
+tick(n)                      → passive rates + ongoing effects (same in “fight” or not)
 ```
 
 ## Crates
 
 | Crate | Role |
 |-------|------|
-| `era_skills` | Content pack load/browse + deterministic `mint` |
-| `vital_graph` | Health / stamina / hunger / thirst / fatigue (`apply` + `tick`) |
-| `chronicle_join` | Food resolve, body templates, `spawn` + allow-list |
-
-## v0 definition of done (not yet implemented)
-
-```text
-mint(NEO, 42) → spawn(humanoid_default) → resolve food_grain → apply Eat
-→ apply TakeDamage(10) → tick(10) → match golden fixture
-```
+| `era_skills` | Content pack, deterministic `mint` / `mint_with_heritage`, lineage helpers |
+| `vital_graph` | Channels + continuous `apply` / `tick` + ongoing effects |
+| `chronicle_join` | Spawn, food resolve, context packs, `can_use` |
 
 ## Build
 
@@ -41,15 +56,15 @@ cargo fmt --check
 cargo run -p validate_content -- data
 ```
 
-### Vertical slice (definition of done)
+### Vertical slice
 
 ```bash
 cargo run -p mint_and_tick              # compare to golden
-cargo run -p mint_and_tick -- --write-golden   # regenerate fixture after intentional changes
+cargo run -p mint_and_tick -- --write-golden
 ```
 
 ```text
-mint(NEO, 42) → spawn(humanoid_default) → food_grain → TakeDamage(10) → tick(10)
+mint(NEO, 42) → spawn → optional eat → TakeDamage(10) → tick(10) → golden
 ```
 
 ## Content (`data/`)
@@ -57,19 +72,45 @@ mint(NEO, 42) → spawn(humanoid_default) → food_grain → TakeDamage(10) → 
 | Path | Role |
 |------|------|
 | `pack.json` | Pack-level `content_version` |
-| `schema/` | JSON Schema for all content types |
-| `eras/` | Era records (NEO shell) |
-| `skills/` | Skill arrays (empty until PR3) |
-| `occupations/` | Occupation arrays (empty until PR3) |
+| `schema/` | JSON Schema |
+| `eras/` | `NEO`, `BRZ`, … |
+| `skills/` | Era skill arrays |
+| `occupations/` | Era occupation arrays |
 | `body_templates/` | e.g. `humanoid_default.json` |
 | `foods/` | e.g. `food_grain.json` |
+| `contexts/` | World context samples (tech flags + item classes) |
 
-## Non-goals (v0)
+## Context = majority floor (Appendix B)
 
-- No Godot/Bevy bindings in core  
-- No mana / magic (later feature pack)  
-- No MMO hosting / accounts  
-- No physics cosplay (see CLAIMS)
+**Context** is what ~80% of a population already unlocks (`unlocks_tech` on skills) — **not** the most advanced players.  
+**Profile** is personal skill; you can lag or **lead** (frontier).
+
+| Path | When |
+|------|------|
+| Common world (`RequireContext`) | Towns/shops use majority tech |
+| Frontier (`ContextOrPersonalUnlock`) | You unlock tech before context does → `Allowed.frontier` + small effectiveness bonus |
+
+`derive_tech_flags(pack, profiles, …)` rebuilds live context; JSON under `contexts/` is offline authoring.
+
+**Atrophy:** unused skills demote/drop (`record_skill_use` / `atrophy_unused_skills`). If ~80% forget unlocks for a tech, it **leaves context** — the world can lose foundations while still-used modern skills continue (frontier specialists).
+
+## Dev tool (does not ship)
+
+Optional Game Boy–style **terminal UI** to poke the sim locally:
+
+```bash
+cargo run -p chronicle_devui
+```
+
+Mint NEO/BRZ agents, view profile/context/body bars, apply/tick effects, practice skills, run atrophy. **Not** a product client — for authors and debugging only (`tools/chronicle_devui`).
+
+## Non-goals (this repo)
+
+- Engine bindings / FFI package (deferred)  
+- Multipass combat tables (design Appendix A; deferred)  
+- Login, matchmaking, sockets, anti-cheat (host/MMO service)  
+- Physics cosplay (see CLAIMS)  
+- Mana / magic default channels (later feature pack)
 
 ## License
 
@@ -77,4 +118,4 @@ UNLICENSED / TBD (product choice open).
 
 ## Content tone
 
-Hard-historical education for v0 (Neolithic seed). Later expansions through modern tech, skills, and occupations. Magic systems fold into vitals later, not in the default channel set.
+Hard-historical education. Neolithic (NEO) + early Bronze (BRZ) packs first; expand toward modern tech/skills/occupations. Magic folds into vitals later if needed.

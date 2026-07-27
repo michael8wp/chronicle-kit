@@ -1,0 +1,6 @@
+{
+  "id": "BRZ",
+  "name": "Bronze Age",
+  "description": "First post-Neolithic pack: copper/bronze metallurgy, plow agriculture, wheeled transport, and denser settlements. Builds on NEO skill roots via prerequisites.",
+  "default_body_template": "humanoid_default"
+}

@@ -1,0 +1,241 @@
+[
+  {
+    "id": "job_bronze_smith",
+    "era": "BRZ",
+    "name": "Bronze Smith",
+    "skill_ids": [
+      "skill_bronze_weapon_smithing"
+    ],
+    "historical": "Workshop specialist who alloys, casts, and finishes bronze tools and weapons for a town or palace economy.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "33",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_copper_furnace_hand",
+    "era": "BRZ",
+    "name": "Copper Furnace Hand",
+    "skill_ids": [
+      "skill_copper_smelting"
+    ],
+    "historical": "Furnace worker who smelts copper from ore using skilled fire and clay practice inherited from earlier hearth craft.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "33",
+    "subcategory_code": "02"
+  },
+  {
+    "id": "job_plow_team_driver",
+    "era": "BRZ",
+    "name": "Plow Team Driver",
+    "skill_ids": [
+      "skill_plow_agriculture"
+    ],
+    "historical": "Field worker who drives draft animals and early plows to open soils for surplus grain beyond garden plots.",
+    "tags": [
+      "food",
+      "laborer"
+    ],
+    "category_code": "11",
+    "subcategory_code": "20"
+  },
+  {
+    "id": "job_cart_hauler",
+    "era": "BRZ",
+    "name": "Cart Hauler",
+    "skill_ids": [
+      "skill_wheel_transport"
+    ],
+    "historical": "Driver of wheeled carts moving grain, metal, and pottery between fields, workshops, and markets.",
+    "tags": [
+      "laborer",
+      "generalist"
+    ],
+    "category_code": "48",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_town_wall_builder",
+    "era": "BRZ",
+    "name": "Town Wall Builder",
+    "skill_ids": [
+      "skill_walled_settlement"
+    ],
+    "historical": "Builder of denser walled settlements, gates, and communal storage extending earthen shelter traditions.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "23",
+    "subcategory_code": "10"
+  },
+  {
+    "id": "job_storehouse_scribe",
+    "era": "BRZ",
+    "name": "Storehouse Scribe",
+    "skill_ids": [
+      "skill_early_record_keeping"
+    ],
+    "historical": "Keeper of tallies, seals, and early records for grain and metal in administrative or temple storehouses.",
+    "tags": [
+      "scholar",
+      "craft"
+    ],
+    "category_code": "43",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_ore_miner",
+    "era": "BRZ",
+    "name": "Ore Miner",
+    "skill_ids": [
+      "skill_ore_mining"
+    ],
+    "historical": "Pit and shallow-shaft worker extracting copper and related ores for smelting yards.",
+    "tags": [
+      "laborer",
+      "craft"
+    ],
+    "category_code": "21",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_tin_prospector",
+    "era": "BRZ",
+    "name": "Tin Prospector",
+    "skill_ids": [
+      "skill_tin_prospecting"
+    ],
+    "historical": "Searcher for tin sources that enable true bronze alloys beyond pure copper work.",
+    "tags": [
+      "craft",
+      "scholar"
+    ],
+    "category_code": "21",
+    "subcategory_code": "02"
+  },
+  {
+    "id": "job_bronze_tool_finisher",
+    "era": "BRZ",
+    "name": "Bronze Tool Finisher",
+    "skill_ids": [
+      "skill_bronze_tool_finishing"
+    ],
+    "historical": "Craftsperson who grinds and hafts cast bronze into farm and workshop tools.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "33",
+    "subcategory_code": "03"
+  },
+  {
+    "id": "job_canal_digger",
+    "era": "BRZ",
+    "name": "Canal Digger",
+    "skill_ids": [
+      "skill_irrigation_canals"
+    ],
+    "historical": "Laborer and planner of irrigation ditches that extend plow agriculture.",
+    "tags": [
+      "food",
+      "laborer"
+    ],
+    "category_code": "11",
+    "subcategory_code": "21"
+  },
+  {
+    "id": "job_granary_keeper",
+    "era": "BRZ",
+    "name": "Granary Keeper",
+    "skill_ids": [
+      "skill_granary_management"
+    ],
+    "historical": "Manager of communal or palace grain stores with tallies against famine and levy.",
+    "tags": [
+      "food",
+      "scholar"
+    ],
+    "category_code": "11",
+    "subcategory_code": "22"
+  },
+  {
+    "id": "job_loom_weaver",
+    "era": "BRZ",
+    "name": "Loom Weaver",
+    "skill_ids": [
+      "skill_loom_weaving"
+    ],
+    "historical": "Weaver of wool or plant-fiber cloth on frame looms for household and trade.",
+    "tags": [
+      "craft",
+      "laborer"
+    ],
+    "category_code": "31",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_chariot_driver",
+    "era": "BRZ",
+    "name": "Chariot Driver",
+    "skill_ids": [
+      "skill_chariot_driving"
+    ],
+    "historical": "Driver and keeper of light chariots for elite travel and martial display.",
+    "tags": [
+      "laborer",
+      "hunter"
+    ],
+    "category_code": "48",
+    "subcategory_code": "02"
+  },
+  {
+    "id": "job_river_boatman",
+    "era": "BRZ",
+    "name": "River Boatman",
+    "skill_ids": [
+      "skill_river_boat_haulage"
+    ],
+    "historical": "Skipper moving bulk goods by river craft between fields, mines, and towns.",
+    "tags": [
+      "laborer",
+      "generalist"
+    ],
+    "category_code": "48",
+    "subcategory_code": "03"
+  },
+  {
+    "id": "job_caravan_trader",
+    "era": "BRZ",
+    "name": "Caravan Trader",
+    "skill_ids": [
+      "skill_long_distance_trade"
+    ],
+    "historical": "Organizer of regional exchange in metal, cloth, and grain with partners and tallies.",
+    "tags": [
+      "generalist",
+      "scholar"
+    ],
+    "category_code": "42",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_temple_clerk",
+    "era": "BRZ",
+    "name": "Temple Clerk",
+    "skill_ids": [
+      "skill_temple_administration"
+    ],
+    "historical": "Administrator of temple or palace stores, labor lists, and ritual calendars.",
+    "tags": [
+      "scholar"
+    ],
+    "category_code": "43",
+    "subcategory_code": "02"
+  }
+]

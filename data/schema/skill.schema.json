@@ -73,7 +73,11 @@
       "additionalProperties": false,
       "properties": {
         "food_yield_bonus": { "type": "number" },
-        "assign_weight_hint": { "type": "number" }
+        "assign_weight_hint": { "type": "number" },
+        "unlocks_tech": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "provenance": {

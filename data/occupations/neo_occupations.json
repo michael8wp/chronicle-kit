@@ -52,5 +52,39 @@
     "tags": ["food", "scholar"],
     "category_code": "11",
     "subcategory_code": "18"
+  },
+  {
+    "id": "job_village_potter",
+    "era": "NEO",
+    "name": "Village Potter",
+    "skill_ids": ["skill_open_firing_pottery"],
+    "historical": "Maker of hand-built, open-fired vessels for storage and cooking in early villages. Clay and hearth skill link pottery to the same fire and earth that shape the dwelling.",
+    "tags": ["craft", "laborer"],
+    "category_code": "23",
+    "subcategory_code": "01"
+  },
+  {
+    "id": "job_shelter_builder",
+    "era": "NEO",
+    "name": "Shelter Builder",
+    "skill_ids": ["skill_earthen_shelter_building"],
+    "historical": "Raiser of earthen and wattle-and-daub dwellings with integrated hearths, using clay mixes shared with vessel makers in settled communities.",
+    "tags": ["craft", "laborer"],
+    "category_code": "23",
+    "subcategory_code": "02"
+  },
+  {
+    "id": "job_clay_hearth_generalist",
+    "era": "NEO",
+    "name": "Clay Hearth Generalist",
+    "skill_ids": [
+      "skill_hand_building_pottery",
+      "skill_wattle_and_daub",
+      "skill_hearth_and_fire_tending"
+    ],
+    "historical": "Multi-skilled worker who treats clay, fire, walls, and simple pots as one household craft—typical of early villages where pottery and shelter are not separate professions.",
+    "tags": ["craft", "generalist", "laborer"],
+    "category_code": "23",
+    "subcategory_code": "03"
   }
 ]

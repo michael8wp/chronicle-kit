@@ -1,7 +1,8 @@
 //! Runtime multi-channel body balances (health, stamina, hunger, thirst, fatigue).
 //!
-//! Pure numeric [`Action`] apply + passive [`BodyState::tick`]. No content IDs,
-//! no physics branding. See workspace `CLAIMS.md`.
+//! Continuous timeline: pure numeric [`Action`] apply (instant + effect lifecycle)
+//! and [`BodyState::tick`] (base rates + ongoing effects). No battle/out-of-battle
+//! mode split. No content IDs, no physics branding. See workspace `CLAIMS.md`.
 
 #![deny(missing_docs)]
 
@@ -9,7 +10,7 @@ mod actions;
 mod body;
 mod error;
 
-pub use actions::Action;
+pub use actions::{Action, OngoingEffect};
 pub use body::{BodyState, ChannelLimits, Channels, PassiveRates};
 pub use error::VitalError;
 

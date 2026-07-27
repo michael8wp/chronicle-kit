@@ -6,15 +6,30 @@
     "category": "resource_procurement",
     "description": "Identifying and collecting wild edible leaves, seeds, and fruits using observation of season and habitat. Foundation skill for later cultivation; common in Neolithic communities transitioning from pure foraging.",
     "prerequisites": [],
-    "interlinks": ["skill_early_plant_cultivation", "skill_root_digger"],
+    "interlinks": [
+      "skill_early_plant_cultivation",
+      "skill_root_digger"
+    ],
     "progression": {
       "basic": "Recognize a handful of safe local edibles and collect for personal use.",
       "intermediate": "Time harvests seasonally and share surplus within a small band.",
       "advanced": "Guide others and stock stores for lean months."
     },
-    "biome_tags": ["river_valley", "woodland", "general"],
-    "simulation": { "food_yield_bonus": 0.1, "assign_weight_hint": 0.35 },
-    "provenance": { "source": "era-skills-engine seed port (authored/condensed)" }
+    "biome_tags": [
+      "river_valley",
+      "woodland",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.1,
+      "assign_weight_hint": 0.35,
+      "unlocks_tech": [
+        "tech_early_agriculture"
+      ]
+    },
+    "provenance": {
+      "source": "era-skills-engine seed port (authored/condensed)"
+    }
   },
   {
     "id": "skill_hunting_small_game",
@@ -23,15 +38,26 @@
     "category": "resource_procurement",
     "description": "Tracking and taking small animals with simple weapons or traps for protein. Supports later animal domestication by familiarity with animal behavior.",
     "prerequisites": [],
-    "interlinks": ["skill_animal_domestication"],
+    "interlinks": [
+      "skill_animal_domestication"
+    ],
     "progression": {
       "basic": "Take occasional small game near camp.",
       "intermediate": "Reliable contribution of meat to a household.",
       "advanced": "Teach tracking and share hunting grounds fairly."
     },
-    "biome_tags": ["grassy_plain", "woodland", "general"],
-    "simulation": { "food_yield_bonus": 0.12, "assign_weight_hint": 0.25 },
-    "provenance": { "source": "era-skills-engine seed port (authored for closed-world prereq)" }
+    "biome_tags": [
+      "grassy_plain",
+      "woodland",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.12,
+      "assign_weight_hint": 0.25
+    },
+    "provenance": {
+      "source": "era-skills-engine seed port (authored for closed-world prereq)"
+    }
   },
   {
     "id": "skill_early_plant_cultivation",
@@ -39,18 +65,35 @@
     "era": "NEO",
     "category": "resource_procurement",
     "description": "Selective planting of wild seeds to encourage growth, using observation of soil and seasons to yield basic crops. Evolved from Paleolithic gathering, enabling surplus in early villages.",
-    "prerequisites": ["skill_gathering_edible_plants"],
-    "interlinks": ["skill_animal_domestication", "skill_root_digger"],
+    "prerequisites": [
+      "skill_gathering_edible_plants"
+    ],
+    "interlinks": [
+      "skill_animal_domestication",
+      "skill_root_digger"
+    ],
     "progression": {
       "basic": "Scatter seeds in cleared patches for personal harvest.",
       "intermediate": "Row planting and weeding for family supply.",
       "advanced": "Crop rotation and surplus for trade or storage."
     },
-    "biome_tags": ["river_valley", "arid_plain", "general"],
-    "simulation": { "food_yield_bonus": 0.2, "assign_weight_hint": 0.35 },
+    "biome_tags": [
+      "river_valley",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.2,
+      "assign_weight_hint": 0.35,
+      "unlocks_tech": [
+        "tech_early_agriculture"
+      ]
+    },
     "provenance": {
       "source": "era-skills-engine skill-tree NEO",
-      "historical_sites": ["early farming villages"]
+      "historical_sites": [
+        "early farming villages"
+      ]
     }
   },
   {
@@ -59,16 +102,32 @@
     "era": "NEO",
     "category": "resource_procurement",
     "description": "Taming and breeding wild animals such as sheep or goats for milk, wool, and labor using selective feeding and enclosure. Transforms hunting knowledge into husbandry.",
-    "prerequisites": ["skill_hunting_small_game"],
-    "interlinks": ["skill_early_plant_cultivation"],
+    "prerequisites": [
+      "skill_hunting_small_game"
+    ],
+    "interlinks": [
+      "skill_early_plant_cultivation"
+    ],
     "progression": {
       "basic": "Keep a few tolerant animals near camp.",
       "intermediate": "Manage a small flock for milk or fiber.",
       "advanced": "Breed for tractability and yield for the settlement."
     },
-    "biome_tags": ["grassy_plain", "river_valley", "general"],
-    "simulation": { "food_yield_bonus": 0.15, "assign_weight_hint": 0.25 },
-    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+    "biome_tags": [
+      "grassy_plain",
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.15,
+      "assign_weight_hint": 0.25,
+      "unlocks_tech": [
+        "tech_early_agriculture"
+      ]
+    },
+    "provenance": {
+      "source": "era-skills-engine skill-tree NEO"
+    }
   },
   {
     "id": "skill_root_digger",
@@ -76,16 +135,32 @@
     "era": "NEO",
     "category": "resource_procurement",
     "description": "Locating and extracting edible roots and tubers with digging sticks, expanding plant foods beyond surface greens and seeds.",
-    "prerequisites": ["skill_gathering_edible_plants"],
-    "interlinks": ["skill_early_plant_cultivation"],
+    "prerequisites": [
+      "skill_gathering_edible_plants"
+    ],
+    "interlinks": [
+      "skill_early_plant_cultivation"
+    ],
     "progression": {
       "basic": "Dig known root patches near water.",
       "intermediate": "Map seasonal tuber grounds for household use.",
       "advanced": "Select and replant favorable root stocks."
     },
-    "biome_tags": ["river_valley", "woodland", "general"],
-    "simulation": { "food_yield_bonus": 0.1, "assign_weight_hint": 0.2 },
-    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+    "biome_tags": [
+      "river_valley",
+      "woodland",
+      "general"
+    ],
+    "simulation": {
+      "food_yield_bonus": 0.1,
+      "assign_weight_hint": 0.2,
+      "unlocks_tech": [
+        "tech_early_agriculture"
+      ]
+    },
+    "provenance": {
+      "source": "era-skills-engine skill-tree NEO"
+    }
   },
   {
     "id": "skill_knapping_stone_tools",
@@ -94,15 +169,27 @@
     "category": "tool_processing",
     "description": "Shaping flint or similar stone by controlled fracture to produce cutting edges, scrapers, and blanks for further grinding.",
     "prerequisites": [],
-    "interlinks": ["skill_ground_stone_tools"],
+    "interlinks": [
+      "skill_ground_stone_tools"
+    ],
     "progression": {
       "basic": "Produce simple flakes for cutting.",
       "intermediate": "Make reliable scrapers and points.",
       "advanced": "Teach knapping and prepare blanks for specialists."
     },
-    "biome_tags": ["mountain", "general"],
-    "simulation": { "assign_weight_hint": 0.15 },
-    "provenance": { "source": "era-skills-engine seed port (authored for prereq closure)" }
+    "biome_tags": [
+      "mountain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_ground_stone"
+      ]
+    },
+    "provenance": {
+      "source": "era-skills-engine seed port (authored for prereq closure)"
+    }
   },
   {
     "id": "skill_ground_stone_tools",
@@ -110,16 +197,27 @@
     "era": "NEO",
     "category": "tool_processing",
     "description": "Abrading and polishing knapped blanks into axes, adzes, and grinding tools for woodworking and food processing.",
-    "prerequisites": ["skill_knapping_stone_tools"],
+    "prerequisites": [
+      "skill_knapping_stone_tools"
+    ],
     "interlinks": [],
     "progression": {
       "basic": "Smooth a simple grinding surface.",
       "intermediate": "Produce usable ground axes for clearing.",
       "advanced": "Specialize polished tools for trade."
     },
-    "biome_tags": ["general"],
-    "simulation": { "assign_weight_hint": 0.12 },
-    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.12,
+      "unlocks_tech": [
+        "tech_ground_stone"
+      ]
+    },
+    "provenance": {
+      "source": "era-skills-engine skill-tree NEO"
+    }
   },
   {
     "id": "skill_bone_antler_carving",
@@ -128,15 +226,23 @@
     "category": "tool_processing",
     "description": "Working bone and antler into needles, hooks, and other tools with cutting and scraping techniques.",
     "prerequisites": [],
-    "interlinks": ["skill_bone_tool_polishing"],
+    "interlinks": [
+      "skill_bone_tool_polishing"
+    ],
     "progression": {
       "basic": "Carve simple points and awls.",
       "intermediate": "Make needles and fishing hooks.",
       "advanced": "Fine tools and ornaments for exchange."
     },
-    "biome_tags": ["general"],
-    "simulation": { "assign_weight_hint": 0.1 },
-    "provenance": { "source": "era-skills-engine seed port (authored for prereq closure)" }
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.1
+    },
+    "provenance": {
+      "source": "era-skills-engine seed port (authored for prereq closure)"
+    }
   },
   {
     "id": "skill_bone_tool_polishing",
@@ -144,15 +250,233 @@
     "era": "NEO",
     "category": "tool_processing",
     "description": "Finishing carved bone and antler tools by abrasion for strength, smoothness, and reliable use.",
-    "prerequisites": ["skill_bone_antler_carving"],
+    "prerequisites": [
+      "skill_bone_antler_carving"
+    ],
     "interlinks": [],
     "progression": {
       "basic": "Smooth rough edges on basic tools.",
       "intermediate": "Polish working surfaces for durability.",
       "advanced": "Produce finished kits for hunters and weavers."
     },
-    "biome_tags": ["general"],
-    "simulation": { "assign_weight_hint": 0.1 },
-    "provenance": { "source": "era-skills-engine skill-tree NEO" }
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.1
+    },
+    "provenance": {
+      "source": "era-skills-engine skill-tree NEO"
+    }
+  },
+  {
+    "id": "skill_clay_and_earth_working",
+    "name": "Clay and Earth Working",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Selecting, tempering, and shaping local clay and earth for vessels, linings, and wall daub. Shared material foundation for Neolithic pottery and earthen shelter\u2014the same pit often supplies both the pot and the wall.",
+    "prerequisites": [],
+    "interlinks": [
+      "skill_hand_building_pottery",
+      "skill_wattle_and_daub",
+      "skill_hearth_and_fire_tending"
+    ],
+    "progression": {
+      "basic": "Dig and wet clay for simple lumps and patches.",
+      "intermediate": "Temper clay for strength and prepare daub mixes for walls.",
+      "advanced": "Judge deposits for pots versus structural use and teach mixing ratios."
+    },
+    "biome_tags": [
+      "river_valley",
+      "arid_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.22,
+      "unlocks_tech": [
+        "tech_open_firing_pottery",
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)",
+      "historical_sites": [
+        "early farming villages",
+        "mudbrick and daub settlements"
+      ]
+    }
+  },
+  {
+    "id": "skill_hearth_and_fire_tending",
+    "name": "Hearth and Fire Tending",
+    "era": "NEO",
+    "category": "shelter_protection",
+    "description": "Building and maintaining controlled fires for warmth, cooking, and open firing of clay. The hearth anchors the dwelling and supplies heat for pottery\u2014fire practice ties home and vessel craft together.",
+    "prerequisites": [],
+    "interlinks": [
+      "skill_open_firing_pottery",
+      "skill_earthen_shelter_building",
+      "skill_clay_and_earth_working"
+    ],
+    "progression": {
+      "basic": "Keep a household fire alight with local fuel.",
+      "intermediate": "Manage heat zones for cooking and small clay firings.",
+      "advanced": "Site hearths for safety, smoke, and shared open firings."
+    },
+    "biome_tags": [
+      "woodland",
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.2,
+      "unlocks_tech": [
+        "tech_open_firing_pottery",
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)"
+    }
+  },
+  {
+    "id": "skill_hand_building_pottery",
+    "name": "Hand-Building Pottery",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Forming storage and cooking vessels by coiling, pinching, and smoothing clay without a wheel. Containers turn surplus grain and liquids into lasting household stores.",
+    "prerequisites": [
+      "skill_clay_and_earth_working"
+    ],
+    "interlinks": [
+      "skill_open_firing_pottery",
+      "skill_wattle_and_daub"
+    ],
+    "progression": {
+      "basic": "Pinch or coil a simple bowl that holds water briefly.",
+      "intermediate": "Make reliable pots for household storage and cooking.",
+      "advanced": "Produce matched vessel sets and teach forming for exchange."
+    },
+    "biome_tags": [
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.18,
+      "unlocks_tech": [
+        "tech_open_firing_pottery"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)",
+      "historical_sites": [
+        "early ceramic-using villages"
+      ]
+    }
+  },
+  {
+    "id": "skill_open_firing_pottery",
+    "name": "Open-Firing Pottery",
+    "era": "NEO",
+    "category": "tool_processing",
+    "description": "Drying and firing hand-built vessels in open pits or bonfire stacks using hearth-fire skill. Turns soft clay into durable ware; failures teach clay choice and heat control shared with dwelling fire practice.",
+    "prerequisites": [
+      "skill_hand_building_pottery",
+      "skill_hearth_and_fire_tending"
+    ],
+    "interlinks": [
+      "skill_earthen_shelter_building"
+    ],
+    "progression": {
+      "basic": "Fire small pots in a simple fuel stack with frequent breakage.",
+      "intermediate": "Achieve usable ware for household use with controlled drying.",
+      "advanced": "Plan firings for yield and share kiln-less technique with neighbors."
+    },
+    "biome_tags": [
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.15,
+      "unlocks_tech": [
+        "tech_open_firing_pottery"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)"
+    }
+  },
+  {
+    "id": "skill_wattle_and_daub",
+    "name": "Wattle and Daub",
+    "era": "NEO",
+    "category": "shelter_protection",
+    "description": "Weaving flexible wood frames and packing them with clay-rich daub from the same earth used for pots. Walls and vessels share clay knowledge; a failed wall mix often informs a better pot temper.",
+    "prerequisites": [
+      "skill_clay_and_earth_working"
+    ],
+    "interlinks": [
+      "skill_earthen_shelter_building",
+      "skill_hand_building_pottery",
+      "skill_hearth_and_fire_tending"
+    ],
+    "progression": {
+      "basic": "Repair a small wall panel with mixed earth and fiber.",
+      "intermediate": "Raise weather-resistant wall sections for a family house.",
+      "advanced": "Design framed walls around hearths with durable daub finishes."
+    },
+    "biome_tags": [
+      "woodland",
+      "river_valley",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.18,
+      "unlocks_tech": [
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)",
+      "historical_sites": [
+        "wattle-and-daub village architecture"
+      ]
+    }
+  },
+  {
+    "id": "skill_earthen_shelter_building",
+    "name": "Earthen Shelter Building",
+    "era": "NEO",
+    "category": "shelter_protection",
+    "description": "Planning and raising pit-houses or mud-walled dwellings that integrate hearth, storage, and clay surfaces. Shelter building sits on clay and fire practice\u2014the home is where pots, grain, and people share one structure.",
+    "prerequisites": [
+      "skill_wattle_and_daub",
+      "skill_hearth_and_fire_tending"
+    ],
+    "interlinks": [
+      "skill_open_firing_pottery"
+    ],
+    "progression": {
+      "basic": "Help dig and roof a simple windbreak or pit shelter.",
+      "intermediate": "Build a family dwelling with hearth and dry storage niche.",
+      "advanced": "Lay out multi-room or shared structures for a small settlement."
+    },
+    "biome_tags": [
+      "river_valley",
+      "arid_plain",
+      "grassy_plain",
+      "general"
+    ],
+    "simulation": {
+      "assign_weight_hint": 0.16,
+      "unlocks_tech": [
+        "tech_earthen_shelter"
+      ]
+    },
+    "provenance": {
+      "source": "chronicle-kit NEO domain expansion (pottery\u2013shelter link)",
+      "historical_sites": [
+        "early sedentary villages"
+      ]
+    }
   }
 ]

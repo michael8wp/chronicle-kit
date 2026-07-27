@@ -1,0 +1,37 @@
+{
+  "id": "ctx_bronze_town",
+  "era_id": "BRZ",
+  "tech_flags": [
+    "tech_early_agriculture",
+    "tech_open_firing_pottery",
+    "tech_earthen_shelter",
+    "tech_ground_stone",
+    "tech_copper_smelting",
+    "tech_bronze",
+    "tech_wheel",
+    "tech_plow",
+    "tech_walled_settlement",
+    "tech_early_record_keeping",
+    "tech_ore_mining",
+    "tech_tin_trade",
+    "tech_irrigation",
+    "tech_textile_loom",
+    "tech_chariot",
+    "tech_river_boat",
+    "tech_temple_admin"
+  ],
+  "item_classes": [
+    "grain",
+    "pottery_vessel",
+    "bronze_axe",
+    "bronze_spear",
+    "cart",
+    "plow",
+    "clay_tablet",
+    "tin_ingot",
+    "woven_cloth",
+    "chariot",
+    "river_boat",
+    "granary_token"
+  ]
+}

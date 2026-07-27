@@ -14,15 +14,19 @@ pub struct Progression {
     pub advanced: String,
 }
 
-/// Optional simulation hints (not used by mint v0 beyond storage).
+/// Optional simulation hints.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct SimulationHints {
     /// Relative food yield bonus if used by a host sim.
     #[serde(default)]
     pub food_yield_bonus: Option<f64>,
-    /// Soft weight hint for content authors.
+    /// Weight for mint interlink-extra sampling (default 0.1 if absent).
     #[serde(default)]
     pub assign_weight_hint: Option<f64>,
+    /// Tech flags this skill counts as “having” for population context derive
+    /// and personal frontier tech checks (e.g. `tech_bronze`).
+    #[serde(default)]
+    pub unlocks_tech: Vec<String>,
 }
 
 /// Provenance metadata.
@@ -51,7 +55,7 @@ pub struct SkillRecord {
     pub description: String,
     /// Prerequisite skill ids.
     pub prerequisites: Vec<String>,
-    /// Related skill ids (not used by mint v0).
+    /// Related skill ids (mint may sample as extras from the core package).
     pub interlinks: Vec<String>,
     /// Rank progression prose.
     pub progression: Progression,
@@ -109,15 +113,15 @@ pub struct PackMeta {
     pub content_version: String,
 }
 
-/// Skill rank on a minted profile (v0: always Basic).
+/// Skill rank on a minted profile (mint rolls basic / intermediate / advanced).
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "snake_case")]
 pub enum Rank {
     /// Entry mastery.
     Basic,
-    /// Mid mastery (unused by mint v0 rolls).
+    /// Mid mastery.
     Intermediate,
-    /// High mastery (unused by mint v0 rolls).
+    /// High mastery.
     Advanced,
 }
 
@@ -140,34 +144,103 @@ pub struct MintConstraints {
     /// Must appear on occupation's **direct** `skill_ids` (not prereq-only).
     #[serde(default)]
     pub required_skill_ids: Vec<String>,
-    /// Must not appear on direct skill_ids pre-pick, nor full closure post-pick.
+    /// Must not appear on direct skill_ids pre-pick, nor full closure (core or extras).
     #[serde(default)]
     pub forbidden_skill_ids: Vec<String>,
-    /// Reserved; unused by mint v0.
+    /// Reserved; unused by mint (biome filtering not implemented).
     #[serde(default)]
     pub biome_tag: Option<String>,
-    /// Reserved; unused by mint v0.
+    /// Soft cap: limits how many interlink extras may be attempted
+    /// (`room = max_skills.saturating_sub(core.len())`). Core package is never trimmed.
     #[serde(default)]
     pub max_skills: Option<usize>,
 }
 
-/// Minted character identity sheet.
+/// Provenance for a [`Heritage`] bias (not shown to players by the library).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct HeritageProvenance {
+    /// Parent mint seeds that contributed (oldest first).
+    #[serde(default)]
+    pub parent_seeds: Vec<u64>,
+    /// How many simulated generations produced this bias.
+    #[serde(default)]
+    pub generations_simulated: u32,
+    /// Optional host lineage id.
+    #[serde(default)]
+    pub lineage_id: Option<String>,
+}
+
+/// Compact lineage bias applied **on top of** normal mint (submerged; not a player meter).
+///
+/// Does **not** copy a parent's full skill list. Tilts interlink extras, optional rank
+/// floors, and soft occupation tag preference. See design heritage section.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct Heritage {
+    /// Multiplies interlink-extra pick weight:
+    /// `weight' = weight * (1 + affinity * strength)` for skills in this map.
+    #[serde(default)]
+    pub interlink_affinity: BTreeMap<String, f64>,
+    /// If a skill ends up on the profile, rank is at least this (after the roll).
+    #[serde(default)]
+    pub rank_floor: BTreeMap<String, Rank>,
+    /// Soft weight on occupation tags during occupation pick.
+    #[serde(default)]
+    pub tag_bias: BTreeMap<String, f64>,
+    /// How strongly bias applies; clamped to \[0, 1\] at mint time.
+    /// `0` = orphan path (pure mint); `1` = full available bias.
+    #[serde(default)]
+    pub inherit_strength: f64,
+    /// Where the bias came from.
+    #[serde(default)]
+    pub provenance: HeritageProvenance,
+}
+
+impl Heritage {
+    /// Empty heritage (same as mint without heritage).
+    pub fn empty() -> Self {
+        Self::default()
+    }
+
+    /// Effective strength clamped to \[0, 1\]; non-finite → 0.
+    pub fn strength_clamped(&self) -> f64 {
+        let s = self.inherit_strength;
+        if !s.is_finite() {
+            return 0.0;
+        }
+        s.clamp(0.0, 1.0)
+    }
+
+    /// True when strength is 0 or all bias maps are empty.
+    pub fn is_inert(&self) -> bool {
+        self.strength_clamped() == 0.0
+            || (self.interlink_affinity.is_empty()
+                && self.rank_floor.is_empty()
+                && self.tag_bias.is_empty())
+    }
+}
+
+/// Minted / living character identity sheet.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Profile {
     /// Era id.
     pub era_id: String,
     /// Chosen occupation id.
     pub occupation_id: String,
-    /// Skill closure sorted ascending by id.
+    /// Core package + optional interlink extras (and their prereqs), sorted by id.
     pub skill_ids: Vec<String>,
-    /// Rank per skill (v0: all Basic).
+    /// Rank per skill (rolled at mint; may demote via atrophy).
     pub skill_ranks: BTreeMap<String, Rank>,
+    /// Last practice tick per skill id (host clock). Missing → treated as 0 at atrophy.
+    /// Updated by [`crate::atrophy::record_skill_use`]; unused skills demote/drop.
+    #[serde(default)]
+    pub skill_last_used: BTreeMap<String, u64>,
     /// Occupation tags sorted unique ascending.
     pub tags: Vec<String>,
     /// Seed used for mint RNG.
     pub seed: u64,
-    /// Pack content version.
+    /// Pack content version at mint time.
     pub content_version: String,
     /// Provenance block.
     pub provenance: ProfileProvenance,
 }
+
