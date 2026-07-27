@@ -1,7 +1,8 @@
 //! Historical capability graph and character identity mint.
 //!
 //! Load content pack, validate, browse, and [`mint`] / [`mint_with_heritage`]
-//! deterministic profiles. Optional submerged [`Heritage`] bias, skill
+//! deterministic profiles. Optional unassigned (blank) mint, [`learn_skill`]
+//! from mentors on a tech path, submerged [`Heritage`] bias, skill
 //! [`practice_skill`] growth, and [`atrophy_unused_skills`] decay.
 //! No game-engine bindings. See workspace `CLAIMS.md` and design doc.
 
@@ -13,6 +14,7 @@ mod error;
 mod graph;
 mod growth;
 mod heritage;
+mod learn;
 mod mint;
 mod types;
 
@@ -20,20 +22,27 @@ pub use atrophy::{
     atrophy_population, atrophy_unused_skills, record_skill_use, AtrophyConfig, AtrophyEvent,
     DEFAULT_ATROPHY_IDLE_TICKS,
 };
+pub use content::{workspace_data_dir, ContentPack};
+pub use error::{ContentError, LearnError, MintError};
 pub use growth::{
     apply_skill_growth, practice_population, practice_skill, GrowthConfig, GrowthEvent,
     DEFAULT_USES_PER_PROMOTION,
 };
-pub use content::{workspace_data_dir, ContentPack};
-pub use error::{ContentError, MintError};
 pub use heritage::{
     affinity_from_rank, blend_heritage, derive_heritage, simulate_lineage,
     DEFAULT_RETAIN_PROBABILITY,
+};
+pub use learn::{
+    best_mentor_for_path, best_mentor_overlap_by_tech, can_learn_skill, learn_from_mentor_pass,
+    learn_skill, mentor_knows, mentor_path_overlap, missing_on_path, next_learnable_on_path,
+    rank_mentors_for_path, skills_unlocking_tech, tech_skill_path, techs_below_majority,
+    techs_not_unlocked_by, LearnConfig, MentorPolicy,
 };
 pub use mint::{mint, mint_with_heritage};
 pub use types::{
     ContentProvenance, EraRecord, Heritage, HeritageProvenance, MintConstraints, OccupationRecord,
     PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints, SkillRecord,
+    UNASSIGNED_OCCUPATION,
 };
 
 /// Crate version (workspace).

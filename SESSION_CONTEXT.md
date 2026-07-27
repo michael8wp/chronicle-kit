@@ -39,6 +39,12 @@
 - ChaCha8Rng seed-only; occupation uniform (or heritage tag bias).
 - Core = job skills + prereq closure; **interlink extras** weighted; **ranks** rolled by band.
 - `mint` = orphan; `mint_with_heritage` optional submerged bias.
+- **`unassigned: true`** → no occupation, empty skill sheet (learn into the world).
+
+### Learn / tech path mentorship
+- `tech_skill_path`, `rank_mentors_for_path`, `learn_skill` / `learn_from_mentor_pass`.
+- Blank arrivals learn prereq-ready skills from closest mentor on a path the majority still lacks.
+- Re-derive context after learners unlock tech → floor can **rise** (inverse of atrophy forget).
 
 ### Heritage (Appendix C)
 - Compact bias: affinity, rank floors, tag bias, strength — **not** full skill clone.
@@ -85,8 +91,9 @@
 | Dialogue | Host forever |
 | Full market prices/inventory sim | Host (or later); library = competence + tech climate |
 | Skill **growth** / rank-up from use | **Implemented** (`practice_skill`, `GrowthConfig`) |
+| Unassigned mint + learn/mentor path | **Implemented** |
 | Context-gated occupations / NPC retrain | **Next preferred** library work |
-| Player push tech → NPCs unlock advanced jobs | Design agreed; needs occupation gates + growth (growth done) |
+| Player push tech → NPCs unlock advanced jobs | Partial: learn fills tech; job gates still next |
 
 ---
 
@@ -103,10 +110,11 @@ User preference (latest):
 **Suggested implement order when coding resumes:**
 
 1. ~~Skill **growth** from practice~~ **done**.  
-2. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
-3. NPC **adopt/retrain** occupation when gates + skills allow.  
-4. ~~DevUI playground~~ **expanded** (party, stubs, growth, probes); still needs job-gate hooks when library adds them.  
-5. Combat resolve — still later.
+2. ~~Unassigned mint + learn/mentor tech path~~ **done**.  
+3. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
+4. NPC **adopt/retrain** occupation when gates + skills allow.  
+5. DevUI is **good enough** (optional job-gate hooks later).  
+6. Combat resolve — still later.
 
 ---
 
@@ -136,7 +144,7 @@ cargo run -p chronicle_devui    # full GB playground; SEED village → TALK; Q/E
 
 ## Resume prompt (paste for a new session)
 
-> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: context-gated occupations + NPC retrain for economy climate; skill growth is done; combat stays deferred. Do not re-scaffold FFI unless asked.
+> Open `C:\Projects\chronicle-kit`. Read `SESSION_CONTEXT.md`. Continue from agreed next work: context-gated occupations + NPC retrain; unassigned/learn/mentor path is done; combat stays deferred; devui is enough. Do not re-scaffold FFI unless asked.
 
 ---
 

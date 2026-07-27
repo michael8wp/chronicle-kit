@@ -1608,6 +1608,30 @@ Frontier multiplies effectiveness by `frontier_effectiveness_bonus` (default **1
 
 Heritage biases **personal** mint only. It does not add tech to context. Dynasties may produce frontier individuals earlier; context still waits on the majority.
 
+### Unassigned mint and learning into the tech floor
+
+Not every arrival is a packaged occupation. Hosts may mint **unassigned** profiles (`MintConstraints.unassigned`, empty `occupation_id`, empty skill sheet) — blank people who enter a world that already has a majority tech climate and specialists.
+
+```text
+mint(era, seed, unassigned=true)     → Profile { occupation="", skills=[] }
+tech_skill_path(pack, "tech_bronze") → prereq-closed skills that unlock that tech
+rank_mentors_for_path(npcs, path)    → who already holds the most of that path
+learn_skill(learner, skill, mentor?) → add skill at Basic if prereqs met
+// many learners unlock T →
+context.tech_flags = derive_tech_flags(pack, population, 0.80)
+```
+
+| Rule | Detail |
+|------|--------|
+| Unassigned | No occupation package; tags empty; skills empty at mint |
+| Tech path | Skills declaring `unlocks_tech` + full prerequisite closure |
+| Closest mentor | Max overlap between mentor sheet and that path |
+| Learn | Prereqs must already be on the learner; optional or required mentor who knows the skill |
+| Context fill | New holders count toward majority; re-derive raises the floor when enough learn |
+| Occupation later | Adopting a job when gates allow is separate (context-gated occupations — next) |
+
+Blank arrivals + mentorship is how **new PCs/NPCs round out** a tech the world still lacks at 80%, without minting everyone as a finished specialist.
+
 ### Skill atrophy and forgetting foundations
 
 Living profiles can **lose** skills that are not practiced. That feeds context: when enough people drop skills that unlocked T, `derive_tech_flags` removes T from the majority floor — the world server can **lose touch with foundations** while still-used modern skills continue.

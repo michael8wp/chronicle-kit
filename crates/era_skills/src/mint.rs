@@ -8,7 +8,9 @@
 
 use crate::content::ContentPack;
 use crate::error::MintError;
-use crate::types::{Heritage, MintConstraints, Profile, ProfileProvenance, Rank};
+use crate::types::{
+    Heritage, MintConstraints, Profile, ProfileProvenance, Rank, UNASSIGNED_OCCUPATION,
+};
 use rand::Rng;
 use rand_chacha::rand_core::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -51,6 +53,35 @@ pub fn mint_with_heritage(
     if pack.get_era(era_id).is_none() {
         return Err(MintError::UnknownEra {
             id: era_id.to_string(),
+        });
+    }
+
+    // 1b. unassigned: no occupation, empty skill sheet (learn into the world later)
+    if constraints.unassigned {
+        if constraints.occupation_id.is_some() {
+            return Err(MintError::UnassignedWithOccupation);
+        }
+        let cv = pack.content_version().to_string();
+        let kind = if heritage.is_some() {
+            "mint_unassigned_heritage"
+        } else {
+            "mint_unassigned"
+        };
+        return Ok(Profile {
+            era_id: era_id.to_string(),
+            occupation_id: UNASSIGNED_OCCUPATION.into(),
+            skill_ids: Vec::new(),
+            skill_ranks: BTreeMap::new(),
+            skill_last_used: BTreeMap::new(),
+            skill_practice: BTreeMap::new(),
+            tags: Vec::new(),
+            seed,
+            content_version: cv.clone(),
+            provenance: ProfileProvenance {
+                kind: kind.into(),
+                minted_at: None,
+                content_version: cv,
+            },
         });
     }
 

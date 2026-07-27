@@ -141,7 +141,15 @@ pub struct ProfileProvenance {
 pub struct MintConstraints {
     /// Force a specific occupation id if set.
     pub occupation_id: Option<String>,
+    /// Mint with **no occupation** and an empty skill sheet (blank arrival).
+    ///
+    /// Ignores occupation pick / interlink extras. Learner fills skills via
+    /// [`crate::learn::learn_skill`] (often with a mentor on a tech path).
+    /// Incompatible with a forced `occupation_id`.
+    #[serde(default)]
+    pub unassigned: bool,
     /// Must appear on occupation's **direct** `skill_ids` (not prereq-only).
+    /// For unassigned mint, ignored (sheet starts empty).
     #[serde(default)]
     pub required_skill_ids: Vec<String>,
     /// Must not appear on direct skill_ids pre-pick, nor full closure (core or extras).
@@ -219,14 +227,18 @@ impl Heritage {
     }
 }
 
+/// Empty `occupation_id` means unassigned (no job package at mint).
+pub const UNASSIGNED_OCCUPATION: &str = "";
+
 /// Minted / living character identity sheet.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Profile {
     /// Era id.
     pub era_id: String,
-    /// Chosen occupation id.
+    /// Chosen occupation id, or empty ([`UNASSIGNED_OCCUPATION`]) if unassigned.
     pub occupation_id: String,
     /// Core package + optional interlink extras (and their prereqs), sorted by id.
+    /// May grow via [`crate::learn::learn_skill`] after mint.
     pub skill_ids: Vec<String>,
     /// Rank per skill (rolled at mint; may demote via atrophy or promote via growth).
     pub skill_ranks: BTreeMap<String, Rank>,
@@ -246,5 +258,12 @@ pub struct Profile {
     pub content_version: String,
     /// Provenance block.
     pub provenance: ProfileProvenance,
+}
+
+impl Profile {
+    /// True when minted without an occupation (empty skill sheet at mint).
+    pub fn is_unassigned(&self) -> bool {
+        self.occupation_id.is_empty() || self.occupation_id == UNASSIGNED_OCCUPATION
+    }
 }
 

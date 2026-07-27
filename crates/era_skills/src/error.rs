@@ -98,4 +98,44 @@ pub enum MintError {
         /// Skill on cycle.
         id: String,
     },
+    /// `unassigned` mint cannot also force an occupation id.
+    #[error("unassigned mint cannot set occupation_id")]
+    UnassignedWithOccupation,
+}
+
+/// Errors from learning a new skill onto a living profile.
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum LearnError {
+    /// Skill id not in pack.
+    #[error("unknown skill `{id}`")]
+    UnknownSkill {
+        /// Missing skill.
+        id: String,
+    },
+    /// Profile already has the skill.
+    #[error("already knows `{id}`")]
+    AlreadyKnown {
+        /// Skill id.
+        id: String,
+    },
+    /// One or more prerequisites missing from the learner sheet.
+    #[error("missing prerequisites for `{id}`: {missing:?}")]
+    MissingPrerequisites {
+        /// Target skill.
+        id: String,
+        /// Prereq skill ids not on the profile.
+        missing: Vec<String>,
+    },
+    /// Mentor required / used but does not know the skill.
+    #[error("mentor does not know `{id}`")]
+    MentorLacksSkill {
+        /// Skill id.
+        id: String,
+    },
+    /// Mentor required but not provided.
+    #[error("mentor required to learn `{id}`")]
+    MentorRequired {
+        /// Skill id.
+        id: String,
+    },
 }
