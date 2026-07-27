@@ -381,6 +381,8 @@ mod tests {
                 era: "NEO".into(),
                 name: "X".into(),
                 skill_ids: vec!["skill_missing".into()],
+                apprentice_skill_ids: vec![],
+                requires_context_tech: vec![],
                 historical: "h".into(),
                 tags: vec!["food".into()],
                 category_code: None,

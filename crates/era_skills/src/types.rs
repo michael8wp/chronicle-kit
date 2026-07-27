@@ -79,8 +79,16 @@ pub struct OccupationRecord {
     pub era: String,
     /// Display name.
     pub name: String,
-    /// Direct skill ids (non-empty).
+    /// Full package: skills required for [`OccupationStage::Qualified`] (non-empty).
+    /// Also used as the mint occupation core (prereq-closed).
     pub skill_ids: Vec<String>,
+    /// Core subset for [`OccupationStage::Apprentice`] entry.
+    /// Empty → default to the first id in [`Self::skill_ids`] only.
+    #[serde(default)]
+    pub apprentice_skill_ids: Vec<String>,
+    /// Context tech flags that must be on the majority floor to hold this job.
+    #[serde(default)]
+    pub requires_context_tech: Vec<String>,
     /// Short historical framing.
     pub historical: String,
     /// Tags (laborer, food, …).
@@ -91,6 +99,43 @@ pub struct OccupationRecord {
     /// Optional subcategory metadata.
     #[serde(default)]
     pub subcategory_code: Option<String>,
+}
+
+impl OccupationRecord {
+    /// Skills required to enter as apprentice (content or first full skill).
+    pub fn apprentice_package(&self) -> Vec<&str> {
+        if !self.apprentice_skill_ids.is_empty() {
+            return self
+                .apprentice_skill_ids
+                .iter()
+                .map(|s| s.as_str())
+                .collect();
+        }
+        self.skill_ids
+            .first()
+            .map(|s| vec![s.as_str()])
+            .unwrap_or_default()
+    }
+
+    /// Skills required for full / journeyman title.
+    pub fn qualified_package(&self) -> &[String] {
+        &self.skill_ids
+    }
+}
+
+/// Career stage on a living [`Profile`].
+///
+/// Host may display `Qualified` as “journeyman” or the occupation title.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum OccupationStage {
+    /// No job title (blank arrival or left a role).
+    #[default]
+    Unassigned,
+    /// Core subset met; still training toward full package.
+    Apprentice,
+    /// Full min skill package met (journeyman / titled).
+    Qualified,
 }
 
 /// An era entry.
@@ -237,6 +282,9 @@ pub struct Profile {
     pub era_id: String,
     /// Chosen occupation id, or empty ([`UNASSIGNED_OCCUPATION`]) if unassigned.
     pub occupation_id: String,
+    /// Career stage for [`Self::occupation_id`].
+    #[serde(default)]
+    pub occupation_stage: OccupationStage,
     /// Core package + optional interlink extras (and their prereqs), sorted by id.
     /// May grow via [`crate::learn::learn_skill`] after mint.
     pub skill_ids: Vec<String>,
@@ -261,9 +309,20 @@ pub struct Profile {
 }
 
 impl Profile {
-    /// True when minted without an occupation (empty skill sheet at mint).
+    /// True when no job title is held (empty occupation or unassigned stage).
     pub fn is_unassigned(&self) -> bool {
-        self.occupation_id.is_empty() || self.occupation_id == UNASSIGNED_OCCUPATION
+        self.occupation_id.is_empty()
+            || self.occupation_id == UNASSIGNED_OCCUPATION
+            || self.occupation_stage == OccupationStage::Unassigned
+    }
+
+    /// True when profile holds at least `min_rank` in `skill_id`.
+    pub fn has_skill_at(&self, skill_id: &str, min_rank: Rank) -> bool {
+        self.skill_ranks
+            .get(skill_id)
+            .copied()
+            .map(|r| r >= min_rank)
+            .unwrap_or(false)
     }
 }
 

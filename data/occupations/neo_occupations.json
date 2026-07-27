@@ -8,6 +8,9 @@
       "skill_animal_domestication",
       "skill_root_digger"
     ],
+    "apprentice_skill_ids": [
+      "skill_early_plant_cultivation"
+    ],
     "historical": "Multi-skilled caretaker of wild crops and beasts in early villages, combining sowing, herding, and digging to create food surpluses for communal sharing.",
     "tags": ["generalist", "food", "laborer"],
     "category_code": "11",

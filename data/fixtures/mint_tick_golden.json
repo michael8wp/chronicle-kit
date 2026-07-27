@@ -14,6 +14,7 @@
     "profile": {
       "era_id": "NEO",
       "occupation_id": "job_shelter_builder",
+      "occupation_stage": "qualified",
       "skill_ids": [
         "skill_clay_and_earth_working",
         "skill_earthen_shelter_building",

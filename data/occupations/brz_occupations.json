@@ -6,6 +6,12 @@
     "skill_ids": [
       "skill_bronze_weapon_smithing"
     ],
+    "apprentice_skill_ids": [
+      "skill_copper_smelting"
+    ],
+    "requires_context_tech": [
+      "tech_copper_smelting"
+    ],
     "historical": "Workshop specialist who alloys, casts, and finishes bronze tools and weapons for a town or palace economy.",
     "tags": [
       "craft",

@@ -92,8 +92,10 @@
 | Full market prices/inventory sim | Host (or later); library = competence + tech climate |
 | Skill **growth** / rank-up from use | **Implemented** (`practice_skill`, `GrowthConfig`) |
 | Unassigned mint + learn/mentor path | **Implemented** |
-| Context-gated occupations / NPC retrain | **Next preferred** library work |
-| Player push tech → NPCs unlock advanced jobs | Partial: learn fills tech; job gates still next |
+| Occupation stages (apprentice → qualified) | **Implemented** (`enter_apprentice`, `advance_occupation`) |
+| Context-gated jobs | Partial: `requires_context_tech` on occupations + career APIs |
+| Resources / currency / craft / era transition | **Plan Phase 2–4** — next library work |
+| Player push tech → NPCs unlock advanced jobs | Learn + career stages; economy health next |
 
 ---
 
@@ -109,12 +111,13 @@ User preference (latest):
 
 **Suggested implement order when coding resumes:**
 
-1. ~~Skill **growth** from practice~~ **done**.  
-2. ~~Unassigned mint + learn/mentor tech path~~ **done**.  
-3. Occupation **requires_context_tech** (or similar) + eligibility helpers.  
-4. NPC **adopt/retrain** occupation when gates + skills allow.  
-5. DevUI is **good enough** (optional job-gate hooks later).  
-6. Combat resolve — still later.
+1. ~~Skill growth / unassigned learn / career stages~~ **done**.  
+2. **Phase 2:** resources + default currency.  
+3. **Phase 3:** craft recipes / commission.  
+4. **Phase 4:** economy_health + era_transition_readiness (pop + jobs + tech).  
+5. Host integration docs + goldens.  
+6. Content to pre-industrial only after logic DoD.  
+7. Combat / FFI deferred.
 
 ---
 

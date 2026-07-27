@@ -474,6 +474,7 @@ mod tests {
         Profile {
             era_id: "NEO".into(),
             occupation_id: "job_test".into(),
+            occupation_stage: era_skills::OccupationStage::Qualified,
             skill_ids,
             skill_ranks,
             skill_last_used: BTreeMap::new(),

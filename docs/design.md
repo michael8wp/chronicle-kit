@@ -1632,6 +1632,26 @@ context.tech_flags = derive_tech_flags(pack, population, 0.80)
 
 Blank arrivals + mentorship is how **new PCs/NPCs round out** a tech the world still lacks at 80%, without minting everyone as a finished specialist.
 
+### Occupation career stages (apprentice → qualified)
+
+Jobs are not only mint packages. Living profiles hold an [`OccupationStage`]:
+
+| Stage | Meaning |
+|-------|---------|
+| `Unassigned` | No title (blank mint or left a role) |
+| `Apprentice` | Core subset (`apprentice_skill_ids`, else first full skill) + optional `requires_context_tech` |
+| `Qualified` | Full `skill_ids` package (host display: journeyman or job title) |
+
+```text
+enter_apprentice(pack, profile, job_id, context.tech_flags)
+  → Apprentice, or Qualified if full package already held
+advance_occupation(pack, profile, context.tech_flags)
+  → Qualified when remaining full skills present
+eligible_occupations(pack, profile, era, context.tech_flags)
+```
+
+Occupational **mint** still grants the full package and starts at **Qualified**. Career APIs do not grant skills — learn/practice first.
+
 ### Skill atrophy and forgetting foundations
 
 Living profiles can **lose** skills that are not practiced. That feeds context: when enough people drop skills that unlocked T, `derive_tech_flags` removes T from the majority floor — the world server can **lose touch with foundations** while still-used modern skills continue.

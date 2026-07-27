@@ -18,7 +18,18 @@
     "skill_ids": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "pattern": "^skill_[a-z0-9_]+$" }
+      "items": { "type": "string", "pattern": "^skill_[a-z0-9_]+$" },
+      "description": "Full package for Qualified stage (and mint core)"
+    },
+    "apprentice_skill_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^skill_[a-z0-9_]+$" },
+      "description": "Core subset for Apprentice entry; omit to default to first skill_ids entry"
+    },
+    "requires_context_tech": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Majority-floor tech flags required to hold this job"
     },
     "historical": { "type": "string", "minLength": 1 },
     "tags": {

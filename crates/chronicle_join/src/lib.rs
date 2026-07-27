@@ -24,6 +24,12 @@ pub use food::{resolve_food, FoodDef, FoodEffects, FoodPack};
 pub use spawn::{spawn, ActionAllowList, SpawnConfig, Spawned, FOOD_SKILLS};
 pub use template::{BodyTemplate, BodyTemplatePack, MinMax, RateMultipliers, StartingRanges};
 
+// Career helpers (re-export) — pass `context.tech_flags` as the tech set.
+pub use era_skills::{
+    advance_occupation, can_advance_occupation, can_enter_apprentice, eligible_occupations,
+    enter_apprentice, leave_occupation, CareerError, OccupationStage,
+};
+
 /// Crate version (workspace).
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 

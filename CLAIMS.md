@@ -24,6 +24,9 @@
 | S7 | `era_skills::mint_with_heritage` applies optional submerged [`Heritage`] bias (affinity, rank floors, tag bias); `derive_heritage` / `simulate_lineage` build bias without cloning full skill lists |
 | S8 | `vital_graph` supports continuous **ongoing effects** on the same `apply`/`tick` path as instant actions (no battle/out-of-battle mode split) |
 | S9 | Content pack includes closed-world **NEO** and first post-NEO era **BRZ** (Bronze) skills/occupations plus matching context samples |
+| S11 | Unassigned mint (`MintConstraints.unassigned`) yields empty skill sheet; `learn_skill` / tech-path mentors add skills when prereqs (and optional mentor) allow |
+| S12 | `practice_skill` promotes ranks Basic→Intermediate→Advanced; atrophy demotes/drops idle skills |
+| S13 | Occupation **career stages**: enter apprentice on core skill subset (+ optional context tech); advance to Qualified when full job package is held |
 
 ## X — Forbidden product claims
 

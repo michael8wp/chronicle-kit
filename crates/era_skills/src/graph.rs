@@ -20,6 +20,14 @@ pub(crate) fn check_closed_world(
                 });
             }
         }
+        for sid in &job.apprentice_skill_ids {
+            if !skill_ids.contains(sid.as_str()) {
+                return Err(ContentError::UnknownSkill {
+                    id: sid.clone(),
+                    context: format!("occupation `{job_id}` apprentice_skill_ids"),
+                });
+            }
+        }
     }
 
     for (sid, skill) in skills {

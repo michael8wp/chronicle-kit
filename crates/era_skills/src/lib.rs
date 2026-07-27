@@ -9,6 +9,7 @@
 #![deny(missing_docs)]
 
 mod atrophy;
+mod career;
 mod content;
 mod error;
 mod graph;
@@ -21,6 +22,11 @@ mod types;
 pub use atrophy::{
     atrophy_population, atrophy_unused_skills, record_skill_use, AtrophyConfig, AtrophyEvent,
     DEFAULT_ATROPHY_IDLE_TICKS,
+};
+pub use career::{
+    advance_occupation, can_advance_occupation, can_enter_apprentice, eligible_occupations,
+    enter_apprentice, leave_occupation, missing_context_tech, missing_skills, CareerError,
+    CAREER_MIN_RANK,
 };
 pub use content::{workspace_data_dir, ContentPack};
 pub use error::{ContentError, LearnError, MintError};
@@ -41,8 +47,8 @@ pub use learn::{
 pub use mint::{mint, mint_with_heritage};
 pub use types::{
     ContentProvenance, EraRecord, Heritage, HeritageProvenance, MintConstraints, OccupationRecord,
-    PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints, SkillRecord,
-    UNASSIGNED_OCCUPATION,
+    OccupationStage, PackMeta, Profile, ProfileProvenance, Progression, Rank, SimulationHints,
+    SkillRecord, UNASSIGNED_OCCUPATION,
 };
 
 /// Crate version (workspace).

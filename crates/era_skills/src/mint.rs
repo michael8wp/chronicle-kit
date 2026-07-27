@@ -9,7 +9,8 @@
 use crate::content::ContentPack;
 use crate::error::MintError;
 use crate::types::{
-    Heritage, MintConstraints, Profile, ProfileProvenance, Rank, UNASSIGNED_OCCUPATION,
+    Heritage, MintConstraints, OccupationStage, Profile, ProfileProvenance, Rank,
+    UNASSIGNED_OCCUPATION,
 };
 use rand::Rng;
 use rand_chacha::rand_core::SeedableRng;
@@ -70,6 +71,7 @@ pub fn mint_with_heritage(
         return Ok(Profile {
             era_id: era_id.to_string(),
             occupation_id: UNASSIGNED_OCCUPATION.into(),
+            occupation_stage: OccupationStage::Unassigned,
             skill_ids: Vec::new(),
             skill_ranks: BTreeMap::new(),
             skill_last_used: BTreeMap::new(),
@@ -189,6 +191,8 @@ pub fn mint_with_heritage(
     Ok(Profile {
         era_id: era_id.to_string(),
         occupation_id: occ.id.clone(),
+        // Occupational mint grants the full package → titled specialist.
+        occupation_stage: OccupationStage::Qualified,
         skill_ids,
         skill_ranks,
         skill_last_used: BTreeMap::new(),
