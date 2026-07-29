@@ -4,8 +4,8 @@
 //! **labor health / era transition**, **animal ecosystems** (PVE densities),
 //! **skill documents** (quality / forge / archive §7), **community defense**,
 //! **standing/cohesion**, **governance**, **world snapshot** (+ extensions v1),
-//! **inventory bags**, **calendar**, **place graph**, **contracts**, and
-//! **people-conflict** hooks.
+//! **inventory bags**, **calendar**, **place graph**, **contracts**,
+//! **people-conflict** hooks, and **persona anchors** (generator-agnostic).
 //! See workspace design: mint → spawn → apply → tick → economy loops.
 
 #![deny(missing_docs)]
@@ -28,6 +28,7 @@ mod inventory;
 mod items;
 mod knowledge;
 mod labor;
+mod persona;
 mod resources;
 mod snapshot;
 mod social;
@@ -105,6 +106,9 @@ pub use knowledge::{
 };
 pub use labor::{
     count_matching, economy_health, era_transition_readiness, EconomyGap, EconomyReport,
+};
+pub use persona::{
+    plan_npc_spawn, HostNpc, NpcMintKind, NpcSpawnPlan, NpcSpawnRequest, PersonaAnchors,
 };
 pub use place::{
     ensure_place, PlaceEdge, PlaceEdgeKind, PlaceGraph, PlaceKind, PlaceNode, PlacePath,

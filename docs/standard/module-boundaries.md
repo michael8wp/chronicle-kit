@@ -36,6 +36,7 @@ SoR is about **truth ownership**, not about keeping the product small.
 | Body channels now | **Sim authority** holding `BodyState` | Host schedules apply/tick |
 | Place topology, bags, contracts, feuds, docs… | **Sim authority** module books when enabled | Optional books are still single-writer |
 | Art, dialogue, weapon feel, quest graphs | **Host** | Never kit Core |
+| Personality geometry / trait duals (PDS, etc.) | **Host or sibling generator** writing optional [persona anchors](./persona-anchors-v1.md) | Kit stores anchors only; never depends on PDS |
 | Login / billing / anti-cheat | **Platform** | Never kit |
 
 ### Dual-SoR anti-patterns (do not ship)

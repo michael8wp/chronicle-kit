@@ -33,6 +33,7 @@ Games that speak chronicle-kit can share **who a person is at work in a society*
 | **Contracts** | Optional | debt / delivery / tribute obligations + fulfill/breach |
 | **People-conflict** | Optional | host-reported incidents, standing/cohesion fallout, feuds |
 | **Information / truth (§7)** | Optional | document quality, archive access, forge/inspect |
+| **Persona anchors** | Optional | generator-agnostic personality socket; host/PDS fill; kit does not interpret |
 | **Eras** | Reference packs | NEO → BRZ → **IRN** (Iron Age); further eras stubbed |
 
 ## Documents
@@ -40,6 +41,7 @@ Games that speak chronicle-kit can share **who a person is at work in a society*
 | Doc | Role |
 |-----|------|
 | [module-boundaries.md](./module-boundaries.md) | **Normative rings, SoR, seams, non-breaking growth** — read before new modules |
+| [persona-anchors-v1.md](./persona-anchors-v1.md) | Generic persona socket + NPC spawn sequence (PDS-agnostic) |
 | [positioning.md](./positioning.md) | What we standardize / refuse |
 | [passport-v1.md](./passport-v1.md) | Normative identity + residency |
 | [vocabulary-v1.md](./vocabulary-v1.md) | Id registry rules |
