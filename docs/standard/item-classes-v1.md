@@ -35,10 +35,12 @@ Game A imports claim
 ## Future fantasy / modern without breaking historical
 
 ```text
-domain=historical   // default NEO/BRZ packs
+domain=historical   // default NEO/BRZ/IRN packs (see open debate below)
 domain=fantasy      // e.g. enchanted_blade — only fantasy hosts load
 domain=modern       // e.g. steel_sword, printed_book — industrial+ hosts
 ```
+
+**Open debate (not a rename yet):** whether `historical` should become something like `human` (species/lineage lens) vs staying timeline-flavored. Do not rename blindly — ids and packs already use `historical`.
 
 - Same **kind** taxonomy everywhere.  
 - New eras add ids; they don’t rewrite `bronze_spear`.  

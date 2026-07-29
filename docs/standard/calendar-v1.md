@@ -1,6 +1,6 @@
 # Calendar v1 — civil time + seasonal sim
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

@@ -28,7 +28,7 @@ A **Chronicle Passport** is the portable document for cross-host and future lobb
 
 | Field | Semantics |
 |-------|-----------|
-| `era_id` | Content lens at mint (not global world unlock) |
+| `era_id` | Content lens at mint (not global world unlock). **Open debate:** rename system-wide to `pack_id` (or dual fields) if multi-pack eras need clearer naming — not changed yet. |
 | `occupation_id` | Empty string = unassigned / unemployed |
 | `occupation_stage` | `unassigned` \| `apprentice` \| `qualified` |
 | `skill_ids` / `skill_ranks` | Competence graph |

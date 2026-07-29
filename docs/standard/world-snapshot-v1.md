@@ -4,7 +4,7 @@
 
 | Topic | Decision |
 |-------|----------|
-| Goal | **Multiplayer authority dump** (resume sim, not only passport) |
+| Goal | **Authority dump** for resume (design around multiplayer first; single-player is a scale-down of the same shape, not a separate format) |
 | Versioning | **`world_snapshot_schema_version: 1`** + **`content_version`** (agent choice: both required when host enforces pack match) |
 | Actor key | **`profile.seed` + content_version** (`actor_key`) |
 | Core payload | **Profiles + bodies + active community** (+ world_tick, era, focus, seed counters) |
