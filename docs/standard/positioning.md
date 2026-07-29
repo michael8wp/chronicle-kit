@@ -4,6 +4,8 @@
 
 chronicle-kit is a **non-visual rules layer** for open-world and MMO-able hosts: portable **competence**, **local community climate**, and optional **generative economy** math. Hosts keep brand identity (art, dialogue, maps, netcode).
 
+**Composition:** modules are optional rings around Core — see [module-boundaries.md](./module-boundaries.md). Flagship may enable all; no title must.
+
 ## We standardize
 
 1. **Passport** — skills, ranks, career stage, heritage bias inputs, community memberships (resident/traveler), content_version.  

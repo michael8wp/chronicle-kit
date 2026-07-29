@@ -137,7 +137,9 @@ Host owns art/UI/presentation; library owns identity, skills, local climate, bod
 
 ### Platform path
 
-Platform gap chain through §7 is **landed**. Content polish **0.5.1** + **Snapshot extensions v1** shipped. Further work is optional content/docs or a thin MVP host.
+Platform gap chain through §7 is **landed**. Content polish **0.5.1** + **Snapshot extensions v1** shipped.  
+
+**Module boundaries:** `docs/standard/module-boundaries.md` (normative rings, SoR, climate ≠ body ≠ combat seams, add-module checklist).
 
 ---
 

@@ -39,6 +39,7 @@ Games that speak chronicle-kit can share **who a person is at work in a society*
 
 | Doc | Role |
 |-----|------|
+| [module-boundaries.md](./module-boundaries.md) | **Normative rings, SoR, seams, non-breaking growth** — read before new modules |
 | [positioning.md](./positioning.md) | What we standardize / refuse |
 | [passport-v1.md](./passport-v1.md) | Normative identity + residency |
 | [vocabulary-v1.md](./vocabulary-v1.md) | Id registry rules |
