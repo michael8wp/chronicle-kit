@@ -2,7 +2,7 @@
 
 **Not** multipass PvP. **Not** a crime/justice sim. Host combat (XR/desktop) still owns body damage; the kit records **social consequences**.
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

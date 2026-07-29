@@ -14,7 +14,7 @@ Authority-local map of **places** and **travel links**. Keeps place ids aligned 
 
 **Unchanged:** climate derive, residency, treasury still key by the same string. Snapshot still carries `active_community_id` (not the full graph in v1 core). Cross-server join / empire rules stay in [place-authority-v1](./place-authority-v1.md).
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

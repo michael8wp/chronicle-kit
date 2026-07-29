@@ -2,7 +2,7 @@
 
 First cut of the **information / truth** platform gap. Builds on existing skill documents (scroll / tablet / book).
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

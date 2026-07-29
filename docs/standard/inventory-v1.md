@@ -2,7 +2,7 @@
 
 Portable **item-class stacks** with provenance. Not shop UI, not bulk stockpile.
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

@@ -1,6 +1,6 @@
 # World Snapshot v1 — authority-oriented dump
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

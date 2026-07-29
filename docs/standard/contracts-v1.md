@@ -2,7 +2,7 @@
 
 Not quest dialogue. Not a full legal system. Portable **who owes what by when**, with optional kit-side asset transfer on fulfill.
 
-## Interview locks
+## Normative decisions
 
 | Topic | Decision |
 |-------|----------|

@@ -2,7 +2,7 @@
 
 How **place ids** relate to **server choice** when a player joins. chronicle-kit does not run matchmaking; hosts do. The kit only needs stable **place** strings and optional **authority** metadata on snapshots.
 
-## Interview locks
+## Normative decisions
 
 | # | Topic | Decision |
 |---|--------|----------|
