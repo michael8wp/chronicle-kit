@@ -28,7 +28,7 @@ Non-visual **continuous sim middleware** for open-world / MMO-able hosts.
 | **`897b0e7`** | **module-boundaries.md** normative rings + seams + add-module checklist |
 | **`c8adbaf`** | **persona anchors** + NPC spawn plan types; `persona-anchors-v1.md` |
 | **`f906463`** | compact SESSION_CONTEXT differential |
-| **`a8feff0`** | **feat(0.5.2):** occupation influence (mild BRZ+ place prior; NEO off) |
+| **`5c22150`** | **feat(0.5.2):** occupation influence (mild BRZ+ place prior; NEO off) |
 
 Working tree should be **clean** on `master`…`origin/master` after pull.
 
