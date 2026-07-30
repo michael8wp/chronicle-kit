@@ -3,8 +3,14 @@
     "id": "res_grain",
     "name": "Grain",
     "era_introduced": "NEO",
-    "tags": ["food", "crop"],
-    "biome_tags": ["grassy_plain", "river_valley", "general"],
+    "tags": [
+      "food",
+      "crop"
+    ],
+    "biome_tags": [
+      "grassy_plain",
+      "river_valley"
+    ],
     "baseline_abundance": 1.2,
     "description": "Stored cereal or wild seed bulk for food and seed."
   },
@@ -12,8 +18,14 @@
     "id": "res_timber",
     "name": "Timber",
     "era_introduced": "NEO",
-    "tags": ["wood", "building"],
-    "biome_tags": ["woodland", "mountain", "river_valley"],
+    "tags": [
+      "wood",
+      "building"
+    ],
+    "biome_tags": [
+      "woodland",
+      "mountain"
+    ],
     "baseline_abundance": 1.0,
     "description": "Worked wood and poles for frames and fuel."
   },
@@ -21,8 +33,14 @@
     "id": "res_clay",
     "name": "Clay",
     "era_introduced": "NEO",
-    "tags": ["earth", "craft"],
-    "biome_tags": ["river_valley", "grassy_plain", "general"],
+    "tags": [
+      "earth",
+      "craft"
+    ],
+    "biome_tags": [
+      "river_valley",
+      "grassy_plain"
+    ],
     "baseline_abundance": 1.1,
     "description": "Plastic earth for vessels, daub, and hearths."
   },
@@ -30,8 +48,13 @@
     "id": "res_fiber",
     "name": "Plant Fiber",
     "era_introduced": "NEO",
-    "tags": ["textile"],
-    "biome_tags": ["grassy_plain", "river_valley", "general"],
+    "tags": [
+      "textile"
+    ],
+    "biome_tags": [
+      "grassy_plain",
+      "river_valley"
+    ],
     "baseline_abundance": 0.9,
     "description": "Bast and grass fiber for cordage and early cloth."
   },
@@ -39,8 +62,13 @@
     "id": "res_hide",
     "name": "Hide",
     "era_introduced": "NEO",
-    "tags": ["animal"],
-    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "tags": [
+      "animal"
+    ],
+    "biome_tags": [
+      "grassy_plain",
+      "woodland"
+    ],
     "baseline_abundance": 0.8,
     "description": "Skins for leather and warm coverings. Tracks wildlife dens loosely."
   },
@@ -48,8 +76,13 @@
     "id": "res_stone",
     "name": "Workable Stone",
     "era_introduced": "NEO",
-    "tags": ["lithic"],
-    "biome_tags": ["mountain", "river_valley", "general"],
+    "tags": [
+      "lithic"
+    ],
+    "biome_tags": [
+      "mountain",
+      "river_valley"
+    ],
     "baseline_abundance": 1.0,
     "description": "Flint and ground stone stock."
   },
@@ -57,8 +90,14 @@
     "id": "res_carcass_small",
     "name": "Small game carcass",
     "era_introduced": "NEO",
-    "tags": ["animal", "raw"],
-    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "tags": [
+      "animal",
+      "raw"
+    ],
+    "biome_tags": [
+      "woodland",
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.7,
     "description": "Whole small-game body ready for butchery."
   },
@@ -66,8 +105,14 @@
     "id": "res_raw_meat",
     "name": "Raw meat",
     "era_introduced": "NEO",
-    "tags": ["animal", "food"],
-    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "tags": [
+      "animal",
+      "food"
+    ],
+    "biome_tags": [
+      "woodland",
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.6,
     "description": "Fresh cut meat before drying or cooking."
   },
@@ -75,8 +120,14 @@
     "id": "res_sinew",
     "name": "Sinew",
     "era_introduced": "NEO",
-    "tags": ["animal", "fiber"],
-    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "tags": [
+      "animal",
+      "fiber"
+    ],
+    "biome_tags": [
+      "woodland",
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.5,
     "description": "Tendon fibers for cordage and bindings."
   },
@@ -84,8 +135,13 @@
     "id": "res_bone_raw",
     "name": "Raw bone",
     "era_introduced": "NEO",
-    "tags": ["animal"],
-    "biome_tags": ["grassy_plain", "woodland", "general"],
+    "tags": [
+      "animal"
+    ],
+    "biome_tags": [
+      "woodland",
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.55,
     "description": "Bone stock for tools and points."
   },
@@ -93,8 +149,13 @@
     "id": "res_milk",
     "name": "Fresh milk",
     "era_introduced": "NEO",
-    "tags": ["animal", "food"],
-    "biome_tags": ["grassy_plain", "general"],
+    "tags": [
+      "animal",
+      "food"
+    ],
+    "biome_tags": [
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.5,
     "description": "Milk from early domestic herds."
   },
@@ -102,8 +163,14 @@
     "id": "res_wool",
     "name": "Raw wool",
     "era_introduced": "NEO",
-    "tags": ["animal", "fiber"],
-    "biome_tags": ["grassy_plain", "mountain", "general"],
+    "tags": [
+      "animal",
+      "fiber"
+    ],
+    "biome_tags": [
+      "grassy_plain",
+      "mountain"
+    ],
     "baseline_abundance": 0.45,
     "description": "Sheared fiber before spinning or felting."
   },
@@ -111,8 +178,13 @@
     "id": "res_reed",
     "name": "Reeds",
     "era_introduced": "NEO",
-    "tags": ["plant", "building"],
-    "biome_tags": ["river_valley"],
+    "tags": [
+      "plant",
+      "building"
+    ],
+    "biome_tags": [
+      "river_valley"
+    ],
     "baseline_abundance": 0.9,
     "description": "River reeds for thatch and mats."
   },
@@ -120,8 +192,13 @@
     "id": "res_fish",
     "name": "Fresh fish",
     "era_introduced": "NEO",
-    "tags": ["animal", "food"],
-    "biome_tags": ["river_valley"],
+    "tags": [
+      "animal",
+      "food"
+    ],
+    "biome_tags": [
+      "river_valley"
+    ],
     "baseline_abundance": 0.55,
     "description": "Shore-caught fish before drying."
   },
@@ -129,8 +206,15 @@
     "id": "res_carcass_large",
     "name": "Large game carcass",
     "era_introduced": "NEO",
-    "tags": ["animal", "raw", "big_game"],
-    "biome_tags": ["woodland", "grassy_plain", "river_valley"],
+    "tags": [
+      "animal",
+      "raw",
+      "big_game"
+    ],
+    "biome_tags": [
+      "woodland",
+      "grassy_plain"
+    ],
     "baseline_abundance": 0.35,
     "description": "Whole large-game body for butchery and hide work."
   },
@@ -138,8 +222,13 @@
     "id": "res_blank_scroll",
     "name": "Blank scroll",
     "era_introduced": "NEO",
-    "tags": ["record", "media"],
-    "biome_tags": ["general"],
+    "tags": [
+      "record",
+      "media"
+    ],
+    "biome_tags": [
+      "general"
+    ],
     "baseline_abundance": 0.2,
     "description": "Prepared hide or bark strip ready to receive skill marks. NEO has scrolls, not libraries."
   },
@@ -147,8 +236,14 @@
     "id": "res_blank_tablet",
     "name": "Blank clay tablet",
     "era_introduced": "BRZ",
-    "tags": ["record", "media", "clay"],
-    "biome_tags": ["river_valley", "general"],
+    "tags": [
+      "record",
+      "media",
+      "clay"
+    ],
+    "biome_tags": [
+      "river_valley"
+    ],
     "baseline_abundance": 0.25,
     "description": "Soft clay slab ready for early writing. Stored in storehouses/archives, not modern libraries."
   }

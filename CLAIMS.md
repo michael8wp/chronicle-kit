@@ -52,6 +52,7 @@
 | S37 | **People-conflict v1**: host-reported harm/theft/breach/insult; standing+cohesion fallout; feuds; no kit PvP damage; sandbox `conflict` |
 | S38 | **§7 information/truth v1**: document quality; archive deposit/withdraw + standing gate; forge + inspect; study legibility; sandbox `forge` / `inspect` / `archive deposit` |
 | S39 | **Content 0.5.1 + Snapshot extensions v1**: IRN animals; water/meat/milk foods; typed `extensions` (stocks, places, contracts, conflicts, archive, social, dens, …) |
+| S40 | **Occupation influence layer**: place prior via `resource_affinity` × intensity; **NEO intensity 0** (no place job-weight; more people than differentiated jobs); BRZ+ base **0.3**, leadership amplifies (BRZ 0.5 / IRN 0.7 / CLA+ 0.85) without gating; Core optional weight map; join `mint_background_with_influence`; content 0.5.2; sandbox influence commands; `occupation-influence-v1.md` |
 
 ## Preferred one-liner
 

@@ -71,7 +71,7 @@ pub struct SkillRecord {
 }
 
 /// An occupation / job that references skills.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct OccupationRecord {
     /// Stable id (`job_*`).
     pub id: String,
@@ -92,6 +92,12 @@ pub struct OccupationRecord {
     /// Item classes this job typically uses or produces (`grain`, `bronze_spear`, …).
     #[serde(default)]
     pub typical_item_classes: Vec<String>,
+    /// Optional generative resource affinities (`res_*` → relative preference ≥ 0).
+    ///
+    /// Empty map → place-neutral weight 1.0 when computing occupation influence.
+    /// Affinity keys are closed-world against the resource pack (content CI).
+    #[serde(default)]
+    pub resource_affinity: BTreeMap<String, f64>,
     /// Short historical framing.
     pub historical: String,
     /// Tags (laborer, food, …).

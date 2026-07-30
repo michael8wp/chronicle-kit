@@ -36,9 +36,14 @@ mod spawn;
 mod template;
 
 pub use balance::{
-    audit_biome_economy, biome_match_score, effective_abundance, era_transition_readiness_scaled,
+    apply_influence_intensity, audit_biome_economy, biome_match_score, effective_abundance,
+    era_transition_readiness_scaled, influence_intensity_for_era, mint_background_with_influence,
+    occupation_influence_weights, occupation_place_signal, occupation_place_weight,
     place_richness_index, scale_transition_resource_floors, seed_stocks_for_biomes,
     suggested_levy_from_private, suggested_tribute, BiomeEconomyAudit, DEFAULT_LEVY_FRACTION,
+    INFLUENCE_INTENSITY_BASE, INFLUENCE_INTENSITY_LEADERSHIP_BRZ,
+    INFLUENCE_INTENSITY_LEADERSHIP_CLA_PLUS, INFLUENCE_INTENSITY_LEADERSHIP_IRN,
+    OCCUPATION_INFLUENCE_FLOOR,
 };
 pub use calendar::{
     active_festivals, civil_date, format_civil_date, levy_season_scale, scale_for_crop,

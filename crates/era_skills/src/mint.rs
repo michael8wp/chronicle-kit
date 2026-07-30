@@ -88,6 +88,23 @@ pub fn mint_background(
     mint(pack, era_id, seed, &c)
 }
 
+/// Background occupational mint with an optional place-influence weight map.
+///
+/// `occupation_weights` keys are occupation ids; missing keys default to 1.0.
+/// Absence of the map (or all-neutral weights) preserves uniform / heritage-only pick.
+/// Compose with heritage via multiply: `final_w = heritage_w × place_w`.
+pub fn mint_background_weighted(
+    pack: &ContentPack,
+    era_id: &str,
+    seed: u64,
+    constraints: &MintConstraints,
+    occupation_weights: Option<&BTreeMap<String, f64>>,
+) -> Result<Profile, MintError> {
+    let mut c = constraints.clone();
+    c.unassigned = false;
+    mint_with_heritage_and_weights(pack, era_id, seed, &c, None, occupation_weights)
+}
+
 /// Mint a [`Profile`], optionally applying submerged [`Heritage`] bias.
 ///
 /// Normative algorithm: design doc § mint + heritage. Occupation pick is uniform
@@ -99,6 +116,21 @@ pub fn mint_with_heritage(
     seed: u64,
     constraints: &MintConstraints,
     heritage: Option<&Heritage>,
+) -> Result<Profile, MintError> {
+    mint_with_heritage_and_weights(pack, era_id, seed, constraints, heritage, None)
+}
+
+/// Mint with optional heritage bias and optional external occupation weights.
+///
+/// External weights are place/resource priors supplied by the host or join layer
+/// (see `occupation_influence_weights` in `chronicle_join`). Core never computes them.
+pub fn mint_with_heritage_and_weights(
+    pack: &ContentPack,
+    era_id: &str,
+    seed: u64,
+    constraints: &MintConstraints,
+    heritage: Option<&Heritage>,
+    occupation_weights: Option<&BTreeMap<String, f64>>,
 ) -> Result<Profile, MintError> {
     let strength = heritage.map(|h| h.strength_clamped()).unwrap_or(0.0);
     let heritage = heritage.filter(|h| !h.is_inert());
@@ -178,9 +210,15 @@ pub fn mint_with_heritage(
         });
     }
 
-    // 3. pick occupation (uniform, or tag-biased when heritage present)
+    // 3. pick occupation (uniform, heritage tag bias, and/or external place weights)
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
-    let idx = pick_occupation_index(&eligible, heritage, strength, &mut rng);
+    let idx = pick_occupation_index(
+        &eligible,
+        heritage,
+        strength,
+        occupation_weights,
+        &mut rng,
+    );
     let occ = eligible[idx];
 
     // 4. core skill closure
@@ -269,29 +307,47 @@ fn pick_occupation_index(
     eligible: &[&crate::types::OccupationRecord],
     heritage: Option<&Heritage>,
     strength: f64,
+    occupation_weights: Option<&BTreeMap<String, f64>>,
     rng: &mut ChaCha8Rng,
 ) -> usize {
     if eligible.len() == 1 {
         return 0;
     }
-    let Some(h) = heritage else {
-        return rng.gen_range(0..eligible.len());
-    };
-    if h.tag_bias.is_empty() || strength == 0.0 {
+
+    let use_heritage = heritage
+        .map(|h| !h.tag_bias.is_empty() && strength > 0.0)
+        .unwrap_or(false);
+    // Any non-empty map engages place weights (missing ids default to 1.0).
+    let use_place = occupation_weights.map(|m| !m.is_empty()).unwrap_or(false);
+
+    if !use_heritage && !use_place {
         return rng.gen_range(0..eligible.len());
     }
 
     let mut weights: Vec<(usize, f64)> = Vec::with_capacity(eligible.len());
     for (i, occ) in eligible.iter().enumerate() {
-        let mut w = 1.0_f64;
-        for tag in &occ.tags {
-            if let Some(b) = h.tag_bias.get(tag) {
-                if b.is_finite() && *b > 0.0 {
-                    w += *b * strength;
+        let mut heritage_w = 1.0_f64;
+        if use_heritage {
+            if let Some(h) = heritage {
+                for tag in &occ.tags {
+                    if let Some(b) = h.tag_bias.get(tag) {
+                        if b.is_finite() && *b > 0.0 {
+                            heritage_w += *b * strength;
+                        }
+                    }
                 }
             }
         }
-        weights.push((i, w));
+        let place_w = occupation_weights
+            .and_then(|m| m.get(&occ.id).copied())
+            .filter(|w| w.is_finite() && *w >= 0.0)
+            .unwrap_or(1.0);
+        let w = (heritage_w * place_w).max(0.0);
+        weights.push((i, if w > 0.0 { w } else { 0.0 }));
+    }
+    // If all weights collapsed to zero, fall back to uniform.
+    if weights.iter().all(|(_, w)| *w <= 0.0) {
+        return rng.gen_range(0..eligible.len());
     }
     let pool: Vec<(String, f64)> = weights
         .iter()
@@ -564,6 +620,29 @@ mod tests {
         let c = MintConstraints::default();
         let a = mint(&p, "NEO", 42, &c).unwrap();
         let b = mint_with_heritage(&p, "NEO", 42, &c, None).unwrap();
+        assert_eq!(a, b);
+    }
+
+    #[test]
+    fn mint_external_weights_force_single_job() {
+        let p = pack();
+        let c = MintConstraints::default();
+        let mut weights = BTreeMap::new();
+        // Near-zero for everyone we list; heavy on shelter builder.
+        for id in p.occupation_ids_for_era("NEO") {
+            weights.insert(id.to_string(), 0.0001);
+        }
+        weights.insert("job_shelter_builder".into(), 1000.0);
+        let profile = mint_background_weighted(&p, "NEO", 7, &c, Some(&weights)).unwrap();
+        assert_eq!(profile.occupation_id, "job_shelter_builder");
+    }
+
+    #[test]
+    fn mint_without_weight_map_matches_background() {
+        let p = pack();
+        let c = MintConstraints::default();
+        let a = mint_background(&p, "NEO", 11, &c).unwrap();
+        let b = mint_background_weighted(&p, "NEO", 11, &c, None).unwrap();
         assert_eq!(a, b);
     }
 

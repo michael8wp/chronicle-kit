@@ -8,7 +8,7 @@
     "food_id": "",
     "take_damage_amount": 10.0,
     "tick_count": 10,
-    "content_version": "0.5.1"
+    "content_version": "0.5.2"
   },
   "expected": {
     "profile": {
@@ -40,11 +40,11 @@
       "community_memberships": {},
       "active_community_id": null,
       "seed": 42,
-      "content_version": "0.5.1",
+      "content_version": "0.5.2",
       "provenance": {
         "kind": "mint",
         "minted_at": null,
-        "content_version": "0.5.1"
+        "content_version": "0.5.2"
       }
     },
     "body_after": {

@@ -10,7 +10,8 @@ use chronicle_join::{
     era_transition_readiness, export_world_snapshot, find_crafters, format_civil_date,
     pack_snapshot_extensions, SnapshotExtensionsV1,
     harvest_yields, holdings_at_least, inscribe_skill, levy_resources, levy_season_scale,
-    withdraw_document,
+    influence_intensity_for_era, mint_background_with_influence, occupation_influence_weights,
+    withdraw_document, INFLUENCE_INTENSITY_BASE,
     list_community_holdings, load_world_snapshot_json, may_engage_species, primary_community_id,
     rank_seat_candidates, rank_seat_seek_targets, resolve_community_defense, resolve_food,
     reward_help, scale_yields_for_hunt, season_factors_at, seasonal_richness, seed_stocks_for_biomes,
@@ -34,8 +35,8 @@ use desktop_combat_host::{
 use era_skills::{
     advance_occupation, atrophy_unused_skills, enter_apprentice, export_passport,
     import_passport, learn_from_mentor_pass, learn_skill, mint_arrival, mint_background,
-    practice_skill, record_skill_use, tech_skill_path, AtrophyConfig, ContentPack, GrowthConfig,
-    LearnConfig, MintConstraints, Profile,
+    mint_background_weighted, practice_skill, record_skill_use, tech_skill_path, AtrophyConfig,
+    ContentPack, GrowthConfig, LearnConfig, MintConstraints, Profile,
 };
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -2430,6 +2431,173 @@ impl HostWorld {
         lines.join("\n")
     }
 
+    /// Dump occupation influence weights for current biomes / era (no mint).
+    ///
+    /// `leadership`: when true, use era leadership intensity (amplifier preview).
+    pub fn influence_report(&self, richness: f64, leadership: bool) -> String {
+        let intensity = influence_intensity_for_era(&self.era_id, leadership);
+        let occs: Vec<_> = self
+            .pack
+            .occupation_ids_for_era(&self.era_id)
+            .filter_map(|id| self.pack.get_occupation(id))
+            .collect();
+        let weights = occupation_influence_weights(
+            occs.iter().copied(),
+            &self.resources,
+            &self.biome_tags,
+            richness,
+            intensity,
+        );
+        let mut pairs: Vec<_> = weights.iter().collect();
+        pairs.sort_by(|a, b| b.1.partial_cmp(a.1).unwrap_or(std::cmp::Ordering::Equal));
+        let mut lines = vec![
+            format!(
+                "occupation influence era={} biomes={:?} richness={:.2} intensity={:.2} leadership={} ({} jobs)",
+                self.era_id,
+                self.biome_tags,
+                richness,
+                intensity,
+                leadership,
+                pairs.len()
+            ),
+            format!(
+                "curve: NEO=0 (no place job-weight) · base BRZ+={:.2} · lead BRZ={:.2} IRN={:.2} CLA+={:.2}",
+                INFLUENCE_INTENSITY_BASE,
+                chronicle_join::INFLUENCE_INTENSITY_LEADERSHIP_BRZ,
+                chronicle_join::INFLUENCE_INTENSITY_LEADERSHIP_IRN,
+                chronicle_join::INFLUENCE_INTENSITY_LEADERSHIP_CLA_PLUS
+            ),
+            "weights (desc):".into(),
+        ];
+        for (id, w) in &pairs {
+            let aff_n = self
+                .pack
+                .get_occupation(id)
+                .map(|o| o.resource_affinity.len())
+                .unwrap_or(0);
+            let tag = if aff_n == 0 { "neutral" } else { "affinity" };
+            lines.push(format!("  {id:36} {w:.4}  ({tag})"));
+        }
+        lines.push(
+            "tip: mint influence N [era] [r] [lead|base] — mild prior; lead amplifies only".into(),
+        );
+        lines.join("\n")
+    }
+
+    /// Histogram of N background mints under influence (does not add actors).
+    pub fn influence_sample(
+        &self,
+        n: usize,
+        era: &str,
+        richness: f64,
+        base_seed: u64,
+        leadership: bool,
+    ) -> Result<String, WorldError> {
+        if n == 0 {
+            return Err("influence sample N must be ≥ 1".into());
+        }
+        if self.pack.get_era(era).is_none() {
+            return Err(format!("unknown era `{era}`").into());
+        }
+        let intensity = influence_intensity_for_era(era, leadership);
+        let occs: Vec<_> = self
+            .pack
+            .occupation_ids_for_era(era)
+            .filter_map(|id| self.pack.get_occupation(id))
+            .collect();
+        let weights = occupation_influence_weights(
+            occs.iter().copied(),
+            &self.resources,
+            &self.biome_tags,
+            richness,
+            intensity,
+        );
+        let constraints = MintConstraints::default();
+        let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+        for i in 0..n {
+            let seed = base_seed.wrapping_add(i as u64);
+            let p = mint_background_weighted(
+                &self.pack,
+                era,
+                seed,
+                &constraints,
+                Some(&weights),
+            )
+            .map_err(|e| e.to_string())?;
+            *counts.entry(p.occupation_id).or_default() += 1;
+        }
+        let mut ranked: Vec<_> = counts.into_iter().collect();
+        ranked.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        let mut lines = vec![
+            format!(
+                "influence sample n={n} era={era} biomes={:?} richness={richness:.2} intensity={intensity:.2} leadership={leadership} base_seed={base_seed}",
+                self.biome_tags
+            ),
+            "occupation counts:".into(),
+        ];
+        for (id, c) in ranked.iter().take(16) {
+            let pct = 100.0 * (*c as f64) / (n as f64);
+            lines.push(format!("  {id:36} {c:4}  ({pct:5.1}%)"));
+        }
+        if ranked.len() > 16 {
+            lines.push(format!("  … {} more occupations", ranked.len() - 16));
+        }
+        lines.push(format!("distinct occupations: {}", ranked.len()));
+        Ok(lines.join("\n"))
+    }
+
+    /// Mint N background residents using place influence weights.
+    pub fn mint_influence_npcs(
+        &mut self,
+        n: usize,
+        era: &str,
+        richness: f64,
+        leadership: bool,
+    ) -> Result<String, WorldError> {
+        if n == 0 {
+            return Err("mint influence N must be ≥ 1".into());
+        }
+        if n > 100 {
+            return Err("mint influence N capped at 100 (use balance influence sample for large N)".into());
+        }
+        if self.pack.get_era(era).is_none() {
+            return Err(format!("unknown era `{era}`").into());
+        }
+        let intensity = influence_intensity_for_era(era, leadership);
+        let tick = self.tick;
+        let cid = self.community_id.clone();
+        let constraints = MintConstraints::default();
+        let mut lines = Vec::new();
+        for _ in 0..n {
+            let seed = self.alloc_seed();
+            let mut profile = mint_background_with_influence(
+                &self.pack,
+                &self.resources,
+                era,
+                seed,
+                &constraints,
+                &self.biome_tags,
+                richness,
+                intensity,
+            )
+            .map_err(|e| e.to_string())?;
+            profile.become_resident(&cid, Some(tick));
+            let job = profile.occupation_id.clone();
+            let label = format!("{job}_{seed}");
+            let idx = self.push_actor(label.clone(), profile, false)?;
+            lines.push(format!(
+                "actor[{idx}] {label} resident (influence i={intensity:.2})"
+            ));
+        }
+        self.rebalance_ecosystem();
+        self.rederive_climate();
+        self.push_log(format!(
+            "minted {n} influence residents era={era} intensity={intensity:.2} biomes={:?}",
+            self.biome_tags
+        ));
+        Ok(lines.join("\n"))
+    }
+
     /// Refill private stocks from biome seed (scales with richness, season crop, actor count).
     pub fn balance_seed(&mut self, richness: f64) -> String {
         let pop = (self.actors.len().max(1) as f64) * 0.5;
@@ -2844,6 +3012,7 @@ const COVERAGE: &str = r#"kit_sandbox × chronicle-kit coverage
 
 WIRED (exercise via commands)
   mint_arrival / mint_background / spawn     mint arrival|job|demo
+  occupation influence prior                 balance influence · sample · mint influence
   residency traveler→resident                settle · community
   derive_community_context + density         climate · density · community
   body apply/tick / eat / rest               tick · eat · rest · swing

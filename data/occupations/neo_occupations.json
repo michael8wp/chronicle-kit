@@ -45,7 +45,11 @@
       "generalist"
     ],
     "category_code": "11",
-    "subcategory_code": "06"
+    "subcategory_code": "06",
+    "resource_affinity": {
+      "res_grain": 1.8,
+      "res_clay": 0.6
+    }
   },
   {
     "id": "job_herd_follower",
@@ -70,7 +74,13 @@
       "hunter"
     ],
     "category_code": "11",
-    "subcategory_code": "17"
+    "subcategory_code": "17",
+    "resource_affinity": {
+      "res_hide": 1.5,
+      "res_milk": 1.5,
+      "res_wool": 1.2,
+      "res_raw_meat": 0.8
+    }
   },
   {
     "id": "job_tuber_and_root_specialist",
@@ -90,7 +100,11 @@
       "laborer"
     ],
     "category_code": "11",
-    "subcategory_code": "15"
+    "subcategory_code": "15",
+    "resource_affinity": {
+      "res_grain": 1.0,
+      "res_clay": 0.8
+    }
   },
   {
     "id": "job_plant_selector",
@@ -110,7 +124,10 @@
       "scholar"
     ],
     "category_code": "11",
-    "subcategory_code": "18"
+    "subcategory_code": "18",
+    "resource_affinity": {
+      "res_grain": 2.0
+    }
   },
   {
     "id": "job_village_potter",
@@ -129,7 +146,10 @@
       "laborer"
     ],
     "category_code": "23",
-    "subcategory_code": "01"
+    "subcategory_code": "01",
+    "resource_affinity": {
+      "res_clay": 2.5
+    }
   },
   {
     "id": "job_shelter_builder",
@@ -153,7 +173,12 @@
       "laborer"
     ],
     "category_code": "23",
-    "subcategory_code": "02"
+    "subcategory_code": "02",
+    "resource_affinity": {
+      "res_timber": 1.5,
+      "res_reed": 1.2,
+      "res_clay": 1.0
+    }
   },
   {
     "id": "job_clay_hearth_generalist",
@@ -180,7 +205,11 @@
       "laborer"
     ],
     "category_code": "23",
-    "subcategory_code": "03"
+    "subcategory_code": "03",
+    "resource_affinity": {
+      "res_clay": 1.5,
+      "res_timber": 0.6
+    }
   },
   {
     "id": "job_small_game_hunter",
@@ -205,7 +234,12 @@
       "laborer"
     ],
     "category_code": "12",
-    "subcategory_code": "01"
+    "subcategory_code": "01",
+    "resource_affinity": {
+      "res_carcass_small": 2.0,
+      "res_hide": 1.0,
+      "res_bone_raw": 0.8
+    }
   },
   {
     "id": "job_forager_scout",
@@ -227,7 +261,12 @@
       "generalist"
     ],
     "category_code": "12",
-    "subcategory_code": "02"
+    "subcategory_code": "02",
+    "resource_affinity": {
+      "res_grain": 0.8,
+      "res_carcass_small": 0.8,
+      "res_fiber": 0.6
+    }
   },
   {
     "id": "job_flint_knapper",
@@ -248,7 +287,10 @@
       "laborer"
     ],
     "category_code": "33",
-    "subcategory_code": "10"
+    "subcategory_code": "10",
+    "resource_affinity": {
+      "res_stone": 2.5
+    }
   },
   {
     "id": "job_ground_stone_worker",
@@ -268,7 +310,10 @@
       "laborer"
     ],
     "category_code": "33",
-    "subcategory_code": "11"
+    "subcategory_code": "11",
+    "resource_affinity": {
+      "res_stone": 2.0
+    }
   },
   {
     "id": "job_bone_tool_carver",
@@ -290,7 +335,11 @@
       "hunter"
     ],
     "category_code": "33",
-    "subcategory_code": "12"
+    "subcategory_code": "12",
+    "resource_affinity": {
+      "res_bone_raw": 2.0,
+      "res_sinew": 1.0
+    }
   },
   {
     "id": "job_butcher",
@@ -313,7 +362,12 @@
       "laborer"
     ],
     "category_code": "12",
-    "subcategory_code": "20"
+    "subcategory_code": "20",
+    "resource_affinity": {
+      "res_raw_meat": 2.0,
+      "res_carcass_small": 1.2,
+      "res_carcass_large": 1.0
+    }
   },
   {
     "id": "job_tanner",
@@ -338,7 +392,10 @@
     "subcategory_code": "10",
     "apprentice_skill_ids": [
       "skill_butchery"
-    ]
+    ],
+    "resource_affinity": {
+      "res_hide": 2.5
+    }
   },
   {
     "id": "job_cord_maker",
@@ -361,7 +418,11 @@
     "subcategory_code": "11",
     "apprentice_skill_ids": [
       "skill_butchery"
-    ]
+    ],
+    "resource_affinity": {
+      "res_sinew": 2.0,
+      "res_fiber": 1.2
+    }
   },
   {
     "id": "job_timber_feller",
@@ -382,7 +443,10 @@
       "laborer"
     ],
     "category_code": "23",
-    "subcategory_code": "20"
+    "subcategory_code": "20",
+    "resource_affinity": {
+      "res_timber": 2.5
+    }
   },
   {
     "id": "job_framer_joiner",
@@ -407,7 +471,10 @@
     "subcategory_code": "21",
     "apprentice_skill_ids": [
       "skill_timber_felling"
-    ]
+    ],
+    "resource_affinity": {
+      "res_timber": 2.0
+    }
   },
   {
     "id": "job_thatcher",
@@ -428,7 +495,12 @@
       "laborer"
     ],
     "category_code": "23",
-    "subcategory_code": "22"
+    "subcategory_code": "22",
+    "resource_affinity": {
+      "res_reed": 2.0,
+      "res_fiber": 1.0,
+      "res_timber": 0.6
+    }
   },
   {
     "id": "job_dairy_hand",
@@ -453,7 +525,11 @@
     "subcategory_code": "30",
     "apprentice_skill_ids": [
       "skill_animal_domestication"
-    ]
+    ],
+    "resource_affinity": {
+      "res_milk": 2.5,
+      "res_wool": 0.5
+    }
   },
   {
     "id": "job_shore_fisher",
@@ -475,7 +551,11 @@
       "laborer"
     ],
     "category_code": "12",
-    "subcategory_code": "21"
+    "subcategory_code": "21",
+    "resource_affinity": {
+      "res_fish": 2.5,
+      "res_reed": 1.0
+    }
   },
   {
     "id": "job_big_game_hunter",
@@ -502,7 +582,12 @@
       "laborer"
     ],
     "category_code": "12",
-    "subcategory_code": "30"
+    "subcategory_code": "30",
+    "resource_affinity": {
+      "res_carcass_large": 2.5,
+      "res_hide": 1.2,
+      "res_raw_meat": 1.0
+    }
   },
   {
     "id": "job_predator_warden",
@@ -527,7 +612,11 @@
       "laborer"
     ],
     "category_code": "12",
-    "subcategory_code": "31"
+    "subcategory_code": "31",
+    "resource_affinity": {
+      "res_hide": 0.8,
+      "res_carcass_large": 0.6
+    }
   },
   {
     "id": "job_camp_elder",

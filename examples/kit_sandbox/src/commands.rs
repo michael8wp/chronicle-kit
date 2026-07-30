@@ -55,7 +55,36 @@ pub fn dispatch(world: &mut HostWorld, line: &str) -> Result<CommandResult, Worl
                 Ok(CommandResult::Ok(world.mint_job_npc(era, job)?))
             }
             Some("demo") => Ok(CommandResult::Ok(world.seed_demo_village()?)),
-            _ => Err("usage: mint arrival [era] | mint job <id> [era] | mint demo".into()),
+            Some("influence") => {
+                // mint influence [N] [era] [richness] [lead|base]
+                let n: usize = args
+                    .get(1)
+                    .map(|s| s.parse())
+                    .transpose()
+                    .map_err(|_| "mint influence N must be a number")?
+                    .unwrap_or(5);
+                let era = args
+                    .get(2)
+                    .map(|s| (*s).to_string())
+                    .unwrap_or_else(|| world.era_id.clone());
+                let richness: f64 = args
+                    .get(3)
+                    .map(|s| s.parse())
+                    .transpose()
+                    .map_err(|_| "mint influence richness must be a number")?
+                    .unwrap_or(1.0);
+                let leadership = args
+                    .get(4)
+                    .map(|s| matches!(*s, "lead" | "leadership" | "on" | "1" | "true"))
+                    .unwrap_or(false);
+                Ok(CommandResult::Ok(
+                    world.mint_influence_npcs(n, &era, richness, leadership)?,
+                ))
+            }
+            _ => Err(
+                "usage: mint arrival [era] | mint job <id> [era] | mint demo | mint influence [N] [era] [r] [lead|base]"
+                    .into(),
+            ),
         },
         "equip" => {
             let id = args.first().ok_or("usage: equip <weapon_class_id>")?;
@@ -659,6 +688,57 @@ pub fn dispatch(world: &mut HostWorld, line: &str) -> Result<CommandResult, Worl
                     .unwrap_or(1.0);
                 Ok(CommandResult::Ok(world.tax_suggested(r)?))
             }
+            Some("influence") | Some("weights") => {
+                // balance influence [richness] [lead|base]
+                // balance influence sample [N] [era] [richness] [lead|base]
+                // balance influence lead  — preview leadership intensity at richness 1
+                match args.get(1).copied() {
+                    Some("sample") => {
+                        let n: usize = args
+                            .get(2)
+                            .map(|s| s.parse())
+                            .transpose()
+                            .map_err(|_| "balance influence sample N")?
+                            .unwrap_or(40);
+                        let era = args
+                            .get(3)
+                            .map(|s| (*s).to_string())
+                            .unwrap_or_else(|| world.era_id.clone());
+                        let richness: f64 = args
+                            .get(4)
+                            .map(|s| s.parse())
+                            .transpose()
+                            .map_err(|_| "balance influence sample richness")?
+                            .unwrap_or(1.0);
+                        let leadership = args
+                            .get(5)
+                            .map(|s| matches!(*s, "lead" | "leadership" | "on" | "1" | "true"))
+                            .unwrap_or(false);
+                        let base_seed = world.next_seed;
+                        Ok(CommandResult::Ok(world.influence_sample(
+                            n,
+                            &era,
+                            richness,
+                            base_seed,
+                            leadership,
+                        )?))
+                    }
+                    Some("lead") | Some("leadership") => {
+                        Ok(CommandResult::Ok(world.influence_report(1.0, true)))
+                    }
+                    _ => {
+                        let r: f64 = args
+                            .get(1)
+                            .and_then(|a| a.parse().ok())
+                            .unwrap_or(1.0);
+                        let leadership = args
+                            .get(2)
+                            .map(|s| matches!(*s, "lead" | "leadership" | "on" | "1" | "true"))
+                            .unwrap_or(false);
+                        Ok(CommandResult::Ok(world.influence_report(r, leadership)))
+                    }
+                }
+            }
             Some("audit") | None => {
                 let r: f64 = args
                     .iter()
@@ -666,7 +746,10 @@ pub fn dispatch(world: &mut HostWorld, line: &str) -> Result<CommandResult, Worl
                     .unwrap_or(1.0);
                 Ok(CommandResult::Ok(world.balance_audit(r)))
             }
-            _ => Err("usage: balance | balance audit [richness] | balance seed [r] | balance tax [r]".into()),
+            _ => Err(
+                "usage: balance | balance audit [r] | balance seed [r] | balance tax [r] | balance influence [r] | balance influence sample [N] [era] [r]"
+                    .into(),
+            ),
         },
         "will_mentor" => {
             let ti: usize = args
@@ -716,7 +799,7 @@ const HELP: &str = r#"kit_sandbox — primary chronicle-kit development host
   status / actors / focus / log
 
 IDENTITY & COMMUNITY
-  mint arrival|job|demo        spawn PC/NPC + body
+  mint arrival|job|demo|influence  spawn PC/NPC + body; influence mints under place prior
   settle                       traveler → resident
   community / climate          density + majority tech floor
   density default|camp|town|city
@@ -771,6 +854,10 @@ SOCIAL (optional — default Off = competence-only)
   balance [audit] [richness]   biome×resource×economy ratios
   balance seed [richness]      fill private stocks from biome availability
   balance tax [richness]       suggested levy scaled to biome
+  balance influence [r] [lead] mild place→job prior (default intensity 0.3)
+  balance influence lead       same at leadership intensity for current era
+  balance influence sample N   histogram; append lead for leadership intensity
+  mint influence [N] [era] [r] [lead]  mint residents under mild (or lead) prior
   snapshot export [server] [seq]   World Snapshot v1 JSON (profiles+bodies+clocks)
   snapshot import <json>       load authority dump (content_version must match)
   snapshot roundtrip           export then import in-process
@@ -1174,5 +1261,33 @@ mod tests {
         assert!(g2 >= g1, "richer seed should not reduce grain {g1} vs {g2}");
         let audit = ok(&mut w, "balance audit 1.0");
         assert!(audit.contains("mean_abundance") || audit.contains("availability"), "{audit}");
+    }
+
+    #[test]
+    fn influence_report_and_sample_skew_mountain() {
+        let mut w = HostWorld::load(workspace_data_dir()).unwrap();
+        ok(&mut w, "era BRZ");
+        ok(&mut w, "biome mountain");
+        let table = ok(&mut w, "balance influence 1.0");
+        assert!(table.contains("job_ore_miner"), "{table}");
+        assert!(table.contains("intensity=0.30") || table.contains("intensity=0.3"), "{table}");
+        assert!(table.contains("weights"), "{table}");
+        let lead = ok(&mut w, "balance influence lead");
+        assert!(
+            lead.contains("intensity=0.50") || lead.contains("intensity=0.5"),
+            "{lead}"
+        );
+        let sample = ok(&mut w, "balance influence sample 60 BRZ 1.0");
+        assert!(sample.contains("occupation counts"), "{sample}");
+        assert!(
+            sample.contains("job_ore_miner")
+                || sample.contains("job_tin_prospector")
+                || sample.contains("job_copper_furnace_hand")
+                || sample.contains("job_bronze_smith"),
+            "expected some extractive jobs in mountain sample:\n{sample}"
+        );
+        let before = w.actors.len();
+        ok(&mut w, "mint influence 2 BRZ 1.0");
+        assert_eq!(w.actors.len(), before + 2);
     }
 }

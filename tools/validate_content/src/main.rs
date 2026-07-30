@@ -223,7 +223,7 @@ fn run(data_root: &Path) -> Result<()> {
         }
     }
 
-    // occupations typical_item_classes
+    // occupations typical_item_classes + resource_affinity closed-world
     for (oid, job) in &occupations {
         if let Some(arr) = job.get("typical_item_classes").and_then(|v| v.as_array()) {
             for ic in arr {
@@ -231,6 +231,22 @@ fn run(data_root: &Path) -> Result<()> {
                     if !items.is_empty() && !items.contains_key(id) {
                         return Err(Error::Msg(format!(
                             "occupation `{oid}` unknown typical item `{id}`"
+                        )));
+                    }
+                }
+            }
+        }
+        if let Some(aff) = job.get("resource_affinity").and_then(|v| v.as_object()) {
+            for (rid, w) in aff {
+                if !resources.is_empty() && !resources.contains_key(rid) {
+                    return Err(Error::Msg(format!(
+                        "occupation `{oid}` unknown resource_affinity key `{rid}`"
+                    )));
+                }
+                if let Some(n) = w.as_f64() {
+                    if !n.is_finite() || n < 0.0 {
+                        return Err(Error::Msg(format!(
+                            "occupation `{oid}` resource_affinity `{rid}` must be finite ≥ 0"
                         )));
                     }
                 }

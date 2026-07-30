@@ -49,6 +49,7 @@ Games that speak chronicle-kit can share **who a person is at work in a society*
 | [item-classes-v1.md](./item-classes-v1.md) | Mandatory portable goods vocabulary + future domains |
 | [social-access-v1.md](./social-access-v1.md) | Optional standing + cohesion (non-ideal social friction) |
 | [economy-balance-v1.md](./economy-balance-v1.md) | Biome × abundance scaling for stocks, floors, levies |
+| [occupation-influence-v1.md](./occupation-influence-v1.md) | Place-directed background mint prior (`resource_affinity` + weight map) |
 | [world-snapshot-v1.md](./world-snapshot-v1.md) | Authority dump + actor inventory v1.1 + typed extensions v1 |
 | [inventory-v1.md](./inventory-v1.md) | Portable item-class bags + provenance; actor + treasury |
 | [calendar-v1.md](./calendar-v1.md) | Civil date from world_tick + seasonal sim factors |

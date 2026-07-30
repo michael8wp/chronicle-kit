@@ -24,7 +24,12 @@
       "laborer"
     ],
     "category_code": "33",
-    "subcategory_code": "01"
+    "subcategory_code": "01",
+    "resource_affinity": {
+      "res_bronze_ingot": 1.5,
+      "res_copper_ore": 1.0,
+      "res_charcoal": 1.2
+    }
   },
   {
     "id": "job_copper_furnace_hand",
@@ -44,7 +49,11 @@
       "laborer"
     ],
     "category_code": "33",
-    "subcategory_code": "02"
+    "subcategory_code": "02",
+    "resource_affinity": {
+      "res_copper_ore": 1.5,
+      "res_charcoal": 1.5
+    }
   },
   {
     "id": "job_plow_team_driver",
@@ -66,7 +75,11 @@
       "laborer"
     ],
     "category_code": "11",
-    "subcategory_code": "20"
+    "subcategory_code": "20",
+    "resource_affinity": {
+      "res_grain": 2.0,
+      "res_straw": 1.0
+    }
   },
   {
     "id": "job_cart_hauler",
@@ -152,7 +165,12 @@
       "craft"
     ],
     "category_code": "21",
-    "subcategory_code": "01"
+    "subcategory_code": "01",
+    "resource_affinity": {
+      "res_copper_ore": 2.5,
+      "res_tin_ore": 1.5,
+      "res_stone": 0.8
+    }
   },
   {
     "id": "job_tin_prospector",
@@ -173,7 +191,11 @@
       "scholar"
     ],
     "category_code": "21",
-    "subcategory_code": "02"
+    "subcategory_code": "02",
+    "resource_affinity": {
+      "res_tin_ore": 3.0,
+      "res_copper_ore": 1.0
+    }
   },
   {
     "id": "job_bronze_tool_finisher",
@@ -194,7 +216,11 @@
       "laborer"
     ],
     "category_code": "33",
-    "subcategory_code": "03"
+    "subcategory_code": "03",
+    "resource_affinity": {
+      "res_bronze_ingot": 1.5,
+      "res_charcoal": 0.8
+    }
   },
   {
     "id": "job_canal_digger",
@@ -215,7 +241,11 @@
       "laborer"
     ],
     "category_code": "11",
-    "subcategory_code": "21"
+    "subcategory_code": "21",
+    "resource_affinity": {
+      "res_grain": 1.2,
+      "res_clay": 1.0
+    }
   },
   {
     "id": "job_granary_keeper",
@@ -237,7 +267,10 @@
       "scholar"
     ],
     "category_code": "11",
-    "subcategory_code": "22"
+    "subcategory_code": "22",
+    "resource_affinity": {
+      "res_grain": 2.0
+    }
   },
   {
     "id": "job_loom_weaver",
@@ -257,7 +290,11 @@
       "laborer"
     ],
     "category_code": "31",
-    "subcategory_code": "01"
+    "subcategory_code": "01",
+    "resource_affinity": {
+      "res_fiber": 1.5,
+      "res_wool": 1.5
+    }
   },
   {
     "id": "job_chariot_driver",
@@ -300,7 +337,12 @@
       "generalist"
     ],
     "category_code": "48",
-    "subcategory_code": "03"
+    "subcategory_code": "03",
+    "resource_affinity": {
+      "res_fish": 1.2,
+      "res_reed": 1.0,
+      "res_grain": 0.8
+    }
   },
   {
     "id": "job_caravan_trader",
@@ -372,7 +414,11 @@
       "hunter"
     ],
     "category_code": "33",
-    "subcategory_code": "04"
+    "subcategory_code": "04",
+    "resource_affinity": {
+      "res_bronze_ingot": 1.5,
+      "res_charcoal": 1.0
+    }
   },
   {
     "id": "job_town_guard",
@@ -449,7 +495,11 @@
       "generalist"
     ],
     "category_code": "12",
-    "subcategory_code": "12"
+    "subcategory_code": "12",
+    "resource_affinity": {
+      "res_fish": 0.8,
+      "res_reed": 0.6
+    }
   },
   {
     "id": "job_chariot_runner",
@@ -525,7 +575,10 @@
     ],
     "requires_context_tech": [
       "tech_tanning"
-    ]
+    ],
+    "resource_affinity": {
+      "res_hide": 2.0
+    }
   },
   {
     "id": "job_mudbrick_mason",
@@ -549,7 +602,12 @@
     "subcategory_code": "30",
     "apprentice_skill_ids": [
       "skill_earthen_shelter_building"
-    ]
+    ],
+    "resource_affinity": {
+      "res_mudbrick": 2.0,
+      "res_clay": 1.5,
+      "res_straw": 1.0
+    }
   },
   {
     "id": "job_curing_hand",
@@ -574,7 +632,12 @@
     "subcategory_code": "40",
     "apprentice_skill_ids": [
       "skill_butchery"
-    ]
+    ],
+    "resource_affinity": {
+      "res_salt": 2.0,
+      "res_raw_meat": 1.2,
+      "res_fish": 1.0
+    }
   },
   {
     "id": "job_treasury_keeper",

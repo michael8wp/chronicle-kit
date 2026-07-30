@@ -51,7 +51,8 @@ pub use learn::{
     techs_not_unlocked_by, LearnConfig, MentorPolicy,
 };
 pub use mint::{
-    mint, mint_arrival, mint_arrival_with_heritage, mint_background, mint_with_heritage,
+    mint, mint_arrival, mint_arrival_with_heritage, mint_background, mint_background_weighted,
+    mint_with_heritage, mint_with_heritage_and_weights,
 };
 pub use passport::{
     export_passport, import_passport, passport_from_json, passport_round_trip, passport_to_json,

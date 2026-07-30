@@ -3,8 +3,13 @@
     "id": "res_copper_ore",
     "name": "Copper Ore",
     "era_introduced": "BRZ",
-    "tags": ["metal", "ore"],
-    "biome_tags": ["mountain", "river_valley"],
+    "tags": [
+      "metal",
+      "ore"
+    ],
+    "biome_tags": [
+      "mountain"
+    ],
     "baseline_abundance": 0.6,
     "description": "Copper-bearing rock for smelting."
   },
@@ -12,8 +17,14 @@
     "id": "res_tin_ore",
     "name": "Tin Ore",
     "era_introduced": "BRZ",
-    "tags": ["metal", "ore", "trade"],
-    "biome_tags": ["mountain"],
+    "tags": [
+      "metal",
+      "ore",
+      "trade"
+    ],
+    "biome_tags": [
+      "mountain"
+    ],
     "baseline_abundance": 0.25,
     "description": "Scarcer tin source for bronze alloy. Off-mountain is trade trickle only."
   },
@@ -21,8 +32,13 @@
     "id": "res_copper_ingot",
     "name": "Copper Ingot",
     "era_introduced": "BRZ",
-    "tags": ["metal", "refined"],
-    "biome_tags": ["general"],
+    "tags": [
+      "metal",
+      "refined"
+    ],
+    "biome_tags": [
+      "general"
+    ],
     "baseline_abundance": 0.4,
     "description": "Smelted copper metal ready for working."
   },
@@ -30,8 +46,13 @@
     "id": "res_bronze_ingot",
     "name": "Bronze Ingot",
     "era_introduced": "BRZ",
-    "tags": ["metal", "refined"],
-    "biome_tags": ["general"],
+    "tags": [
+      "metal",
+      "refined"
+    ],
+    "biome_tags": [
+      "general"
+    ],
     "baseline_abundance": 0.35,
     "description": "Alloyed bronze stock for tools and weapons."
   },
@@ -39,8 +60,13 @@
     "id": "res_charcoal",
     "name": "Charcoal",
     "era_introduced": "BRZ",
-    "tags": ["fuel"],
-    "biome_tags": ["woodland", "mountain"],
+    "tags": [
+      "fuel"
+    ],
+    "biome_tags": [
+      "woodland",
+      "mountain"
+    ],
     "baseline_abundance": 0.7,
     "description": "Hot fuel for furnaces and forges."
   },
@@ -48,8 +74,13 @@
     "id": "res_salt",
     "name": "Salt",
     "era_introduced": "BRZ",
-    "tags": ["mineral", "preserve"],
-    "biome_tags": ["arid_plain", "river_valley", "general"],
+    "tags": [
+      "mineral",
+      "preserve"
+    ],
+    "biome_tags": [
+      "arid_plain"
+    ],
     "baseline_abundance": 0.4,
     "description": "Salt for curing meat and fish."
   },
@@ -57,8 +88,14 @@
     "id": "res_mudbrick",
     "name": "Mudbrick blank",
     "era_introduced": "BRZ",
-    "tags": ["building", "earth"],
-    "biome_tags": ["river_valley", "grassy_plain", "arid_plain"],
+    "tags": [
+      "building",
+      "earth"
+    ],
+    "biome_tags": [
+      "river_valley",
+      "arid_plain"
+    ],
     "baseline_abundance": 0.7,
     "description": "Sun-dried brick for denser walls."
   },
@@ -66,8 +103,14 @@
     "id": "res_straw",
     "name": "Straw",
     "era_introduced": "BRZ",
-    "tags": ["plant", "building"],
-    "biome_tags": ["grassy_plain", "river_valley"],
+    "tags": [
+      "plant",
+      "building"
+    ],
+    "biome_tags": [
+      "grassy_plain",
+      "river_valley"
+    ],
     "baseline_abundance": 0.8,
     "description": "Threshing straw for brick temper and thatch mix."
   }

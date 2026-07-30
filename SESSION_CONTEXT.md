@@ -1,8 +1,8 @@
 # chronicle-kit — session handoff (compact differential)
 
-**Updated:** 2026-07-28  
-**Pack:** `0.5.1` · **GitHub:** `git@github.com:michael8wp/chronicle-kit.git` (**private**) · **HEAD:** `c8adbaf`  
-**Paths:** worktree `…\worktrees\…\2026-07-26-886f685a` · sync with `C:\Projects\chronicle-kit` via `git pull`  
+**Updated:** 2026-07-29  
+**Pack:** `0.5.2` · **GitHub:** `git@github.com:michael8wp/chronicle-kit.git` (**private**)  
+**Paths:** worktree `…\worktrees\projects-chronicle-kit\chronicle-kit-2` · sync with `C:\Projects\chronicle-kit` via `git pull`  
 **SSH:** `id_ed25519_github` → GitHub user **michael8wp** · `gh` logged in (keyring)
 
 ---
@@ -27,8 +27,10 @@ Non-visual **continuous sim middleware** for open-world / MMO-able hosts.
 | **`50832a3`** | Content format not locked to greenline/JSON ideology (JSON still current loaders) |
 | **`897b0e7`** | **module-boundaries.md** normative rings + seams + add-module checklist |
 | **`c8adbaf`** | **persona anchors** + NPC spawn plan types; `persona-anchors-v1.md` |
+| **`f906463`** | compact SESSION_CONTEXT differential |
+| **`a8feff0`** | **feat(0.5.2):** occupation influence (mild BRZ+ place prior; NEO off) |
 
-Working tree should be **clean** on `master`…`origin/master`.
+Working tree should be **clean** on `master`…`origin/master` after pull.
 
 ---
 
@@ -57,11 +59,14 @@ Working tree should be **clean** on `master`…`origin/master`.
 
 ---
 
-## Content `0.5.1` (counts)
+## Content `0.5.2` (counts)
 
 - NEO 27 skills / 25 jobs · BRZ 24 / 28 · IRN 24 / 25 · **75** skills · **78** jobs  
 - Animals **15** (incl. IRN horse/pig/fox/wild_ass) · foods **4** (grain+water+meat+milk)  
 - BRZ transition → **IRN** · golden seed **42** → `job_shelter_builder`  
+- **Occupation influence:** optional `resource_affinity`; intensity NEO **0** · BRZ+ base **0.3** · lead BRZ **0.5** / IRN **0.7** / CLA+ **0.85**  
+- Doc: `docs/standard/occupation-influence-v1.md` · claim **S40** · sandbox `balance influence` / `mint influence`  
+- Leadership **amplifies** intensity only (not a gate); seat→leadership wiring still optional host/Institutions  
 
 ---
 

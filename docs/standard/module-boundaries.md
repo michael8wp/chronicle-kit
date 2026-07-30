@@ -136,6 +136,7 @@ When designing or extending a module **M**:
 | Season scales seed/levy | Host multiplies factors; stocks API remains season-free |
 | Contract breach → conflict incident | Host or thin helper calls both; books stay separate |
 | Snapshot extensions | Only serialize modules the authority enabled |
+| Occupation influence weights | World-structure balance computes map from `resource_affinity` + place biomes; Core mint accepts optional map only (no Goods/Institutions import). Governance may apply as policy; never required for mint. |
 
 ### Forbidden hard edges (paint-out risks)
 

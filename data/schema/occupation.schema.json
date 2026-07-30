@@ -36,6 +36,17 @@
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
       "description": "Tools/goods this occupation typically uses or produces"
     },
+    "resource_affinity": {
+      "type": "object",
+      "description": "Optional generative affinities: resource id (res_*) → relative preference ≥ 0. Empty/omitted = place-neutral weight 1.0",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      },
+      "propertyNames": {
+        "pattern": "^res_[a-z0-9_]+$"
+      }
+    },
     "historical": { "type": "string", "minLength": 1 },
     "tags": {
       "type": "array",

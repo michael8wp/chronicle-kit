@@ -388,6 +388,183 @@ pub fn audit_biome_economy(
     }
 }
 
+/// Floor on the **raw** place signal before intensity blend (not the final mint weight).
+pub const OCCUPATION_INFLUENCE_FLOOR: f64 = 0.05;
+
+/// Default influence intensity for **BRZ and later** when no leadership amplifier applies.
+///
+/// Final weight: `1.0 + (raw_signal − 1.0) × intensity` (see [`apply_influence_intensity`]).
+/// **NEO** does not use place→occupation weighting (see [`influence_intensity_for_era`]).
+pub const INFLUENCE_INTENSITY_BASE: f64 = 0.3;
+
+/// Leadership amplifier (BRZ).
+pub const INFLUENCE_INTENSITY_LEADERSHIP_BRZ: f64 = 0.5;
+
+/// Leadership amplifier (IRN).
+pub const INFLUENCE_INTENSITY_LEADERSHIP_IRN: f64 = 0.7;
+
+/// Leadership amplifier for **CLA** (Classical) and later reference eras.
+pub const INFLUENCE_INTENSITY_LEADERSHIP_CLA_PLUS: f64 = 0.85;
+
+/// Reference average effective abundance for the raw place signal.
+const INFLUENCE_ABUNDANCE_REF: f64 = 0.7;
+
+/// Intensity used when minting under occupation influence.
+///
+/// - **NEO:** always **0** — Neolithic communities have more people than differentiated
+///   occupations; place affinity does not steer background job mix (uniform / heritage only).
+/// - **BRZ+:** mild base intensity **0.3** without leadership; leadership **amplifies**
+///   by era (coordination / public attention), not a hard gate and not perfect foresight.
+///
+/// Suggested post-IRN era code: **`CLA`** (Classical). Unknown era ids use CLA+ intensity
+/// when leadership is occupied so future packs do not fall back to base by accident.
+pub fn influence_intensity_for_era(era_id: &str, leadership_occupied: bool) -> f64 {
+    // Neolithic: no occupational place-weighting (undifferentiated labor vs headcount).
+    if era_id == "NEO" {
+        return 0.0;
+    }
+    if !leadership_occupied {
+        return INFLUENCE_INTENSITY_BASE;
+    }
+    match era_id {
+        "BRZ" => INFLUENCE_INTENSITY_LEADERSHIP_BRZ,
+        "IRN" => INFLUENCE_INTENSITY_LEADERSHIP_IRN,
+        // CLA (Classical) and any later / host era codes
+        _ => INFLUENCE_INTENSITY_LEADERSHIP_CLA_PLUS,
+    }
+}
+
+/// Blend a raw place signal toward neutral using intensity in \[0, 1\].
+///
+/// `intensity = 0` → all weights 1.0 (uniform).  
+/// `intensity = 1` → full raw signal (strong steer; not the default product intent).
+pub fn apply_influence_intensity(raw_signal: f64, intensity: f64) -> f64 {
+    let t = if intensity.is_finite() {
+        intensity.clamp(0.0, 1.0)
+    } else {
+        INFLUENCE_INTENSITY_BASE
+    };
+    let raw = if raw_signal.is_finite() && raw_signal > 0.0 {
+        raw_signal
+    } else {
+        1.0
+    };
+    let w = 1.0 + (raw - 1.0) * t;
+    if w.is_finite() && w > 0.0 {
+        w
+    } else {
+        OCCUPATION_INFLUENCE_FLOOR
+    }
+}
+
+/// Raw place signal from affinities + abundance (before intensity blend).
+///
+/// Empty affinity → 1.0. Otherwise:
+/// `max(FLOOR, (avg_eff / REF)² × (1 + emphasis))` with
+/// `avg_eff = Σ (aff × effective_abundance) / Σ aff`.
+pub fn occupation_place_signal(
+    occupation: &era_skills::OccupationRecord,
+    resources: &ResourcePack,
+    place_biomes: &[String],
+    richness: f64,
+) -> f64 {
+    let aff = &occupation.resource_affinity;
+    if aff.is_empty() {
+        return 1.0;
+    }
+    let mut score = 0.0;
+    let mut total_aff = 0.0;
+    for (rid, a) in aff {
+        if !a.is_finite() || *a <= 0.0 {
+            continue;
+        }
+        total_aff += *a;
+        let eff = resources
+            .get(rid)
+            .map(|def| effective_abundance(def, place_biomes, richness))
+            .unwrap_or(0.0);
+        score += *a * eff;
+    }
+    if total_aff <= 0.0 {
+        return 1.0;
+    }
+    let avg_eff = score / total_aff;
+    let emphasis = total_aff.min(4.0);
+    let rel = (avg_eff / INFLUENCE_ABUNDANCE_REF).max(0.0);
+    let raw = rel * rel * (1.0 + emphasis);
+    if raw.is_finite() {
+        raw.max(OCCUPATION_INFLUENCE_FLOOR)
+    } else {
+        OCCUPATION_INFLUENCE_FLOOR
+    }
+}
+
+/// Pure occupation influence weights from local resource character × intensity.
+///
+/// **Always applies** a mild prior at [`INFLUENCE_INTENSITY_BASE`] when callers pass that
+/// intensity. Leadership does not enable/disable the layer — it only raises intensity
+/// via [`influence_intensity_for_era`].
+///
+/// Unknown affinity keys contribute 0 abundance. Weights are always finite and &gt; 0.
+pub fn occupation_influence_weights<'a, I>(
+    occupations: I,
+    resources: &ResourcePack,
+    place_biomes: &[String],
+    richness: f64,
+    intensity: f64,
+) -> BTreeMap<String, f64>
+where
+    I: IntoIterator<Item = &'a era_skills::OccupationRecord>,
+{
+    let mut out = BTreeMap::new();
+    for occ in occupations {
+        let w = occupation_place_weight(occ, resources, place_biomes, richness, intensity);
+        out.insert(occ.id.clone(), w);
+    }
+    out
+}
+
+/// Single-occupation mint weight = intensity blend of [`occupation_place_signal`].
+pub fn occupation_place_weight(
+    occupation: &era_skills::OccupationRecord,
+    resources: &ResourcePack,
+    place_biomes: &[String],
+    richness: f64,
+    intensity: f64,
+) -> f64 {
+    let raw = occupation_place_signal(occupation, resources, place_biomes, richness);
+    apply_influence_intensity(raw, intensity)
+}
+
+/// Background mint with place influence at an explicit intensity.
+///
+/// Pass [`INFLUENCE_INTENSITY_BASE`] for the default mild skew, or
+/// [`influence_intensity_for_era`] when the host knows whether leadership is occupied.
+pub fn mint_background_with_influence(
+    pack: &ContentPack,
+    resources: &ResourcePack,
+    era_id: &str,
+    seed: u64,
+    constraints: &era_skills::MintConstraints,
+    place_biomes: &[String],
+    richness: f64,
+    intensity: f64,
+) -> Result<era_skills::Profile, era_skills::MintError> {
+    let occupations: Vec<&era_skills::OccupationRecord> = pack
+        .occupation_ids_for_era(era_id)
+        .filter_map(|id| pack.get_occupation(id))
+        .collect();
+    let weights =
+        occupation_influence_weights(occupations, resources, place_biomes, richness, intensity);
+    era_skills::mint_background_weighted(
+        pack,
+        era_id,
+        seed,
+        constraints,
+        Some(&weights),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -434,6 +611,275 @@ mod tests {
         );
         // mountain grain match low → floor not higher than rich plain
         assert!(poor.get("res_grain").copied().unwrap_or(0) <= rich.get("res_grain").copied().unwrap_or(0) + 2);
+    }
+
+    #[test]
+    fn influence_neutral_affinity_is_one() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let elder = pack.get_occupation("job_camp_elder").unwrap();
+        assert!(elder.resource_affinity.is_empty());
+        let w = occupation_place_weight(
+            elder,
+            &res,
+            &["mountain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert!((w - 1.0).abs() < 1e-9, "neutral w={w}");
+    }
+
+    #[test]
+    fn influence_intensity_curve_by_era() {
+        // NEO: never place-weights occupations (more people than differentiated jobs).
+        assert!((influence_intensity_for_era("NEO", false) - 0.0).abs() < 1e-12);
+        assert!((influence_intensity_for_era("NEO", true) - 0.0).abs() < 1e-12);
+        assert!((influence_intensity_for_era("BRZ", false) - 0.3).abs() < 1e-12);
+        assert!((influence_intensity_for_era("BRZ", true) - 0.5).abs() < 1e-12);
+        assert!((influence_intensity_for_era("IRN", true) - 0.7).abs() < 1e-12);
+        assert!((influence_intensity_for_era("CLA", true) - 0.85).abs() < 1e-12);
+        assert!((influence_intensity_for_era("MED", true) - 0.85).abs() < 1e-12);
+    }
+
+    #[test]
+    fn neo_influence_weights_are_uniform_neutral() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let occs: Vec<_> = pack
+            .occupation_ids_for_era("NEO")
+            .filter_map(|id| pack.get_occupation(id))
+            .collect();
+        let intensity = influence_intensity_for_era("NEO", true);
+        let map = occupation_influence_weights(
+            occs.iter().copied(),
+            &res,
+            &["river_valley".into()],
+            1.0,
+            intensity,
+        );
+        assert!(map.values().all(|w| (*w - 1.0).abs() < 1e-9));
+    }
+
+    #[test]
+    fn influence_base_is_mild_not_dominant() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let miner = pack.get_occupation("job_ore_miner").unwrap();
+        let raw = occupation_place_signal(miner, &res, &["mountain".into()], 1.0);
+        let mild = apply_influence_intensity(raw, INFLUENCE_INTENSITY_BASE);
+        let lead = apply_influence_intensity(raw, INFLUENCE_INTENSITY_LEADERSHIP_BRZ);
+        // Mild: above neutral, well below full raw signal.
+        assert!(mild > 1.0 && mild < raw, "mild={mild} raw={raw}");
+        assert!(lead > mild && lead < raw, "lead={lead} mild={mild} raw={raw}");
+        // Default product intent: specialist not 2× neutral at base intensity.
+        assert!(mild < 2.0, "base intensity should stay slight, mild={mild}");
+    }
+
+    #[test]
+    fn influence_miner_skews_mountain_over_plain() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let miner = pack.get_occupation("job_ore_miner").unwrap();
+        assert!(!miner.resource_affinity.is_empty());
+        let mountain = occupation_place_weight(
+            miner,
+            &res,
+            &["mountain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        let plain = occupation_place_weight(
+            miner,
+            &res,
+            &["grassy_plain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert!(mountain > plain, "mountain={mountain} plain={plain}");
+        assert!(mountain > 1.0, "on-biome specialist should beat neutral");
+        // Off-biome still common (imperfect attention), not near-zero.
+        assert!(plain > 0.5, "off-biome should remain viable plain={plain}");
+    }
+
+    #[test]
+    fn influence_fisher_skews_river() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let fisher = pack.get_occupation("job_shore_fisher").unwrap();
+        let river = occupation_place_weight(
+            fisher,
+            &res,
+            &["river_valley".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        let arid = occupation_place_weight(
+            fisher,
+            &res,
+            &["arid_plain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert!(river > arid, "river={river} arid={arid}");
+    }
+
+    #[test]
+    fn influence_map_covers_era_jobs() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let occs: Vec<_> = pack
+            .occupation_ids_for_era("NEO")
+            .filter_map(|id| pack.get_occupation(id))
+            .collect();
+        let map = occupation_influence_weights(
+            occs.iter().copied(),
+            &res,
+            &["woodland".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert_eq!(map.len(), occs.len());
+        assert!(map.values().all(|w| w.is_finite() && *w > 0.0));
+        let timber = map.get("job_timber_feller").copied().unwrap_or(0.0);
+        let fisher = map.get("job_shore_fisher").copied().unwrap_or(0.0);
+        assert!(timber > fisher, "timber={timber} fisher={fisher}");
+    }
+
+    #[test]
+    fn mint_with_influence_is_deterministic() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let c = era_skills::MintConstraints::default();
+        let biomes = vec!["mountain".into()];
+        let a = mint_background_with_influence(
+            &pack,
+            &res,
+            "BRZ",
+            99,
+            &c,
+            &biomes,
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        )
+        .unwrap();
+        let b = mint_background_with_influence(
+            &pack,
+            &res,
+            "BRZ",
+            99,
+            &c,
+            &biomes,
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        )
+        .unwrap();
+        assert_eq!(a.occupation_id, b.occupation_id);
+        assert_eq!(a.skill_ids, b.skill_ids);
+    }
+
+    #[test]
+    fn influence_single_forced_occupation_is_stable() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let c = era_skills::MintConstraints {
+            occupation_id: Some("job_ore_miner".into()),
+            ..Default::default()
+        };
+        let biomes = vec!["grassy_plain".into()];
+        // Even off-biome, forced occupation still mints (weights never gate eligibility).
+        let p = mint_background_with_influence(
+            &pack,
+            &res,
+            "BRZ",
+            3,
+            &c,
+            &biomes,
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        )
+        .unwrap();
+        assert_eq!(p.occupation_id, "job_ore_miner");
+    }
+
+    #[test]
+    fn influence_off_biome_does_not_zero_specialist() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let miner = pack.get_occupation("job_ore_miner").unwrap();
+        let w = occupation_place_weight(
+            miner,
+            &res,
+            &["grassy_plain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert!(w > 0.5, "w={w}");
+        let on = occupation_place_weight(
+            miner,
+            &res,
+            &["mountain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        assert!(on > w);
+    }
+
+    #[test]
+    fn influence_sample_mountain_beats_plain_extractive() {
+        let res = pack_res();
+        let pack = ContentPack::load_dir(workspace_data_dir()).unwrap();
+        let occs: Vec<_> = pack
+            .occupation_ids_for_era("BRZ")
+            .filter_map(|id| pack.get_occupation(id))
+            .collect();
+        let mountain_w = occupation_influence_weights(
+            occs.iter().copied(),
+            &res,
+            &["mountain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        let plain_w = occupation_influence_weights(
+            occs.iter().copied(),
+            &res,
+            &["grassy_plain".into()],
+            1.0,
+            INFLUENCE_INTENSITY_BASE,
+        );
+        let c = era_skills::MintConstraints::default();
+        let is_extractive = |id: &str| {
+            matches!(
+                id,
+                "job_ore_miner"
+                    | "job_tin_prospector"
+                    | "job_copper_furnace_hand"
+                    | "job_bronze_smith"
+                    | "job_bronze_tool_finisher"
+                    | "job_bronze_armorer"
+            )
+        };
+        let count = |weights: &BTreeMap<String, f64>, base: u64| {
+            let mut n = 0usize;
+            for i in 0..100u64 {
+                let p = era_skills::mint_background_weighted(
+                    &pack,
+                    "BRZ",
+                    base + i,
+                    &c,
+                    Some(weights),
+                )
+                .unwrap();
+                if is_extractive(&p.occupation_id) {
+                    n += 1;
+                }
+            }
+            n
+        };
+        let m = count(&mountain_w, 20_000);
+        let p = count(&plain_w, 30_000);
+        // Slight skew: mountain should mint more extractive jobs than plain, not dominate.
+        assert!(m > p, "mountain extractive={m} plain={p}");
+        assert!(m < 55, "should not strongly steer (mountain extractive={m}/100)");
     }
 
     #[test]
